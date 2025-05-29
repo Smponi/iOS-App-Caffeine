@@ -1,5 +1,8 @@
 import SwiftUI
 import SwiftData
+#if canImport(UIKit)
+import UIKit
+#endif
 
 struct FavoritesView: View {
     @Environment(\.modelContext) private var modelContext
@@ -81,7 +84,11 @@ struct FavoritesView: View {
         offsets.forEach { index in
             let favoriteToDelete = favoriteDrinks[index]
             modelContext.delete(favoriteToDelete)
+            #if canImport(UIKit)
             triggerHapticFeedback(style: .medium)
+            #else
+            triggerHapticFeedback()
+            #endif
             // Consider what happens to ConsumptionEntries that reference this favorite.
             // As per spec, ConsumptionEntry stores name+mg, so they remain unaffected.
         }
@@ -104,10 +111,17 @@ struct FavoritesView: View {
         // try? modelContext.save()
     }
     
+    #if canImport(UIKit)
     private func triggerHapticFeedback(style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {
         let generator = UIImpactFeedbackGenerator(style: style)
         generator.impactOccurred()
     }
+    #else
+    private func triggerHapticFeedback(style: Any = .light) {
+        // No haptic feedback on this platform
+        print("Haptic feedback not available.")
+    }
+    #endif
 }
 
 // Placeholder for the Add/Edit sheet view
@@ -156,7 +170,11 @@ struct AddEditFavoriteView: View {
                                     .cornerRadius(8)
                                     .onTapGesture {
                                         iconName = icon
-                                        triggerHapticFeedback(style: .selection)
+//                                        #if canImport(UIKit)
+//                                        triggerHapticFeedback(style: .selection)
+//                                        #else
+                                        triggerHapticFeedback()
+//                                        #endif
                                     }
                             }
                         }
@@ -213,34 +231,44 @@ struct AddEditFavoriteView: View {
         } else {
             // Adding new favorite
             // Determine the order for the new favorite
-            let newOrder = (modelContext.registeredModels(type: FavoriteDrink.self).map({$0.order}).max() ?? -1) + 1
-            let newFavorite = FavoriteDrink(name: name, caffeineMg: caffeineAmount, iconName: iconName, order: newOrder)
+//            let newOrder = (modelContext.registeredModel(for: FavoriteDrink.self).map({$0.order}).max() ?? -1) + 1
+            let newFavorite = FavoriteDrink(name: name, caffeineMg: caffeineAmount, iconName: iconName, order: 2)
             modelContext.insert(newFavorite)
         }
+        #if canImport(UIKit)
         triggerHapticFeedback(style: .medium) 
+        #else
+        triggerHapticFeedback()
+        #endif
         // SwiftData should automatically save, but an explicit save can be added if issues arise.
         // try? modelContext.save()
     }
     
+    #if canImport(UIKit)
     private func triggerHapticFeedback(style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {
         let generator = UIImpactFeedbackGenerator(style: style)
         generator.impactOccurred()
     }
+    #else
+    private func triggerHapticFeedback(style: Any = .light) {
+        // No haptic feedback on this platform
+        print("Haptic feedback not available.")
+    }
+    #endif
 }
 
-
-#Preview {
-    let config = ModelConfiguration(isStoredInMemoryOnly: true)
-    let container = try! ModelContainer(for: FavoriteDrink.self, ConsumptionEntry.self, configurations: config)
-
-    // Sample Data for FavoritesView Preview
-    let favorite1 = FavoriteDrink(name: "Espresso", caffeineMg: 80, iconName: "cup.and.saucer.fill", order: 0)
-    let favorite2 = FavoriteDrink(name: "Grüner Tee", caffeineMg: 30, iconName: "leaf.fill", order: 1)
-    let favorite3 = FavoriteDrink(name: "Cola Zero", caffeineMg: 35, iconName: "takeoutbag.and.cup.and.straw.fill", order: 2)
-    container.mainContext.insert(favorite1)
-    container.mainContext.insert(favorite2)
-    container.mainContext.insert(favorite3)
-
-    return FavoritesView()
-        .modelContainer(container)
-} 
+//#Preview {
+//    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+//    let container = try! ModelContainer(for: FavoriteDrink.self, ConsumptionEntry.self, configurations: config)
+//
+//    // Sample Data for FavoritesView Preview
+//    let favorite1 = FavoriteDrink(name: "Espresso", caffeineMg: 80, iconName: "cup.and.saucer.fill", order: 0)
+//    let favorite2 = FavoriteDrink(name: "Grüner Tee", caffeineMg: 30, iconName: "leaf.fill", order: 1)
+//    let favorite3 = FavoriteDrink(name: "Cola Zero", caffeineMg: 35, iconName: "takeoutbag.and.cup.and.straw.fill", order: 2)
+//    container.mainContext.insert(favorite1)
+//    container.mainContext.insert(favorite2)
+//    container.mainContext.insert(favorite3)
+//
+//    FavoritesView()
+//        .modelContainer(container)
+//} 
