@@ -25,15 +25,20 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 24) {
+                VStack(spacing: 20) {
                     // Daily Summary
-                    VStack(spacing: 8) {
+                    VStack(spacing: 4) {
                         ZStack {
-                            CaffeineRingView(currentValue: Double(todayCaffeine), maxValue: Double(dailyLimit))
+                            CaffeineRingView(
+                                currentValue: Double(todayCaffeine), 
+                                maxValue: Double(dailyLimit),
+                                lineWidth: 14,
+                                ringSize: 110
+                            )
                             
                             VStack {
                                 Text("\(todayCaffeine) mg")
-                                    .font(.system(size: 24, weight: .semibold, design: .rounded))
+                                    .font(.system(size: 20, weight: .semibold, design: .rounded))
                                     .lineLimit(1)
                                     .minimumScaleFactor(0.7)
                                     .foregroundStyle(.primary)
@@ -51,9 +56,9 @@ struct HomeView: View {
                                 }
                             }
                         }
-                        .padding(.top, 20)
+                        .padding(.top, 10)
                     }
-                    .padding(.top, 20)
+                    .padding(.top, 10)
                     
                     // Favorites Grid
                     if favorites.isEmpty {
