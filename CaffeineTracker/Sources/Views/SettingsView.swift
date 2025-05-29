@@ -4,20 +4,7 @@ import UserNotifications
 struct SettingsView: View {
     @AppStorage("dailyLimitMg") private var dailyLimit: Int = 400
     @AppStorage("remindersEnabled") private var remindersEnabled: Bool = false
-    @AppStorage("sleepModeEnabled") private var sleepModeEnabled: Bool = false
-    @AppStorage("sleepModeStart") private var sleepModeStart: Date = defaultSleepStart
-    @AppStorage("sleepModeEnd") private var sleepModeEnd: Date = defaultSleepEnd
     @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
-    
-    static let defaultSleepStart: Date = {
-        let components = DateComponents(hour: 22, minute: 0)
-        return Calendar.current.date(from: components) ?? Date()
-    }()
-    
-    static let defaultSleepEnd: Date = {
-        let components = DateComponents(hour: 6, minute: 0)
-        return Calendar.current.date(from: components) ?? Date()
-    }()
     
     var body: some View {
         NavigationStack {
@@ -66,25 +53,8 @@ struct SettingsView: View {
                             requestNotificationPermission()
                         }
                     }
-                    
-                    // Sleep Mode
-                    Toggle(isOn: $sleepModeEnabled) {
-                        Label("Schlafmodus", systemImage: "moon.fill")
-                    }
-                    
-                    if sleepModeEnabled {
-                        DatePicker("Beginn", selection: $sleepModeStart, displayedComponents: .hourAndMinute)
-                            .datePickerStyle(.compact)
-                        
-                        DatePicker("Ende", selection: $sleepModeEnd, displayedComponents: .hourAndMinute)
-                            .datePickerStyle(.compact)
-                    }
                 } header: {
                     Text("Benachrichtigungen & Limits")
-                } footer: {
-                    if sleepModeEnabled {
-                        Text("Während des Schlafmodus werden keine Erinnerungen gesendet.")
-                    }
                 }
                 
                 // Feedback Section
