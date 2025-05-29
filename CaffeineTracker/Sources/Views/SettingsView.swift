@@ -30,13 +30,31 @@ struct SettingsView: View {
                         
                         Spacer()
                         
-                        if dailyLimit > 0 {
-                            Stepper("\(dailyLimit) mg", value: $dailyLimit, in: 0...1000, step: 50)
-                                .labelsHidden()
-                        } else {
-                            Stepper("Kein Limit", value: $dailyLimit, in: 0...1000, step: 50)
-                                .labelsHidden()
+                        Button {
+                            if dailyLimit >= 50 {
+                                dailyLimit -= 50
+                            }
+                        } label: {
+                            Image(systemName: "minus.circle")
                         }
+                        .buttonStyle(.borderless) // Use borderless to avoid button chrome within the Form
+                        
+                        TextField("", value: $dailyLimit, formatter: { let formatter = NumberFormatter(); formatter.numberStyle = .none; formatter.minimum = 0; formatter.maximum = 1000; return formatter }())
+                            .frame(width: 60) // Adjusted width to make space for "mg"
+                            .multilineTextAlignment(.center) // Center the text
+                            .onSubmit {
+                                // Optional: Add validation or cleanup if needed upon submission
+                            }
+                        Text("mg") // Display "mg" unit
+                        
+                        Button {
+                            if dailyLimit <= 950 { // Ensure we don't exceed 1000
+                                dailyLimit += 50
+                            }
+                        } label: {
+                            Image(systemName: "plus.circle")
+                        }
+                        .buttonStyle(.borderless) // Use borderless to avoid button chrome within the Form
                     }
                     
                     // Reminders
@@ -108,7 +126,9 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Einstellungen")
+            #if os(iOS)
             .navigationBarTitleDisplayMode(.large)
+            #endif
         }
     }
     
@@ -195,6 +215,8 @@ struct PrivacyPolicyView: View {
             .padding()
         }
         .navigationTitle("Datenschutz")
+        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        #endif
     }
 } 
