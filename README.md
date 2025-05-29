@@ -76,7 +76,6 @@ Die App enthält folgende Standard-Favoriten beim ersten Start:
 - ☕ Filterkaffee (120 mg)
 - ☕ Cappuccino (80 mg)
 - 🍃 Schwarztee (50 mg)
-- 🥤 Cola (40 mg)
 - ⚡ Energy Drink (80 mg)
 
 ## Zukünftige Erweiterungen

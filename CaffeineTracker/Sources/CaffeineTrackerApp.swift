@@ -27,7 +27,7 @@ struct CaffeineTrackerApp: App {
                     FavoriteDrink(name: "Filterkaffee", caffeineMg: 120, iconName: "cup.and.saucer.fill"),
                     FavoriteDrink(name: "Cappuccino", caffeineMg: 80, iconName: "cup.and.saucer"),
                     FavoriteDrink(name: "Schwarztee", caffeineMg: 50, iconName: "leaf.fill"),
-                    FavoriteDrink(name: "Cola", caffeineMg: 40, iconName: "wineglass.fill"),
+                    // FavoriteDrink(name: "Cola", caffeineMg: 40, iconName: "wineglass.fill"),
                     FavoriteDrink(name: "Energy Drink", caffeineMg: 80, iconName: "bolt.fill")
                 ]
                 
