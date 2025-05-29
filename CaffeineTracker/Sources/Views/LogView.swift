@@ -3,113 +3,126 @@ import SwiftData
 
 struct LogView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query(sort: [SortDescriptor<ConsumptionEntry>(\.timestamp, order: .reverse)])
-    private var consumptionEntries: [ConsumptionEntry]
-
+    @Query(sort: \ConsumptionEntry.timestamp, order: .reverse) private var entries: [ConsumptionEntry]
+    @AppStorage("dailyLimitMg") private var dailyLimit: Int = 400
+    @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
+    
     // Group entries by day
-    private var groupedEntries: [Date: [ConsumptionEntry]] {
-        Dictionary(grouping: consumptionEntries) { entry in
-            Calendar.current.startOfDay(for: entry.timestamp)
+    private var groupedEntries: [(date: Date, entries: [ConsumptionEntry], totalMg: Int)] {
+        let calendar = Calendar.current
+        let grouped = Dictionary(grouping: entries) { entry in
+            calendar.startOfDay(for: entry.timestamp)
         }
+        
+        return grouped.map { (date, dayEntries) in
+            let total = dayEntries.reduce(0) { $0 + $1.caffeineMg }
+            return (date: date, entries: dayEntries, totalMg: total)
+        }
+        .sorted { $0.date > $1.date }
     }
-
-    // Sorted array of dates for section headers
-    private var sortedDays: [Date] {
-        groupedEntries.keys.sorted(by: { $0 > $1 })
-    }
-
+    
     var body: some View {
         NavigationStack {
-            if consumptionEntries.isEmpty {
-                ContentUnavailableView(
-                    "Keine Einträge",
-                    systemImage: "list.bullet.clipboard",
-                    description: Text("Dein Koffeinkonsum wird hier protokolliert, sobald du Getränke hinzufügst.")
-                )
-                .navigationTitle("Protokoll")
-            } else {
-                List {
-                    ForEach(sortedDays, id: \.self) { day in
-                        Section(header: Text(formatDateHeader(day))) {
-                            ForEach(groupedEntries[day] ?? []) { entry in
-                                HStack {
-                                    Image(systemName: entry.iconName)
-                                        .foregroundColor(.secondary) // Subtle icon color
-                                        .font(.callout)
-                                    VStack(alignment: .leading) {
-                                        Text(entry.drinkName)
-                                        Text("\(entry.caffeineMg) mg")
-                                            .font(.caption)
-                                            .foregroundColor(.secondary)
-                                    }
-                                    Spacer()
-                                    Text(entry.timestamp, style: .time)
-                                        .font(.caption)
-                                        .foregroundColor(.secondary)
+            Group {
+                if entries.isEmpty {
+                    ContentUnavailableView(
+                        "Keine Einträge",
+                        systemImage: "clock.arrow.circlepath",
+                        description: Text("Deine konsumierten Getränke werden hier angezeigt.")
+                    )
+                } else {
+                    List {
+                        ForEach(groupedEntries, id: \.date) { group in
+                            Section {
+                                ForEach(group.entries) { entry in
+                                    LogEntryRow(entry: entry)
+                                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                            Button(role: .destructive) {
+                                                deleteEntry(entry)
+                                            } label: {
+                                                Label("Löschen", systemImage: "trash")
+                                            }
+                                        }
                                 }
+                            } header: {
+                                HStack {
+                                    Text(dateFormatter.string(from: group.date))
+                                        .font(.headline)
+                                        .foregroundStyle(.primary)
+                                    
+                                    Spacer()
+                                    
+                                    Text("\(group.totalMg) mg")
+                                        .font(.subheadline)
+                                        .foregroundStyle(group.totalMg > dailyLimit ? .red : .secondary)
+                                }
+                                .textCase(nil)
                             }
-                            .onDelete(perform: { indexSet in
-                                deleteEntries(at: indexSet, for: day)
-                            })
                         }
                     }
-                }
-                .listStyle(.insetGrouped) // Or .plain, depending on desired Apple feel
-                .navigationTitle("Protokoll")
-                .toolbar {
-                    if !consumptionEntries.isEmpty {
-                        EditButton()
-                    }
+                    .listStyle(.plain)
                 }
             }
-        }
-    }
-
-    private func formatDateHeader(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .full // e.g., "Tuesday, May 28, 2024"
-        formatter.doesRelativeDateFormatting = true // e.g., "Today", "Yesterday"
-        return formatter.string(from: date)
-    }
-
-    private func deleteEntries(at offsets: IndexSet, for day: Date) {
-        guard let dayEntries = groupedEntries[day] else { return }
-        offsets.forEach { index in
-            let entryToDelete = dayEntries[index]
-            modelContext.delete(entryToDelete)
-            triggerHapticFeedback(style: .medium) // Haptic feedback for delete
-            // TODO: Optional HealthKit: delete corresponding sample
+            .navigationTitle("Protokoll")
+            .navigationBarTitleDisplayMode(.large)
         }
     }
     
-    private func triggerHapticFeedback(style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {
-        let generator = UIImpactFeedbackGenerator(style: style)
-        generator.impactOccurred()
+    private func deleteEntry(_ entry: ConsumptionEntry) {
+        modelContext.delete(entry)
+        
+        // Haptic feedback
+        if hapticFeedbackEnabled {
+            let impactFeedback = UIImpactFeedbackGenerator(style: .medium)
+            impactFeedback.impactOccurred()
+        }
     }
 }
 
-#Preview {
-    let config = ModelConfiguration(isStoredInMemoryOnly: true)
-    let container = try! ModelContainer(for: ConsumptionEntry.self, FavoriteDrink.self, configurations: config)
-
-    // Sample Data for LogView Preview
-    let calendar = Calendar.current
-    let today = Date()
-    let yesterday = calendar.date(byAdding: .day, value: -1, to: today)!
-    let dayBeforeYesterday = calendar.date(byAdding: .day, value: -2, to: today)!
-
-    let entry1 = ConsumptionEntry(timestamp: calendar.date(byAdding: .hour, value: -2, to: today)!, drinkName: "Espresso", caffeineMg: 80, iconName: "cup.and.saucer.fill")
-    let entry2 = ConsumptionEntry(timestamp: calendar.date(byAdding: .hour, value: -5, to: today)!, drinkName: "Cola", caffeineMg: 40, iconName: "takeoutbag.and.cup.and.straw.fill")
-    let entry3 = ConsumptionEntry(timestamp: calendar.date(byAdding: .hour, value: -10, to: yesterday)!, drinkName: "Filterkaffee", caffeineMg: 120, iconName: "mug.fill")
-    let entry4 = ConsumptionEntry(timestamp: calendar.date(byAdding: .hour, value: -1, to: dayBeforeYesterday)!, drinkName: "Mate", caffeineMg: 75, iconName: "leaf.fill")
+struct LogEntryRow: View {
+    let entry: ConsumptionEntry
     
-    container.mainContext.insert(entry1)
-    container.mainContext.insert(entry2)
-    container.mainContext.insert(entry3)
-    container.mainContext.insert(entry4)
-
-    return NavigationStack {
-        LogView()
+    var body: some View {
+        HStack {
+            // Time
+            Text(timeFormatter.string(from: entry.timestamp))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .frame(width: 50, alignment: .leading)
+            
+            // Icon and name
+            HStack(spacing: 12) {
+                Image(systemName: entry.iconName)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .frame(width: 20)
+                
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(entry.drinkName)
+                        .font(.body)
+                    
+                    Text("\(entry.caffeineMg) mg")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            
+            Spacer()
+        }
+        .padding(.vertical, 4)
     }
-    .modelContainer(container)
-} 
+}
+
+// Date formatters
+private let dateFormatter: DateFormatter = {
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "de_DE")
+    formatter.dateFormat = "EEEE, d. MMMM yyyy"
+    return formatter
+}()
+
+private let timeFormatter: DateFormatter = {
+    let formatter = DateFormatter()
+    formatter.timeStyle = .short
+    return formatter
+}() 

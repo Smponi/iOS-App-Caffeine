@@ -1,125 +1,200 @@
 import SwiftUI
-
-// Define keys for AppStorage to ensure consistency
-extension AppStorageKeys {
-    static let remindersEnabled = "remindersEnabled"
-    static let dailyCaffeineLimit = "dailyCaffeineLimit"
-    static let hapticFeedbackEnabled = "hapticFeedbackEnabled"
-    static let healthKitSyncEnabled = "healthKitSyncEnabled"
-    // Add other keys as needed
-}
-
-// Helper struct to namespace the keys, not strictly necessary but good practice
-struct AppStorageKeys {}
+import UserNotifications
 
 struct SettingsView: View {
-    @AppStorage(AppStorageKeys.remindersEnabled) private var remindersEnabled: Bool = false
-    @AppStorage(AppStorageKeys.dailyCaffeineLimit) private var dailyCaffeineLimit: Int = 400 // Default 400mg
-    @AppStorage(AppStorageKeys.hapticFeedbackEnabled) private var hapticFeedbackEnabled: Bool = true
-    // For HealthKit, we'd also need to manage permissions and actual sync logic.
-    // This toggle would control the user's preference.
-    @AppStorage(AppStorageKeys.healthKitSyncEnabled) private var healthKitSyncEnabled: Bool = false
-
-    // For the daily limit picker/stepper
-    private let caffeineLimitStep = 25
-    private let caffeineLimitRange = 0...1000
-
+    @AppStorage("dailyLimitMg") private var dailyLimit: Int = 400
+    @AppStorage("remindersEnabled") private var remindersEnabled: Bool = false
+    @AppStorage("sleepModeEnabled") private var sleepModeEnabled: Bool = false
+    @AppStorage("sleepModeStart") private var sleepModeStart: Date = defaultSleepStart
+    @AppStorage("sleepModeEnd") private var sleepModeEnd: Date = defaultSleepEnd
+    @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
+    
+    static let defaultSleepStart: Date = {
+        let components = DateComponents(hour: 22, minute: 0)
+        return Calendar.current.date(from: components) ?? Date()
+    }()
+    
+    static let defaultSleepEnd: Date = {
+        let components = DateComponents(hour: 6, minute: 0)
+        return Calendar.current.date(from: components) ?? Date()
+    }()
+    
     var body: some View {
         NavigationStack {
-            Form { // Using Form for standard iOS settings look and feel
-                Section(header: Text("Benachrichtigungen & Limits")) {
-                    Toggle(isOn: $remindersEnabled) {
-                        HStack {
-                            Image(systemName: "bell.fill")
-                                .foregroundColor(.yellow) // Example color
-                            Text("Erinnerungen")
+            Form {
+                // Notifications & Limits Section
+                Section {
+                    // Daily Limit
+                    HStack {
+                        Label("Tageslimit", systemImage: "gauge.medium")
+                        
+                        Spacer()
+                        
+                        if dailyLimit > 0 {
+                            Stepper("\(dailyLimit) mg", value: $dailyLimit, in: 0...1000, step: 50)
+                                .labelsHidden()
+                        } else {
+                            Stepper("Kein Limit", value: $dailyLimit, in: 0...1000, step: 50)
+                                .labelsHidden()
                         }
                     }
                     
-                    // Daily Caffeine Limit Setting
-                    VStack(alignment: .leading) {
-                        HStack {
-                             Image(systemName: "scalemass.fill")
-                                .foregroundColor(.orange) // Example color
-                            Text("Tageslimit Koffein")
-                        }
-                        Stepper("\(dailyCaffeineLimit) mg", value: $dailyCaffeineLimit, in: caffeineLimitRange, step: caffeineLimitStep)
-                            .onChange(of: dailyCaffeineLimit) {
-                                triggerHapticFeedback(style: .light)
-                            }
+                    // Reminders
+                    Toggle(isOn: $remindersEnabled) {
+                        Label("Erinnerungen", systemImage: "bell.fill")
                     }
-                    .padding(.vertical, 4) // Add some padding for the Stepper row
-                }
-
-                Section(header: Text("Integrationen")) {
-                    Toggle(isOn: $healthKitSyncEnabled) {
-                        HStack {
-                            Image(systemName: "heart.fill")
-                                .foregroundColor(.red) // Example color
-                            Text("Mit Apple Health synchronisieren")
+                    .onChange(of: remindersEnabled) { _, newValue in
+                        if newValue {
+                            requestNotificationPermission()
                         }
                     }
-                    .onChange(of: healthKitSyncEnabled) {
-                        if healthKitSyncEnabled {
-                            // TODO: Request HealthKit authorization
-                            print("HealthKit sync enabled - placeholder for authorization request")
-                        } else {
-                            print("HealthKit sync disabled")
-                        }
-                        triggerHapticFeedback(style: .light)
+                    
+                    // Sleep Mode
+                    Toggle(isOn: $sleepModeEnabled) {
+                        Label("Schlafmodus", systemImage: "moon.fill")
                     }
-                }
-
-                Section(header: Text("Feedback")) {
-                    Toggle(isOn: $hapticFeedbackEnabled) {
-                        HStack {
-                            Image(systemName: "iphone.gen3.radiowaves.left.and.right") // More specific than just 'iphone.radiowaves.left.and.right'
-                                .foregroundColor(.blue) // Example color
-                            Text("Haptisches Feedback")
-                        }
+                    
+                    if sleepModeEnabled {
+                        DatePicker("Beginn", selection: $sleepModeStart, displayedComponents: .hourAndMinute)
+                            .datePickerStyle(.compact)
+                        
+                        DatePicker("Ende", selection: $sleepModeEnd, displayedComponents: .hourAndMinute)
+                            .datePickerStyle(.compact)
                     }
-                    .onChange(of: hapticFeedbackEnabled) {
-                         triggerHapticFeedback(style: .light) // Feedback for changing the setting itself
+                } header: {
+                    Text("Benachrichtigungen & Limits")
+                } footer: {
+                    if sleepModeEnabled {
+                        Text("Während des Schlafmodus werden keine Erinnerungen gesendet.")
                     }
                 }
                 
-                Section(header: Text("Über die App")) {
-                    HStack {
-                        Text("App-Version")
-                        Spacer()
-                        Text(appVersion())
-                            .foregroundColor(.secondary)
+                // Feedback Section
+                Section {
+                    Toggle(isOn: $hapticFeedbackEnabled) {
+                        Label("Haptisches Feedback", systemImage: "hand.tap.fill")
                     }
-                    // Link to App Store Review, Privacy Policy etc. could go here
+                } header: {
+                    Text("Feedback")
+                } footer: {
+                    Text("Vibrationsfeedback bei Aktionen in der App.")
+                }
+                
+                // About Section
+                Section {
+                    HStack {
+                        Text("Version")
+                        Spacer()
+                        Text(appVersion)
+                            .foregroundStyle(.secondary)
+                    }
+                    
+                    Link(destination: URL(string: "https://apps.apple.com/app/id123456789")!) {
+                        HStack {
+                            Text("App bewerten")
+                            Spacer()
+                            Image(systemName: "star.fill")
+                                .foregroundStyle(.yellow)
+                        }
+                    }
+                    
+                    NavigationLink {
+                        PrivacyPolicyView()
+                    } label: {
+                        Text("Datenschutz")
+                    }
+                } header: {
+                    Text("Über")
                 }
             }
             .navigationTitle("Einstellungen")
-            .onChange(of: dailyCaffeineLimit) { oldValue, newValue in
-                 // Persist to UserDefaults, @AppStorage handles this automatically
-                 // This callback is mostly for additional actions if needed.
-                 print("Daily caffeine limit changed to \(newValue) mg")
-            }
-            // Similar onChange for other settings if specific actions are needed upon change
+            .navigationBarTitleDisplayMode(.large)
         }
     }
     
-    private func appVersion() -> String {
-        return Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "N/A"
+    private var appVersion: String {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+        return "\(version) (\(build))"
     }
-
-    private func triggerHapticFeedback(style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {
-        // Only trigger if haptics are globally enabled by the user in *this* app's settings
-        if hapticFeedbackEnabled {
-            let generator = UIImpactFeedbackGenerator(style: style)
-            generator.impactOccurred()
+    
+    private func requestNotificationPermission() {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
+            if granted {
+                scheduleNotifications()
+            } else {
+                DispatchQueue.main.async {
+                    remindersEnabled = false
+                }
+            }
         }
+    }
+    
+    private func scheduleNotifications() {
+        // Cancel all existing notifications
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        
+        guard remindersEnabled else { return }
+        
+        // Schedule morning reminder at 9:00
+        let morningContent = UNMutableNotificationContent()
+        morningContent.title = "Guten Morgen!"
+        morningContent.body = "Zeit für deinen ersten Kaffee? Vergiss nicht zu tracken!"
+        morningContent.sound = .default
+        
+        var morningComponents = DateComponents()
+        morningComponents.hour = 9
+        morningComponents.minute = 0
+        
+        let morningTrigger = UNCalendarNotificationTrigger(dateMatching: morningComponents, repeats: true)
+        let morningRequest = UNNotificationRequest(identifier: "morning_reminder", content: morningContent, trigger: morningTrigger)
+        
+        UNUserNotificationCenter.current().add(morningRequest)
+        
+        // Schedule afternoon reminder at 14:00
+        let afternoonContent = UNMutableNotificationContent()
+        afternoonContent.title = "Nachmittags-Check"
+        afternoonContent.body = "Wie viel Koffein hast du heute schon getrunken?"
+        afternoonContent.sound = .default
+        
+        var afternoonComponents = DateComponents()
+        afternoonComponents.hour = 14
+        afternoonComponents.minute = 0
+        
+        let afternoonTrigger = UNCalendarNotificationTrigger(dateMatching: afternoonComponents, repeats: true)
+        let afternoonRequest = UNNotificationRequest(identifier: "afternoon_reminder", content: afternoonContent, trigger: afternoonTrigger)
+        
+        UNUserNotificationCenter.current().add(afternoonRequest)
     }
 }
 
-#Preview {
-    NavigationStack {
-        SettingsView()
+struct PrivacyPolicyView: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Text("Datenschutzerklärung")
+                    .font(.largeTitle)
+                    .bold()
+                    .padding(.bottom)
+                
+                Text("Datenerfassung")
+                    .font(.headline)
+                
+                Text("Diese App speichert alle Daten lokal auf deinem Gerät. Es werden keine persönlichen Daten an externe Server übertragen.")
+                
+                Text("HealthKit Integration")
+                    .font(.headline)
+                
+                Text("Wenn aktiviert, werden Koffeinkonsum-Daten mit Apple Health synchronisiert. Diese Daten bleiben in deinem persönlichen iCloud-Konto und werden nicht mit dem App-Entwickler geteilt.")
+                
+                Text("Kontakt")
+                    .font(.headline)
+                
+                Text("Bei Fragen zum Datenschutz kontaktiere uns unter: privacy@example.com")
+            }
+            .padding()
+        }
+        .navigationTitle("Datenschutz")
+        .navigationBarTitleDisplayMode(.inline)
     }
-    // No model container needed for settings usually, unless settings are in SwiftData
-    // .modelContainer(for: [FavoriteDrink.self, ConsumptionEntry.self])
 } 

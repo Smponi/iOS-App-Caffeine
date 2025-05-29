@@ -3,168 +3,139 @@ import SwiftData
 
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
-    @State private var showingUndoButton = false
-    @State private var lastAddedEntry: ConsumptionEntry?
-
-    // Fetch today's consumption entries
-    @Query(sort: [SortDescriptor<ConsumptionEntry>(\.timestamp, order: .reverse)])
-    private var consumptionEntries: [ConsumptionEntry]
-
-    // Fetch favorite drinks, sorted by user-defined order
-    @Query(sort: [SortDescriptor<FavoriteDrink>(\.order)])
-    private var favoriteDrinks: [FavoriteDrink]
-
-    // Access dailyCaffeineLimit from AppStorage
-    @AppStorage(AppStorageKeys.dailyCaffeineLimit) private var dailyCaffeineLimitSetting: Int = 400
-    // Access hapticFeedbackEnabled from AppStorage
-    @AppStorage(AppStorageKeys.hapticFeedbackEnabled) private var hapticFeedbackEnabled: Bool = true
-
-    private var todaysCaffeineTotal: Int {
-        consumptionEntries
-            .filter { Calendar.current.isDateInToday($0.timestamp) }
-            .reduce(0) { $0 + $1.caffeineMg }
+    @Query(sort: \FavoriteDrink.sortOrder) private var favorites: [FavoriteDrink]
+    @AppStorage("dailyLimitMg") private var dailyLimit: Int = 400
+    @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
+    
+    private var todayEntries: [ConsumptionEntry] {
+        let calendar = Calendar.current
+        let startOfDay = calendar.startOfDay(for: Date())
+        return entries.filter { entry in
+            entry.timestamp >= startOfDay
+        }
+    }
+    
+    @Query private var entries: [ConsumptionEntry]
+    
+    private var todayCaffeine: Int {
+        todayEntries.reduce(0) { $0 + $1.caffeineMg }
     }
     
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading) {
-                // Daily Caffeine Summary
-                HStack {
-                    Text("\(todaysCaffeineTotal) mg")
-                        .font(.largeTitle)
-                        .fontWeight(.semibold)
-                    Text("von \(dailyCaffeineLimitSetting) mg Tageslimit")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.horizontal)
-                .padding(.top)
-
-                Text("Favoriten")
-                    .font(.headline)
-                    .padding(.horizontal)
-                    .padding(.top)
-
-                // Favorites List
-                if favoriteDrinks.isEmpty {
-                    ContentUnavailableView(
-                        "Keine Favoriten",
-                        systemImage: "heart.slash",
-                        description: Text("Füge Getränke zu deinen Favoriten hinzu, um sie hier schnell zu loggen.")
-                    )
-                } else {
-                    List {
-                        ForEach(favoriteDrinks) { drink in
-                            Button(action: {
-                                logDrink(drink)
-                            }) {
-                                HStack {
-                                    Image(systemName: drink.iconName)
-                                        .foregroundColor(.accentColor)
-                                    VStack(alignment: .leading) {
-                                        Text(drink.name)
-                                            .font(.headline)
-                                        Text("~\(drink.caffeineMg) mg")
-                                            .font(.caption)
-                                            .foregroundColor(.secondary)
+            ScrollView {
+                VStack(spacing: 24) {
+                    // Daily Summary
+                    VStack(spacing: 8) {
+                        Text("\(todayCaffeine) mg")
+                            .font(.system(size: 48, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.primary)
+                        
+                        if dailyLimit > 0 {
+                            Text("von \(dailyLimit) mg Tageslimit")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            
+                            ProgressView(value: Double(todayCaffeine), total: Double(dailyLimit))
+                                .tint(todayCaffeine > dailyLimit ? .red : .accentColor)
+                                .scaleEffect(x: 1, y: 2, anchor: .center)
+                        } else {
+                            Text("heute")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.top, 20)
+                    
+                    // Favorites Grid
+                    if favorites.isEmpty {
+                        ContentUnavailableView(
+                            "Keine Favoriten",
+                            systemImage: "heart.slash",
+                            description: Text("Füge deine Lieblingsgetränke im Favoriten-Tab hinzu.")
+                        )
+                        .padding(.top, 40)
+                    } else {
+                        VStack(alignment: .leading, spacing: 16) {
+                            Text("Schnellauswahl")
+                                .font(.headline)
+                                .foregroundStyle(.secondary)
+                                .padding(.horizontal)
+                            
+                            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))], spacing: 16) {
+                                ForEach(favorites) { favorite in
+                                    FavoriteButton(favorite: favorite) {
+                                        addConsumption(favorite)
                                     }
                                 }
                             }
-                            .buttonStyle(.plain) // Use plain button style for list items
+                            .padding(.horizontal)
                         }
                     }
-                    .listStyle(.plain) // Use plain list style
+                    
+                    Spacer(minLength: 100)
                 }
-                
-                Spacer() // Pushes content to the top
             }
             .navigationTitle("Heute")
-            .toolbar {
-                if showingUndoButton {
-                    ToolbarItem(placement: .bottomBar) {
-                        Button("Rückgängig") {
-                            undoLastLog()
-                        }
-                    }
-                }
-            }
+            .navigationBarTitleDisplayMode(.large)
         }
     }
-
-    private func logDrink(_ drink: FavoriteDrink) {
-        let newEntry = ConsumptionEntry(
-            drinkName: drink.name,
-            caffeineMg: drink.caffeineMg,
-            iconName: drink.iconName,
-            favoriteDrinkID: drink.id
+    
+    private func addConsumption(_ favorite: FavoriteDrink) {
+        let entry = ConsumptionEntry(
+            drinkName: favorite.name,
+            caffeineMg: favorite.caffeineMg,
+            iconName: favorite.iconName
         )
-        modelContext.insert(newEntry)
-        lastAddedEntry = newEntry // Store for potential undo
-        triggerHapticFeedback()
-        showUndoTemporarily()
-
-        // TODO: Optional HealthKit integration
-    }
-
-    private func undoLastLog() {
-        if let entryToUndo = lastAddedEntry {
-            // Ensure the entry is still in the context before deleting
-            // This check might be more complex if entries could be deleted by other means
-            if let fetchedEntry = consumptionEntries.first(where: { $0.id == entryToUndo.id }) {
-                 modelContext.delete(fetchedEntry)
-                 lastAddedEntry = nil
-                 showingUndoButton = false
-                 triggerHapticFeedback(style: .heavy) // Different feedback for undo
-            } else {
-                // Entry might have been deleted already or context changed
-                print("Could not find entry to undo in current context.")
-                lastAddedEntry = nil
-                showingUndoButton = false;
-            }
-        }
-    }
-
-    private func showUndoTemporarily() {
-        showingUndoButton = true
-        // Hide the undo button after a few seconds
-        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-            if lastAddedEntry != nil { // Only hide if no other log happened in between
-                 showingUndoButton = false
-            }
-        }
-    }
-
-    private func triggerHapticFeedback(style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {
-        // Check app-specific setting for haptics
+        
+        modelContext.insert(entry)
+        
+        // Haptic feedback
         if hapticFeedbackEnabled {
-            let generator = UIImpactFeedbackGenerator(style: style)
-            generator.impactOccurred()
+            let impactFeedback = UIImpactFeedbackGenerator(style: .light)
+            impactFeedback.impactOccurred()
         }
     }
 }
 
-#Preview {
-    // It's good practice to inject some sample data for previews
-    // and also ensure the model container is set up.
-    let config = ModelConfiguration(isStoredInMemoryOnly: true)
-    let container = try! ModelContainer(for: FavoriteDrink.self, ConsumptionEntry.self, configurations: config)
-
-    // Sample Data
-    let sampleFavorite1 = FavoriteDrink(name: "Espresso", caffeineMg: 80, iconName: "cup.and.saucer.fill", order: 0)
-    let sampleFavorite2 = FavoriteDrink(name: "Filterkaffee", caffeineMg: 120, iconName: "mug.fill", order: 1)
-    let sampleFavorite3 = FavoriteDrink(name: "Cola", caffeineMg: 40, iconName: "takeoutbag.and.cup.and.straw.fill", order: 2)
-    container.mainContext.insert(sampleFavorite1)
-    container.mainContext.insert(sampleFavorite2)
-    container.mainContext.insert(sampleFavorite3)
+struct FavoriteButton: View {
+    let favorite: FavoriteDrink
+    let action: () -> Void
+    @State private var isPressed = false
     
-    let sampleEntry1 = ConsumptionEntry(drinkName: "Espresso", caffeineMg: 80, iconName: "cup.and.saucer.fill", favoriteDrinkID: sampleFavorite1.id)
-    // Simulate it was logged a bit earlier today
-    sampleEntry1.timestamp = Calendar.current.date(byAdding: .hour, value: -2, to: Date())!
-    container.mainContext.insert(sampleEntry1)
-
-
-    return NavigationStack {
-        HomeView()
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 8) {
+                Image(systemName: favorite.iconName)
+                    .font(.system(size: 28))
+                    .foregroundStyle(.tint)
+                    .frame(height: 35)
+                
+                Text(favorite.name)
+                    .font(.caption)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.primary)
+                
+                Text("\(favorite.caffeineMg) mg")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 100)
+            .background(Color(UIColor.secondarySystemGroupedBackground))
+            .cornerRadius(12)
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color(UIColor.separator), lineWidth: 0.5)
+            )
+            .scaleEffect(isPressed ? 0.95 : 1.0)
+        }
+        .buttonStyle(.plain)
+        .onLongPressGesture(minimumDuration: 0, maximumDistance: .infinity, pressing: { pressing in
+            withAnimation(.easeInOut(duration: 0.1)) {
+                isPressed = pressing
+            }
+        }, perform: {})
     }
-    .modelContainer(container)
 } 
