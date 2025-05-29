@@ -7,6 +7,9 @@ struct HomeView: View {
     @Query(sort: \FavoriteDrink.sortOrder) private var favorites: [FavoriteDrink]
     @AppStorage("dailyLimitMg") private var dailyLimit: Int = 400
     @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
+    @State private var showUndoNotification = false
+    @State private var lastAddedEntry: ConsumptionEntry?
+    @State private var notificationMessage = ""
     
     private var todayEntries: [ConsumptionEntry] {
         let calendar = Calendar.current
@@ -91,6 +94,17 @@ struct HomeView: View {
             }
             .navigationTitle("Heute")
             .navigationBarTitleDisplayMode(.large)
+            .overlay(
+                VStack {
+                    Spacer()
+                    UndoNotificationView(
+                        message: notificationMessage,
+                        undoAction: undoLastEntry,
+                        isVisible: $showUndoNotification
+                    )
+                }
+                .animation(.spring(), value: showUndoNotification)
+            )
         }
     }
     
@@ -102,11 +116,29 @@ struct HomeView: View {
         )
         
         modelContext.insert(entry)
+        lastAddedEntry = entry
+        notificationMessage = favorite.name + " hinzugefügt"
+        showUndoNotification = true
+        
+        // Dismiss notification after a few seconds
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+            if entry == lastAddedEntry { // Only hide if it's still the same undoable action
+                showUndoNotification = false
+            }
+        }
         
         // Haptic feedback
         if hapticFeedbackEnabled {
             let impactFeedback = UIImpactFeedbackGenerator(style: .light)
             impactFeedback.impactOccurred()
+        }
+    }
+
+    private func undoLastEntry() {
+        if let entryToRemove = lastAddedEntry {
+            modelContext.delete(entryToRemove)
+            lastAddedEntry = nil
+            showUndoNotification = false
         }
     }
 }
@@ -150,5 +182,42 @@ struct FavoriteButton: View {
                 isPressed = pressing
             }
         }, perform: {})
+    }
+}
+
+struct UndoNotificationView: View {
+    let message: String
+    let undoAction: () -> Void
+    @Binding var isVisible: Bool
+
+    var body: some View {
+        if isVisible {
+            HStack {
+                Text(message)
+                    .foregroundColor(.white)
+
+                Spacer()
+
+                Button {
+                    undoAction()
+                } label: {
+                    Text("Rückgängig")
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(Color.white.opacity(0.2))
+                        .cornerRadius(8)
+                }
+            }
+            .padding()
+            .background(Color.black.opacity(0.75))
+            .cornerRadius(12)
+            .shadow(radius: 5)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .onAppear {
+                // This could be used for auto-dismissal if not handled by the parent view
+            }
+            .padding(.horizontal)
+        }
     }
 } 
