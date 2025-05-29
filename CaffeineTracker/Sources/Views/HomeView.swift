@@ -1,6 +1,5 @@
 import SwiftUI
 import SwiftData
-import UIKit // Keep UIKit for UIImpactFeedbackGenerator and system colors via Color(UIColor.xxx)
 
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
@@ -102,6 +101,7 @@ struct HomeView: View {
                         undoAction: undoLastEntry,
                         isVisible: $showUndoNotification
                     )
+                    .padding(.bottom, 10)
                 }
                 .animation(.spring(), value: showUndoNotification)
             )
@@ -125,12 +125,6 @@ struct HomeView: View {
             if entry == lastAddedEntry { // Only hide if it's still the same undoable action
                 showUndoNotification = false
             }
-        }
-        
-        // Haptic feedback
-        if hapticFeedbackEnabled {
-            let impactFeedback = UIImpactFeedbackGenerator(style: .light)
-            impactFeedback.impactOccurred()
         }
     }
 
@@ -168,11 +162,11 @@ struct FavoriteButton: View {
             }
             .frame(maxWidth: .infinity)
             .frame(height: 100)
-            .background(Color(UIColor.secondarySystemGroupedBackground))
+            .background(Color(white: 0.95))
             .cornerRadius(12)
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .stroke(Color(UIColor.separator), lineWidth: 0.5)
+                    .stroke(Color.gray.opacity(0.5), lineWidth: 0.5)
             )
             .scaleEffect(isPressed ? 0.95 : 1.0)
         }
@@ -194,7 +188,7 @@ struct UndoNotificationView: View {
         if isVisible {
             HStack {
                 Text(message)
-                    .foregroundColor(.white)
+                    .foregroundColor(.primary)
 
                 Spacer()
 
@@ -202,17 +196,17 @@ struct UndoNotificationView: View {
                     undoAction()
                 } label: {
                     Text("Rückgängig")
-                        .foregroundColor(.white)
+                        .foregroundColor(.blue)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .background(Color.white.opacity(0.2))
+                        .background(Color.blue.opacity(0.15))
                         .cornerRadius(8)
                 }
             }
             .padding()
-            .background(Color.black.opacity(0.75))
+            .background(Color(white: 0.95))
             .cornerRadius(12)
-            .shadow(radius: 5)
+            .shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 2)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .onAppear {
                 // This could be used for auto-dismissal if not handled by the parent view
