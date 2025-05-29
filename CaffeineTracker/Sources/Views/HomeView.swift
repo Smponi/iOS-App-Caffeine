@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit // Keep UIKit for UIImpactFeedbackGenerator and system colors via Color(UIColor.xxx)
 
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
@@ -27,23 +28,30 @@ struct HomeView: View {
                 VStack(spacing: 24) {
                     // Daily Summary
                     VStack(spacing: 8) {
-                        Text("\(todayCaffeine) mg")
-                            .font(.system(size: 48, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.primary)
-                        
-                        if dailyLimit > 0 {
-                            Text("von \(dailyLimit) mg Tageslimit")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                        ZStack {
+                            CaffeineRingView(currentValue: Double(todayCaffeine), maxValue: Double(dailyLimit))
                             
-                            ProgressView(value: Double(todayCaffeine), total: Double(dailyLimit))
-                                .tint(todayCaffeine > dailyLimit ? .red : .accentColor)
-                                .scaleEffect(x: 1, y: 2, anchor: .center)
-                        } else {
-                            Text("heute")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                            VStack {
+                                Text("\(todayCaffeine) mg")
+                                    .font(.system(size: 24, weight: .semibold, design: .rounded))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.7)
+                                    .foregroundStyle(.primary)
+                                
+                                if dailyLimit > 0 {
+                                    Text("von \(dailyLimit) mg")
+                                        .font(.caption)
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.8)
+                                        .foregroundStyle(.secondary)
+                                } else {
+                                    Text("heute")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
                         }
+                        .padding(.top, 20)
                     }
                     .padding(.top, 20)
                     

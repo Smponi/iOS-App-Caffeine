@@ -142,11 +142,11 @@ struct AddFavoriteView: View {
                                     .frame(width: 50, height: 50)
                                     .background(
                                         RoundedRectangle(cornerRadius: 10)
-                                            .fill(selectedIcon == icon ? Color.accentColor : Color(UIColor.secondarySystemGroupedBackground))
+                                            .fill(selectedIcon == icon ? Color.accentColor : Color(uiColor: .secondarySystemGroupedBackground))
                                     )
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 10)
-                                            .stroke(Color(UIColor.separator), lineWidth: selectedIcon == icon ? 0 : 1)
+                                            .stroke(Color(uiColor: .separator), lineWidth: selectedIcon == icon ? 0 : 1)
                                     )
                                     .onTapGesture {
                                         selectedIcon = icon
@@ -251,11 +251,11 @@ struct FavoriteDetailView: View {
                                 .frame(width: 50, height: 50)
                                 .background(
                                     RoundedRectangle(cornerRadius: 10)
-                                        .fill(selectedIcon == icon ? Color.accentColor : Color(UIColor.secondarySystemGroupedBackground))
+                                        .fill(selectedIcon == icon ? Color.accentColor : Color(uiColor: .secondarySystemGroupedBackground))
                                 )
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 10)
-                                        .stroke(Color(UIColor.separator), lineWidth: selectedIcon == icon ? 0 : 1)
+                                        .stroke(Color(uiColor: .separator), lineWidth: selectedIcon == icon ? 0 : 1)
                                 )
                                 .onTapGesture {
                                     selectedIcon = icon
