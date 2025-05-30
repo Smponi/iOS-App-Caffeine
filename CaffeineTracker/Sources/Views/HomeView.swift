@@ -9,6 +9,8 @@ struct HomeView: View {
     @State private var showUndoNotification = false
     @State private var lastAddedEntry: ConsumptionEntry?
     @State private var notificationMessage = ""
+    @State private var showSleepRatingSheet = false
+    @Query(sort: \SleepRating.dateStamp, order: .reverse) private var sleepRatings: [SleepRating]
     
     private var todayEntries: [ConsumptionEntry] {
         let calendar = Calendar.current
@@ -22,6 +24,14 @@ struct HomeView: View {
     
     private var todayCaffeine: Int {
         todayEntries.reduce(0) { $0 + $1.caffeineMg }
+    }
+    
+    private var yesterdayStartOfDay: Date {
+        Calendar.current.startOfDay(for: Calendar.current.date(byAdding: .day, value: -1, to: Date())!)
+    }
+
+    private var hasRatedSleepForYesterday: Bool {
+        sleepRatings.contains { Calendar.current.isDate($0.dateStamp, inSameDayAs: yesterdayStartOfDay) }
     }
     
     var body: some View {
@@ -58,10 +68,35 @@ struct HomeView: View {
                                 }
                             }
                         }
-                        .padding(.top, 10)
                     }
-                    .padding(.top, 10)
                     
+                    Spacer()
+
+                    // Sleep Rating Button
+                    if !hasRatedSleepForYesterday && isMorning() {
+                        Button {
+                            showSleepRatingSheet = true
+                        } label: {
+                            HStack {
+                                Image(systemName: "powersleep")
+                                    .font(.headline)
+                                Text("Schlaf der letzten Nacht bewerten")
+                                    .font(.headline)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.callout)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .padding()
+                            .frame(maxWidth: .infinity)
+                            .background(Color(.systemGray6))
+                            .cornerRadius(10)
+                        }
+                        .padding(.horizontal)
+                        .padding(.bottom, 20)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
+
                     // Favorites Grid
                     if favorites.isEmpty {
                         ContentUnavailableView(
@@ -105,6 +140,14 @@ struct HomeView: View {
                 }
                 .animation(.spring(), value: showUndoNotification)
             )
+            .sheet(isPresented: $showSleepRatingSheet) {
+                SleepRatingSheetView(dateToRate: yesterdayStartOfDay) { quality in
+                    rateSleep(quality: quality, date: yesterdayStartOfDay)
+                    showSleepRatingSheet = false
+                }
+                .presentationDetents([.height(250), .medium]) // Adjust height as needed
+                .presentationDragIndicator(.visible)
+            }
         }
     }
     
@@ -135,6 +178,28 @@ struct HomeView: View {
             lastAddedEntry = nil
             showUndoNotification = false
         }
+    }
+
+    private func rateSleep(quality: SleepQuality, date: Date) {
+        let newRating = SleepRating(dateStamp: date, quality: quality)
+        modelContext.insert(newRating)
+        // Optionally, trigger haptic feedback
+        if hapticFeedbackEnabled {
+            #if canImport(UIKit)
+            // On iOS, use UIKit haptics
+            let impactFeedback = UIImpactFeedbackGenerator(style: .medium)
+            impactFeedback.impactOccurred()
+            #elseif canImport(AppKit)
+            // On macOS, potentially use NSFeedbackPerformer if a subtle haptic is desired
+            // For now, let's skip macOS haptics for this specific action or use a simple print statement
+            // print("Haptic feedback (macOS placeholder)")
+            #endif
+        }
+    }
+
+    private func isMorning() -> Bool {
+        let hour = Calendar.current.component(.hour, from: Date())
+        return hour >= 5 && hour < 14 // Define "morning/day" as 5 AM to 2 PM for rating previous night
     }
 }
 

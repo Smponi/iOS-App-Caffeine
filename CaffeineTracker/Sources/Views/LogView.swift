@@ -7,20 +7,44 @@ struct LogView: View {
     @Query(sort: \ConsumptionEntry.timestamp, order: .reverse) private var entries: [ConsumptionEntry]
     @AppStorage("dailyLimitMg") private var dailyLimit: Int = 400
     @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
+    @Query(sort: \SleepRating.dateStamp, order: .reverse) private var sleepRatings: [SleepRating]
     
     // Group entries by day
-    private var groupedEntries: [(date: Date, entries: [ConsumptionEntry], totalMg: Int, dailyLimitForDay: Int)] {
+    private var groupedEntries: [(date: Date, entries: [ConsumptionEntry], totalMg: Int, dailyLimitForDay: Int, sleepQuality: SleepQuality?)] {
         let calendar = Calendar.current
-        let grouped = Dictionary(grouping: entries) { entry in
+        let groupedConsumption = Dictionary(grouping: entries) { entry in
             calendar.startOfDay(for: entry.timestamp)
         }
-        
-        return grouped.map { (date, dayEntries) in
-            let total = dayEntries.reduce(0) { $0 + $1.caffeineMg }
-            let dailyLimitForDay = dayEntries.first?.dailyLimitAtConsumptionMg ?? 0 
-            return (date: date, entries: dayEntries, totalMg: total, dailyLimitForDay: dailyLimitForDay)
+
+        let sleepRatingsByDateStamp = Dictionary(grouping: sleepRatings) { $0.dateStamp }
+            .compactMapValues { $0.first?.quality } // Get the first rating if multiple exist for a day (shouldn't happen with .unique)
+
+        // Combine consumption entries with sleep ratings
+        var combinedGroupedData: [(date: Date, entries: [ConsumptionEntry], totalMg: Int, dailyLimitForDay: Int, sleepQuality: SleepQuality?)] = []
+
+        let allRelevantDates = Set(groupedConsumption.keys).union(sleepRatingsByDateStamp.keys).sorted(by: >)
+
+        for date in allRelevantDates {
+            let dayEntries = groupedConsumption[date] ?? []
+            let totalMg = dayEntries.reduce(0) { $0 + $1.caffeineMg }
+            // For dailyLimitForDay, we use the limit from the *first* entry of that day.
+            // If there are no entries, but there is a sleep rating, this will be 0.
+            // This is okay as the limit is tied to consumption.
+            let dailyLimitForDay = dayEntries.first?.dailyLimitAtConsumptionMg ?? 0
+            let sleepQualityForDay = sleepRatingsByDateStamp[date]
+
+            // We only add to the list if there are consumption entries OR a sleep rating for that day.
+            if !dayEntries.isEmpty || sleepQualityForDay != nil {
+                 combinedGroupedData.append((
+                    date: date,
+                    entries: dayEntries,
+                    totalMg: totalMg,
+                    dailyLimitForDay: dailyLimitForDay,
+                    sleepQuality: sleepQualityForDay
+                ))
+            }
         }
-        .sorted { $0.date > $1.date }
+        return combinedGroupedData.sorted { $0.date > $1.date }
     }
     
     var body: some View {
@@ -54,6 +78,11 @@ struct LogView: View {
                                     
                                     Spacer()
                                     
+                                    if let sleepQuality = group.sleepQuality {
+                                        Text(sleepQuality.emoji)
+                                            .font(.title3) // A bit larger to stand out
+                                    }
+                                    
                                     // Chip for daily total and indicator
                                     HStack(spacing: 6) {
                                         Text("\(group.totalMg) / \(group.dailyLimitForDay) mg")
@@ -70,6 +99,7 @@ struct LogView: View {
                                     .clipShape(Capsule())
                                 }
                                 .textCase(nil)
+                                .padding(.vertical, 4) // Add some padding to the header
                             }
                         }
                     }

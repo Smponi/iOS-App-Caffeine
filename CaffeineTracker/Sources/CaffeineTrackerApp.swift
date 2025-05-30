@@ -2,13 +2,17 @@
 
 import SwiftUI
 import SwiftData
+import UserNotifications
 
 @main
 struct CaffeineTrackerApp: App {
+    @StateObject private var appState = AppState()
+
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             FavoriteDrink.self,
             ConsumptionEntry.self,
+            SleepRating.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -45,11 +49,60 @@ struct CaffeineTrackerApp: App {
         }
     }()
 
+    init() {
+        requestNotificationPermission()
+        scheduleDailySleepRatingNotification()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(appState)
         }
         .modelContainer(sharedModelContainer)
+    }
+
+    func requestNotificationPermission() {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
+            if granted {
+                print("Notification permission granted.")
+            } else if let error = error {
+                print("Notification permission error: \(error.localizedDescription)")
+            }
+        }
+    }
+
+    func scheduleDailySleepRatingNotification() {
+        let center = UNUserNotificationCenter.current()
+
+        // Check if notification is already scheduled to avoid duplicates
+        center.getPendingNotificationRequests { requests in
+            if requests.contains(where: { $0.identifier == "dailySleepRatingReminder" }) {
+                print("Daily sleep rating notification already scheduled.")
+                return
+            }
+
+            let content = UNMutableNotificationContent()
+            content.title = "Schlafqualität eintragen"
+            content.body = "Wie hast du letzte Nacht geschlafen? Vergiss nicht, es in CaffeineTracker einzutragen!"
+            content.sound = .default
+
+            var dateComponents = DateComponents()
+            dateComponents.hour = 9 // 9 AM
+            dateComponents.minute = 0
+            // For a repeating notification
+            let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
+
+            let request = UNNotificationRequest(identifier: "dailySleepRatingReminder", content: content, trigger: trigger)
+
+            center.add(request) { error in
+                if let error = error {
+                    print("Error scheduling notification: \(error.localizedDescription)")
+                } else {
+                    print("Daily sleep rating notification scheduled successfully for 9:00 AM.")
+                }
+            }
+        }
     }
 }
 
@@ -85,4 +138,9 @@ struct ContentView: View {
             }
         }
     }
+}
+
+// You might have an AppState class like this, or manage state differently
+class AppState: ObservableObject {
+    // Your global app state properties can go here
 }
