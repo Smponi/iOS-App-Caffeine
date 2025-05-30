@@ -54,14 +54,20 @@ struct LogView: View {
                                     
                                     Spacer()
                                     
-                                    Text("\(group.totalMg) / \(group.dailyLimitForDay) mg")
-                                        .font(.subheadline)
-                                        .foregroundStyle(group.totalMg > group.dailyLimitForDay ? .red : .secondary)
-                                    
-                                    if group.dailyLimitForDay > 0 {
-                                        Image(systemName: group.totalMg > group.dailyLimitForDay ? "exclamationmark.triangle.fill" : "star.fill")
-                                            .foregroundStyle(group.totalMg > group.dailyLimitForDay ? .red : .green)
+                                    // Chip for daily total and indicator
+                                    HStack(spacing: 6) {
+                                        Text("\(group.totalMg) / \(group.dailyLimitForDay) mg")
+                                        
+                                        if group.dailyLimitForDay > 0 { // Show icon only if a limit was set
+                                            Image(systemName: group.totalMg > group.dailyLimitForDay ? "exclamationmark.triangle.fill" : "star.fill")
+                                        }
                                     }
+                                    .font(.subheadline)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 5)
+                                    .foregroundStyle(.white) // Text and icon color inside the chip
+                                    .background(group.totalMg > group.dailyLimitForDay && group.dailyLimitForDay > 0 ? Color.red : Color.green)
+                                    .clipShape(Capsule())
                                 }
                                 .textCase(nil)
                             }
