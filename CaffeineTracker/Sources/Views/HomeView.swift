@@ -112,7 +112,8 @@ struct HomeView: View {
         let entry = ConsumptionEntry(
             drinkName: favorite.name,
             caffeineMg: favorite.caffeineMg,
-            iconName: favorite.iconName
+            iconName: favorite.iconName,
+            dailyLimitAtConsumptionMg: dailyLimit
         )
         
         modelContext.insert(entry)

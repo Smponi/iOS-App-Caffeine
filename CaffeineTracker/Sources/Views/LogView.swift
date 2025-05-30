@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+// import UIKit // Remove this import as its usage is now conditional
 
 struct LogView: View {
     @Environment(\.modelContext) private var modelContext
@@ -8,7 +9,7 @@ struct LogView: View {
     @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
     
     // Group entries by day
-    private var groupedEntries: [(date: Date, entries: [ConsumptionEntry], totalMg: Int)] {
+    private var groupedEntries: [(date: Date, entries: [ConsumptionEntry], totalMg: Int, dailyLimitForDay: Int)] {
         let calendar = Calendar.current
         let grouped = Dictionary(grouping: entries) { entry in
             calendar.startOfDay(for: entry.timestamp)
@@ -16,7 +17,8 @@ struct LogView: View {
         
         return grouped.map { (date, dayEntries) in
             let total = dayEntries.reduce(0) { $0 + $1.caffeineMg }
-            return (date: date, entries: dayEntries, totalMg: total)
+            let dailyLimitForDay = dayEntries.first?.dailyLimitAtConsumptionMg ?? 0 
+            return (date: date, entries: dayEntries, totalMg: total, dailyLimitForDay: dailyLimitForDay)
         }
         .sorted { $0.date > $1.date }
     }
@@ -52,9 +54,14 @@ struct LogView: View {
                                     
                                     Spacer()
                                     
-                                    Text("\(group.totalMg) mg")
+                                    Text("\(group.totalMg) / \(group.dailyLimitForDay) mg")
                                         .font(.subheadline)
-                                        .foregroundStyle(group.totalMg > dailyLimit ? .red : .secondary)
+                                        .foregroundStyle(group.totalMg > group.dailyLimitForDay ? .red : .secondary)
+                                    
+                                    if group.dailyLimitForDay > 0 {
+                                        Image(systemName: group.totalMg > group.dailyLimitForDay ? "exclamationmark.triangle.fill" : "star.fill")
+                                            .foregroundStyle(group.totalMg > group.dailyLimitForDay ? .red : .green)
+                                    }
                                 }
                                 .textCase(nil)
                             }
@@ -72,10 +79,12 @@ struct LogView: View {
         modelContext.delete(entry)
         
         // Haptic feedback
+#if canImport(UIKit)
         if hapticFeedbackEnabled {
             let impactFeedback = UIImpactFeedbackGenerator(style: .medium)
             impactFeedback.impactOccurred()
         }
+#endif
     }
 }
 

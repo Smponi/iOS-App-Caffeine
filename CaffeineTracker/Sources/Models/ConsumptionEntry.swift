@@ -8,11 +8,13 @@ final class ConsumptionEntry {
     var drinkName: String = ""
     var caffeineMg: Int = 0
     var iconName: String = "cup.and.saucer"
+    var dailyLimitAtConsumptionMg: Int
     
-    init(drinkName: String, caffeineMg: Int, iconName: String = "cup.and.saucer", timestamp: Date = Date()) {
+    init(drinkName: String, caffeineMg: Int, iconName: String = "cup.and.saucer", timestamp: Date = Date(), dailyLimitAtConsumptionMg: Int) {
         self.drinkName = drinkName
         self.caffeineMg = caffeineMg
         self.iconName = iconName
         self.timestamp = timestamp
+        self.dailyLimitAtConsumptionMg = dailyLimitAtConsumptionMg
     }
 } 
