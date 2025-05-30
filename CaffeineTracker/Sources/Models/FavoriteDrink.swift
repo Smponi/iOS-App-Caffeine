@@ -15,4 +15,4 @@ final class FavoriteDrink {
         self.caffeineMg = caffeineMg
         self.iconName = iconName
     }
-} 
+}
