@@ -1,11 +1,16 @@
 import SwiftUI
 
-struct SleepRatingSheetView: View {
+public struct SleepRatingSheetView: View {
     let dateToRate: Date
     let onRate: (SleepQuality) -> Void
     @Environment(\.dismiss) var dismiss
 
-    var body: some View {
+    public init(dateToRate: Date, onRate: @escaping (SleepQuality) -> Void) {
+        self.dateToRate = dateToRate
+        self.onRate = onRate
+    }
+
+    public var body: some View {
         VStack(alignment: .center, spacing: 0) { // Centered alignment for the main VStack
             // Title Area
             Text("Wie war dein Schlaf letzte Nacht?")

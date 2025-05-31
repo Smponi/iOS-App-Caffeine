@@ -1,52 +1,6 @@
 import SwiftUI
 import SwiftData
-
-// START OF DELETED BLOCK
-// // Placeholder structs to resolve linter errors
-// struct FavoriteDrink: Identifiable, Hashable {
-//     var id = UUID()
-//     var sortOrder: Int = 0
-//     var name: String = "Placeholder Drink"
-//     var caffeineMg: Int = 100
-//     var iconName: String = "cup.and.saucer.fill"
-// }
-// 
-// struct ConsumptionEntry: Identifiable, Hashable {
-//     var id = UUID()
-//     var timestamp: Date = Date()
-//     var drinkName: String = "Placeholder Consumption"
-//     var caffeineMg: Int = 100
-//     var iconName: String = "cup.and.saucer.fill"
-//     var dailyLimitAtConsumptionMg: Int = 400
-// }
-// 
-// struct SleepRating: Identifiable, Hashable {
-//     var id = UUID()
-//     var dateStamp: Date = Date()
-//     var quality: SleepQuality = .okay
-// }
-// 
-// enum SleepQuality: String, CaseIterable, Identifiable {
-//     case veryPoor = "Sehr Schlecht"
-//     case poor = "Schlecht"
-//     case okay = "Okay"
-//     case good = "Gut"
-//     case veryGood = "Sehr Gut"
-// 
-//     var id: String { self.rawValue }
-// 
-//     var icon: String {
-//         switch self {
-//         case .veryPoor: return "face.smiling.inverse" // Example icons
-//         case .poor: return "smiley.fill"
-//         case .okay: return "face.smiling"
-//         case .good: return "face.smiling.inverse"
-//         case .veryGood: return "star.fill" // Placeholder, adjust as needed
-//         }
-//     }
-// }
-// // End of placeholder structs
-// END OF DELETED BLOCK
+import Charts
 
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
@@ -87,16 +41,14 @@ struct HomeView: View {
                 VStack(spacing: 20) {
                     // Daily Summary
                     VStack(spacing: 4) {
-                        // Placeholder for new caffeine display
-                        // Text("Koffein heute: \(todayCaffeine) mg / \(dailyLimit) mg") // Simple text display for now
-                        //    .font(.title2)
-                        //    .padding(.top)
-                        CaffeineChartView(entries: todayEntries, dailyLimitMg: Double(dailyLimit))
-                            .padding(.horizontal)
-
+                        HomeChartView(
+                            consumptionEvents: todayEntries,
+                            dailyLimit: Double(dailyLimit)
+                        )
+                        .padding(.top)
                     }
                     
-                    // Spacer() // Removed to allow chart to take available space, adjust if needed
+                    Spacer()
 
                     // Sleep Rating Button
                     if !hasRatedSleepForYesterday && isMorning() {

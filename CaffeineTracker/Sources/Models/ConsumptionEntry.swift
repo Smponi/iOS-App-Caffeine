@@ -2,19 +2,23 @@ import Foundation
 import SwiftData
 
 @Model
-final class ConsumptionEntry {
-    var id: UUID = UUID()
-    var timestamp: Date = Date()
-    var drinkName: String = ""
-    var caffeineMg: Int = 0
-    var iconName: String = "cup.and.saucer"
-    var dailyLimitAtConsumptionMg: Int
+public final class ConsumptionEntry {
+    public var id: UUID = UUID()
+    public var timestamp: Date = Date()
+    public var drinkName: String = ""
+    public var caffeineMg: Int = 0
+    public var iconName: String = "cup.and.saucer"
+    public var dailyLimitAtConsumptionMg: Int
     
-    init(drinkName: String, caffeineMg: Int, iconName: String = "cup.and.saucer", timestamp: Date = Date(), dailyLimitAtConsumptionMg: Int) {
+    public init(drinkName: String, caffeineMg: Int, iconName: String = "cup.and.saucer", timestamp: Date = Date(), dailyLimitAtConsumptionMg: Int) {
         self.drinkName = drinkName
         self.caffeineMg = caffeineMg
         self.iconName = iconName
         self.timestamp = timestamp
         self.dailyLimitAtConsumptionMg = dailyLimitAtConsumptionMg
+    }
+
+    public convenience init() {
+        self.init(drinkName: "Unknown", caffeineMg: 0, dailyLimitAtConsumptionMg: 0)
     }
 } 
