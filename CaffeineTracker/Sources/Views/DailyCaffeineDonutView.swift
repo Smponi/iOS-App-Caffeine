@@ -128,31 +128,34 @@ struct DailyCaffeineDonutView: View {
             }
 
             if !todayEntries.isEmpty {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Konsumiert heute:")
-                            .font(.headline)
-                            .padding(.bottom, 4)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Konsumiert heute:")
+                        .font(.headline)
+                        .padding(.bottom, 4)
+                        .padding(.horizontal)
 
-                        ForEach(todayEntries.sorted(by: { $0.timestamp > $1.timestamp })) { entry in
-                            HStack {
-                                Image(systemName: entry.iconName)
-                                    .foregroundColor(.secondary)
-                                Text("\(entry.drinkName) (\(entry.caffeineMg) mg)")
-                                    .font(.footnote)
-                                Spacer()
-                                Text(entry.timestamp, style: .time)
-                                    .font(.caption2)
-                                    .foregroundColor(.secondary)
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(todayEntries.sorted(by: { $0.timestamp > $1.timestamp })) { entry in
+                                HStack {
+                                    Image(systemName: entry.iconName)
+                                        .foregroundColor(.secondary)
+                                    Text("\(entry.drinkName) (\(entry.caffeineMg) mg)")
+                                        .font(.footnote)
+                                    Spacer()
+                                    Text(entry.timestamp, style: .time)
+                                        .font(.caption2)
+                                        .foregroundColor(.secondary)
+                                }
+                                .padding(.vertical, 2)
+                                Divider()
                             }
-                            .padding(.vertical, 2)
-                            Divider()
                         }
                     }
                     .animation(.default, value: todayEntries)
                     .padding(.horizontal)
+                    .frame(maxHeight: 100)
                 }
-                .frame(maxHeight: 120)
             }
         }
     }
