@@ -60,11 +60,7 @@ struct DailyCaffeineDonutView: View {
                         .rotationEffect(Angle(degrees: 270.0))
                         .animation(.linear, value: percentageConsumed)
                     
-                    // Inner red contour for over-limit state
-                    Circle()
-                        .stroke(style: StrokeStyle(lineWidth: 2)) // Thinner inner contour
-                        .foregroundColor(Color.red.opacity(0.7))
-                        .padding(donutLineWidth / 2 - 1) // Adjust padding based on new line width
+                    // Inner red contour removed as requested
                 }
                 
                 VStack(spacing: 2) {
@@ -91,6 +87,8 @@ struct DailyCaffeineDonutView: View {
                     }
                 }
                 .minimumScaleFactor(0.8) // Allow text to shrink slightly if needed
+                .padding(.horizontal, donutLineWidth / 2 + 4) // Add padding to avoid text touching donut
+                .multilineTextAlignment(.center) // Ensure text centers if it wraps
 
             }
             .frame(width: 120, height: 120) // Reduced frame size
@@ -118,6 +116,7 @@ struct DailyCaffeineDonutView: View {
                             Divider()
                         }
                     }
+                    .animation(.default, value: todayEntries) // Animate changes to the list
                     .padding(.horizontal)
                 }
                 .frame(maxHeight: 100) // Reduced max height for the scrollable list
