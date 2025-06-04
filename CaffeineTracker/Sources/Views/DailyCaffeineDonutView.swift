@@ -1,8 +1,15 @@
 import SwiftUI
+import SwiftData
 
 struct DailyCaffeineDonutView: View {
     let todayEntries: [ConsumptionEntry]
     let dailyLimit: Int
+
+    private let donutLineWidth: CGFloat = 16
+    private let donutAnimationDuration: Double = 0.35
+
+    @State private var actualRedTrimValue: CGFloat = 0.0
+    @State private var redCircleDelayCompleted: Bool = false // Tracks if initial delay for red circle passed
 
     private var totalCaffeineToday: Int {
         todayEntries.reduce(0) { $0 + $1.caffeineMg }
@@ -10,89 +17,115 @@ struct DailyCaffeineDonutView: View {
 
     private var percentageConsumed: Double {
         if dailyLimit == 0 {
-            // Avoid division by zero; treat as 100% consumed or a special state
             return totalCaffeineToday > 0 ? 1.0 : 0.0
         }
         return Double(totalCaffeineToday) / Double(dailyLimit)
     }
 
-    private var isOverLimit: Bool {
-        totalCaffeineToday > dailyLimit && dailyLimit > 0 // Also check dailyLimit > 0 to prevent overLimit state if limit is 0
-    }
-
-    private var remainingCaffeine: Int {
-        max(0, dailyLimit - totalCaffeineToday)
+    private var isOverLimitStateBasedOnInput: Bool { // More direct name for clarity in onChange
+        percentageConsumed > 1.0 && dailyLimit > 0
     }
 
     private var overLimitAmount: Int {
         max(0, totalCaffeineToday - dailyLimit)
     }
 
-    private let donutLineWidth: CGFloat = 16 // Adjusted line width
-
     var body: some View {
-        VStack(spacing: 8) { // Reduced spacing
+        VStack(spacing: 8) {
             ZStack {
-                // Layer 1: Background track (light gray)
                 Circle()
                     .stroke(style: StrokeStyle(lineWidth: donutLineWidth, lineCap: .butt))
                     .foregroundColor(Color.gray.opacity(0.2))
 
-                // Layer 2: Remaining Caffeine (Green) - Empties out
-                // Shows the portion of the limit *not yet consumed*.
-                // Visible only if the limit is not fully consumed.
-                if percentageConsumed < 1.0 && dailyLimit > 0 {
+                // Green Circle
+                if dailyLimit > 0 {
                     Circle()
-                        .trim(from: percentageConsumed, to: 1.0) // Empties from the start
+                        .trim(from: min(percentageConsumed, 1.0), to: 1.0)
                         .stroke(style: StrokeStyle(lineWidth: donutLineWidth, lineCap: .round, lineJoin: .round))
                         .foregroundColor(.green)
                         .rotationEffect(Angle(degrees: 270.0))
-                        .animation(.linear, value: percentageConsumed)
+                        .animation(.linear(duration: donutAnimationDuration), value: percentageConsumed)
                 }
 
-                // Layer 3: Over-limit Caffeine (Red) - Fills up for the exceeded portion
-                if isOverLimit {
-                    Circle()
-                        // Shows the portion *exceeding* the 100% limit.
-                        .trim(from: 0.0, to: min(1.0, percentageConsumed - 1.0)) // Cap at 1 full circle for display
-                        .stroke(style: StrokeStyle(lineWidth: donutLineWidth, lineCap: .round, lineJoin: .round))
-                        .foregroundColor(.red)
-                        .rotationEffect(Angle(degrees: 270.0))
-                        .animation(.linear, value: percentageConsumed)
-                    
-                    // Inner red contour removed as requested
-                }
+                // Red Circle - Always in hierarchy, trim controls visibility/animation
+                Circle()
+                    .trim(from: 0.0, to: actualRedTrimValue)
+                    .stroke(style: StrokeStyle(lineWidth: donutLineWidth, lineCap: .round, lineJoin: .round))
+                    .foregroundColor(.red)
+                    .rotationEffect(Angle(degrees: 270.0))
                 
                 VStack(spacing: 2) {
                     Text("\(totalCaffeineToday) mg")
-                        .font(.title2) // Slightly smaller than .title
+                        .font(.title2)
                         .fontWeight(.bold)
-                        .foregroundColor(isOverLimit ? .red : .primary)
+                        .foregroundColor(isOverLimitStateBasedOnInput ? .red : .primary) // Use direct state for color
                     
                     if dailyLimit > 0 {
                         Text("von \(dailyLimit) mg")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     } else {
-                        Text("konsumiert") // Simpler text when no limit
+                        Text("konsumiert")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
 
-                    if isOverLimit && dailyLimit > 0 {
+                    if isOverLimitStateBasedOnInput && dailyLimit > 0 {
                         Text("(+\(overLimitAmount) mg drüber)")
                             .font(.caption2)
                             .foregroundColor(.red)
                             .padding(.top, 1)
                     }
                 }
-                .minimumScaleFactor(0.8) // Allow text to shrink slightly if needed
-                .padding(.horizontal, donutLineWidth / 2 + 4) // Add padding to avoid text touching donut
-                .multilineTextAlignment(.center) // Ensure text centers if it wraps
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, donutLineWidth / 2 + 4)
+                .multilineTextAlignment(.center)
+                .drawingGroup()
 
             }
-            .frame(width: 120, height: 120) // Reduced frame size
-            .padding(.bottom, 5) // Reduced padding
+            .frame(width: 120, height: 120)
+            .padding(.bottom, 5)
+            .onChange(of: percentageConsumed) { oldValue, newValue in
+                let currentlyEffectivelyOverLimit = newValue > 1.0 && dailyLimit > 0
+                let targetRedTrim = currentlyEffectivelyOverLimit ? min(1.0, newValue - 1.0) : 0.0
+
+                if currentlyEffectivelyOverLimit {
+                    if !redCircleDelayCompleted { // First time crossing into over-limit
+                        // Wait for green circle to finish its animation
+                        DispatchQueue.main.asyncAfter(deadline: .now() + donutAnimationDuration) {
+                            // Re-check the *current* state, not the captured newPercentageValue,
+                            // as user might have undone the action during the delay.
+                            if self.percentageConsumed > 1.0 && self.dailyLimit > 0 {
+                                self.actualRedTrimValue = 0.0 // Set to 0 WITHOUT animation first
+                                self.redCircleDelayCompleted = true
+                                
+                                // Animate from 0 to target in the next UI cycle
+                                DispatchQueue.main.async {
+                                    withAnimation(.linear(duration: self.donutAnimationDuration)) {
+                                        self.actualRedTrimValue = min(1.0, self.percentageConsumed - 1.0)
+                                    }
+                                }
+                            } else {
+                                // No longer over limit after delay, ensure flag is reset.
+                                // The main 'else' branch below will handle animating trim to 0.
+                                self.redCircleDelayCompleted = false
+                            }
+                        }
+                    } else { // Already over limit and redCircleDelayCompleted, just update red trim
+                        withAnimation(.linear(duration: donutAnimationDuration)) {
+                            self.actualRedTrimValue = targetRedTrim
+                        }
+                    }
+                } else { // Not over limit (or limit is 0)
+                    // Animate red circle to empty if it's not already, and reset flag
+                    if self.actualRedTrimValue != 0.0 {
+                        withAnimation(.linear(duration: donutAnimationDuration)) {
+                            self.actualRedTrimValue = 0.0
+                        }
+                    }
+                    self.redCircleDelayCompleted = false
+                }
+            }
 
             if !todayEntries.isEmpty {
                 ScrollView {
@@ -106,20 +139,20 @@ struct DailyCaffeineDonutView: View {
                                 Image(systemName: entry.iconName)
                                     .foregroundColor(.secondary)
                                 Text("\(entry.drinkName) (\(entry.caffeineMg) mg)")
-                                    .font(.footnote) // Smaller font for list items
+                                    .font(.footnote)
                                 Spacer()
                                 Text(entry.timestamp, style: .time)
-                                    .font(.caption2) // Smaller font for time
+                                    .font(.caption2)
                                     .foregroundColor(.secondary)
                             }
-                            .padding(.vertical, 2) // Reduced vertical padding
+                            .padding(.vertical, 2)
                             Divider()
                         }
                     }
-                    .animation(.default, value: todayEntries) // Animate changes to the list
+                    .animation(.default, value: todayEntries)
                     .padding(.horizontal)
                 }
-                .frame(maxHeight: 100) // Reduced max height for the scrollable list
+                .frame(maxHeight: 120)
             }
         }
     }

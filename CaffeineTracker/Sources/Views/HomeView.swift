@@ -37,7 +37,6 @@ struct HomeView: View {
     
     var body: some View {
         NavigationStack {
-            ScrollView {
                 VStack(spacing: 20) {
                     // Daily Summary
                     VStack(spacing: 4) {
@@ -75,6 +74,7 @@ struct HomeView: View {
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
 
+                    ScrollView {
                     // Favorites Grid
                     if favorites.isEmpty {
                         ContentUnavailableView(
