@@ -41,9 +41,9 @@ struct HomeView: View {
                 VStack(spacing: 20) {
                     // Daily Summary
                     VStack(spacing: 4) {
-                        HomeChartView(
-                            consumptionEvents: todayEntries,
-                            dailyLimit: Double(dailyLimit)
+                        DailyCaffeineDonutView(
+                            todayEntries: todayEntries,
+                            dailyLimit: dailyLimit
                         )
                         .padding(.top)
                     }
@@ -123,7 +123,7 @@ struct HomeView: View {
                     rateSleep(quality: quality, date: yesterdayStartOfDay)
                     showSleepRatingSheet = false
                 }
-                .presentationDetents([.height(250), .medium]) // Adjust height as needed
+                .presentationDetents([.height(250), .medium] as Set<PresentationDetent>)
                 .presentationDragIndicator(.visible)
             }
         }

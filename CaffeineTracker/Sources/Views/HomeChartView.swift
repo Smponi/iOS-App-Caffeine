@@ -53,77 +53,102 @@ public struct ToggleButton: View {
 // MARK: - HomeChartView
 
 public struct HomeChartView: View {
-    let consumptionEvents: [ConsumptionEntry] // Changed to [ConsumptionEntry]
+    let consumptionEvents: [ConsumptionEntry] // All entries for prognosis
     let dailyLimit: Double
+    let displayDate: Date // The day this chart represents (00:00 to 23:59)
     
-    @State private var showAccumulatedGraph: Bool = true // Graph #2
-    @State private var showPrognosisGraph: Bool = true  // Graph #3
+    @State private var showAccumulatedGraph: Bool = true
+    @State private var showPrognosisGraph: Bool = true
     
-    private let caffeineHalfLifeSeconds: Double = 4.0 * 3600.0 // 4 hours in seconds
+    private let caffeineHalfLifeSeconds: Double = 4.0 * 3600.0
 
-    public init(consumptionEvents: [ConsumptionEntry], dailyLimit: Double) {
+    private var calendar: Calendar { Calendar.current }
+    private var xAxisStart: Date { calendar.startOfDay(for: displayDate) }
+    private var xAxisEnd: Date { calendar.date(byAdding: .day, value: 1, to: xAxisStart)!.addingTimeInterval(-1) } // 23:59:59
+
+    public init(consumptionEvents: [ConsumptionEntry], dailyLimit: Double, displayDate: Date) {
         self.consumptionEvents = consumptionEvents
         self.dailyLimit = dailyLimit
+        self.displayDate = displayDate
     }
 
     // MARK: - Computed Data Series for Graphs
 
-    private var accumulatedSeries: [ChartDisplayPoint] {
-        var cumulativeAmount = 0.0
-        let sortedEvents = consumptionEvents.sorted { $0.timestamp < $1.timestamp } // Use .timestamp
-        
-        var series: [ChartDisplayPoint] = []
-        if let firstEventTime = sortedEvents.first?.timestamp { // Use .timestamp
-             // Add a point at the start of the day or slightly before the first event if needed for a baseline
-            let calendar = Calendar.current
-            let startOfDay = calendar.startOfDay(for: firstEventTime)
-            if firstEventTime != startOfDay && series.last?.value != 0 { // Ensure we don't double-add if first event is at midnight
-                 series.append(ChartDisplayPoint(time: startOfDay, value: 0))
-            }
+    private var yAxisMax: Double {
+        var maxVal = dailyLimit > 0 ? dailyLimit : 100.0
+        if showAccumulatedGraph {
+            let maxAccumulated = accumulatedSeries.max(by: { $0.value < $1.value })?.value ?? 0
+            maxVal = max(maxVal, maxAccumulated)
         }
+        if showPrognosisGraph {
+            let maxPrognosis = prognosisSeries.max(by: { $0.value < $1.value })?.value ?? 0
+            maxVal = max(maxVal, maxPrognosis)
+        }
+        maxVal = max(maxVal, dailyLimit)
+        if maxVal == 0 { maxVal = 100.0 }
+        return maxVal * 1.15
+    }
 
-        for event in sortedEvents {
-            // Point before the jump
-            if let lastTime = series.last?.time, event.timestamp > lastTime { // Use .timestamp
-                 series.append(ChartDisplayPoint(time: event.timestamp.addingTimeInterval(-1), value: cumulativeAmount)) // Small epsilon before event
+    private var accumulatedSeries: [ChartDisplayPoint] {
+        var series: [ChartDisplayPoint] = []
+        series.append(ChartDisplayPoint(time: xAxisStart, value: 0)) // Start at 00:00 with 0 caffeine
+
+        let eventsOnDisplayDate = consumptionEvents
+//            .filter { calendar.isDate($0.timestamp, inSameDayAs: displayDate) }
+            .sorted { $0.timestamp < $1.timestamp }
+
+        var cumulativeAmount = 0.0
+        for event in eventsOnDisplayDate {
+            // Point before the jump, if not the first point of the day for this series
+            if event.timestamp > xAxisStart && (series.last?.time ?? xAxisStart) < event.timestamp {
+                 series.append(ChartDisplayPoint(time: event.timestamp.addingTimeInterval(-1), value: cumulativeAmount))
             }
-            cumulativeAmount += Double(event.caffeineMg) // CORRECTED: Use .caffeineMg and cast to Double, removed prognosis formula
-            series.append(ChartDisplayPoint(time: event.timestamp, value: cumulativeAmount)) // Use .timestamp
+            cumulativeAmount += Double(event.caffeineMg)
+            series.append(ChartDisplayPoint(time: event.timestamp, value: cumulativeAmount))
         }
-        return series
+        
+        // Ensure the line extends to the end of the day
+        if let lastDataPoint = series.last, lastDataPoint.time < xAxisEnd {
+            series.append(ChartDisplayPoint(time: xAxisEnd, value: lastDataPoint.value))
+        } else if series.isEmpty || series.last?.time != xAxisEnd { // If no events, ensure 0 line to end or if series was empty
+             series.append(ChartDisplayPoint(time: xAxisEnd, value: 0))
+        }
+        return series.filter { $0.time >= xAxisStart && $0.time <= xAxisEnd } // Final safety filter
     }
 
     private var prognosisSeries: [ChartDisplayPoint] {
-        guard !consumptionEvents.isEmpty else { return [] }
-
-        let sortedEvents = consumptionEvents.sorted { $0.timestamp < $1.timestamp } // Use .timestamp
-        let firstEventTime = sortedEvents.first!.timestamp // Use .timestamp
-        let lastEventTime = sortedEvents.last!.timestamp // Use .timestamp
-
-        let calendar = Calendar.current
-        let chartStartTime = calendar.startOfDay(for: firstEventTime)
-        // Extend prognosis a bit beyond the last event or until end of day
-        let chartEndTime = max(lastEventTime.addingTimeInterval(caffeineHalfLifeSeconds * 2), calendar.date(byAdding: .hour, value: 23, to: chartStartTime)!)
-
-
         var series: [ChartDisplayPoint] = []
-        var currentTime = chartStartTime
-        
         let timeStep: TimeInterval = 15 * 60 // 15 minutes
+        var currentTime = xAxisStart
 
-        while currentTime <= chartEndTime {
+        let relevantEvents = consumptionEvents.filter { $0.timestamp <= xAxisEnd } // Events up to end of display day
+
+        while currentTime <= xAxisEnd {
             var currentCaffeineLevel = 0.0
-            for event in sortedEvents {
-                if event.timestamp <= currentTime { // Use .timestamp
-                    let timeElapsedSeconds = currentTime.timeIntervalSince(event.timestamp) // Use .timestamp
+            for event in relevantEvents {
+                if event.timestamp <= currentTime {
+                    let timeElapsedSeconds = currentTime.timeIntervalSince(event.timestamp)
                     if timeElapsedSeconds >= 0 {
-                        currentCaffeineLevel += Double(event.caffeineMg) * pow(0.5, timeElapsedSeconds / caffeineHalfLifeSeconds) // Use .caffeineMg
+                        currentCaffeineLevel += Double(event.caffeineMg) * pow(0.5, timeElapsedSeconds / caffeineHalfLifeSeconds)
                     }
                 }
             }
-            // Ensure prognosis doesn't exceed daily limit visually if it's not meaningful for decay
-            series.append(ChartDisplayPoint(time: currentTime, value: min(currentCaffeineLevel, dailyLimit * 1.5))) // Allow some overshoot for visual
+            series.append(ChartDisplayPoint(time: currentTime, value: min(currentCaffeineLevel, yAxisMax / 1.15 * 1.1))) // Cap prognosis display slightly above data max to avoid extreme spikes if half-life is short
             currentTime.addTimeInterval(timeStep)
+            if currentTime > xAxisEnd && series.last?.time != xAxisEnd { // Ensure last point is exactly at xAxisEnd
+                currentTime = xAxisEnd // Recalculate for exact end time
+                // Recalculate caffeine level for xAxisEnd
+                currentCaffeineLevel = 0.0
+                for event in relevantEvents {
+                    if event.timestamp <= xAxisEnd {
+                        let timeElapsedSeconds = xAxisEnd.timeIntervalSince(event.timestamp)
+                        if timeElapsedSeconds >= 0 {
+                            currentCaffeineLevel += Double(event.caffeineMg) * pow(0.5, timeElapsedSeconds / caffeineHalfLifeSeconds)
+                        }
+                    }
+                }
+                series.append(ChartDisplayPoint(time: xAxisEnd, value: min(currentCaffeineLevel, yAxisMax / 1.15 * 1.1)))
+            }
         }
         return series
     }
@@ -134,12 +159,10 @@ public struct HomeChartView: View {
         let calendar = Calendar.current
         let fiveHoursAgo = calendar.date(byAdding: .hour, value: -5, to: now)!
         let twoHoursAgo = calendar.date(byAdding: .hour, value: -2, to: now)!
-        
-        // Note: Directly initializing @Model objects like ConsumptionEntry outside a modelContext
-        // is generally for previews or testing. For this preview, we assume a default dailyLimit.
-        let dummyDailyLimit = 400 
-
+        let yesterday = calendar.date(byAdding: .day, value: -1, to: now)!
+        let dummyDailyLimit = 400
         return [
+            ConsumptionEntry(drinkName: "Yesterday Coffee", caffeineMg: 150, iconName: "cup.and.saucer.fill", timestamp: calendar.date(byAdding: .hour, value: -10, to: yesterday)!, dailyLimitAtConsumptionMg: dummyDailyLimit),
             ConsumptionEntry(drinkName: "Coffee Sample 1", caffeineMg: 100, iconName: "cup.and.saucer.fill", timestamp: fiveHoursAgo, dailyLimitAtConsumptionMg: dummyDailyLimit),
             ConsumptionEntry(drinkName: "Tea Sample", caffeineMg: 80, iconName: "mug.fill", timestamp: twoHoursAgo, dailyLimitAtConsumptionMg: dummyDailyLimit)
         ]
@@ -226,27 +249,35 @@ public struct HomeChartView: View {
                 RuleMark(y: .value("Tageslimit", dailyLimit))
                     .lineStyle(StrokeStyle(lineWidth: 2, dash: [6, 3]))
                     .foregroundStyle(Color.red.opacity(0.8))
-                    .annotation(position: .topTrailing, alignment: .trailing) {
+                    .annotation(position: .topLeading, alignment: .leading) {
                          Text("Limit: \(Int(dailyLimit)) mg")
                             .font(.caption2)
-                            .padding(4)
+                            .padding(EdgeInsets(top: 2, leading: 4, bottom: 2, trailing: 4))
                             .background(Color.red.opacity(0.1))
                             .cornerRadius(4)
                             .foregroundStyle(Color.red)
-
                     }
             }
-            .chartYScale(domain: 0...(dailyLimit > 0 ? dailyLimit * 1.1 : 500)) // Dynamic Y-axis, ensure some space above limit
+            .chartYScale(domain: 0...yAxisMax)
+            .chartXScale(domain: xAxisStart...xAxisEnd) // Fixed 24-hour X-axis
             .chartXAxis {
-                AxisMarks(values: .stride(by: .hour, count: 4)) { _ in // Every 4 hours
+                AxisMarks(values: .stride(by: .hour, count: 6)) { value in // Ticks every 6 hours
                     AxisTick()
                     AxisGridLine()
-                    AxisValueLabel(format: .dateTime.hour(.defaultDigits(amPM: .omitted)).locale(Locale(identifier: "de_DE")))
+                    if let date = value.as(Date.self) {
+                        AxisValueLabel(format: .dateTime.hour(.defaultDigits(amPM: .omitted)).locale(Locale(identifier: "de_DE")), centered: calendar.component(.hour, from: date) == 0 ? false : true) // Center if not midnight
+                    }
                 }
             }
             .chartYAxis {
-                // Y-Achse mit Labels (0, limit/2, limit)
-                let yValues = [0, dailyLimit / 2, dailyLimit].filter { $0 >= 0 }.uniqueValues.sorted()
+                // Y-Achse mit Labels (0, limit/2, limit, and potentially dynamic max)
+                var yValues = [0.0, dailyLimit / 2.0, dailyLimit].filter { $0 >= 0 }.uniqueValues.sorted()
+                // Add dynamic max if it's significantly different from dailyLimit, and not too close to existing labels
+                if yAxisMax > dailyLimit * 1.25 && !yValues.contains(where: { abs($0 - yAxisMax / 1.15) < dailyLimit * 0.1 }) {
+//                    let yMaxAxis = yAxisMax / 1.15
+//                    yValues.append(yMaxAxis) // Add the actual max data point before padding
+//                    yValues = yValues.uniqueValues.sorted()
+                }
 
                 AxisMarks(position: .leading, values: yValues) { value in
                     AxisGridLine()
@@ -259,7 +290,6 @@ public struct HomeChartView: View {
                 }
             }
             .frame(height: 280)
-            .padding(.horizontal)
         }
     }
 }
@@ -279,31 +309,10 @@ struct HomeChartView_Previews: PreviewProvider {
         // If it causes issues, an in-memory ModelContainer would be the robust solution for @Model previews.
         ScrollView {
             VStack {
-                Text("Chart mit Beispieldaten (using ConsumptionEntry):")
-                    .font(.headline)
-                    .padding()
-                HomeChartView(
-                    consumptionEvents: HomeChartView.sampleConsumptions(),
-                    dailyLimit: 400
-                )
-                
-                Text("Chart ohne Daten:")
-                    .font(.headline)
-                    .padding()
-                HomeChartView(
-                    consumptionEvents: [],
-                    dailyLimit: 300
-                )
-                
-                 Text("Chart mit spätem Konsum:")
-                    .font(.headline)
-                    .padding()
-                HomeChartView(
-                    consumptionEvents: [
-                        ConsumptionEntry(drinkName: "Late Drink", caffeineMg: 150, iconName: "cup.and.saucer", timestamp: Calendar.current.date(byAdding: .hour, value: -1, to: Date())!, dailyLimitAtConsumptionMg: 200)
-                    ],
-                    dailyLimit: 200
-                )
+                Text("Chart für Heute (Beispieldaten):").font(.headline).padding()
+                HomeChartView(consumptionEvents: HomeChartView.sampleConsumptions(), dailyLimit: 400, displayDate: Date())
+                Text("Chart für Gestern (leer):").font(.headline).padding()
+                HomeChartView(consumptionEvents: [], dailyLimit: 300, displayDate: Calendar.current.date(byAdding: .day, value: -1, to: Date())!)
             }
         }
     }
