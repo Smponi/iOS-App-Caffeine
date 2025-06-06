@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 struct FavoritesView: View {
     @Environment(\.modelContext) private var modelContext
@@ -216,12 +217,14 @@ struct AddFavoriteView: View {
 
 struct FavoriteDetailView: View {
     @Bindable var favorite: FavoriteDrink
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
     
     @State private var name: String = ""
     @State private var caffeineMg: Int = 0
     @State private var selectedIcon: String = ""
+    @State private var isDeleting = false
     
     let availableIcons = [
         "cup.and.saucer",
@@ -286,8 +289,19 @@ struct FavoriteDetailView: View {
         }
         .navigationTitle("favorites.detail.title")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .destructiveAction) {
+                Button("common.delete", systemImage: "trash", role: .destructive) {
+                    deleteFavorite()
+                }
+            }
+        }
         .onAppear(perform: loadFavoriteData)
-        .onDisappear(perform: saveChanges)
+        .onDisappear {
+            if !isDeleting {
+                saveChanges()
+            }
+        }
     }
     
     private func loadFavoriteData() {
@@ -296,12 +310,23 @@ struct FavoriteDetailView: View {
         selectedIcon = favorite.iconName
     }
     
+    private func deleteFavorite() {
+        isDeleting = true
+        modelContext.delete(favorite)
+        
+        if hapticFeedbackEnabled {
+            let notificationFeedback = UINotificationFeedbackGenerator()
+            notificationFeedback.notificationOccurred(.success)
+        }
+        
+        dismiss()
+    }
+    
     private func saveChanges() {
         favorite.name = name
         favorite.caffeineMg = caffeineMg
         favorite.iconName = selectedIcon
         
-        // Haptic feedback
         if hapticFeedbackEnabled {
             let notificationFeedback = UINotificationFeedbackGenerator()
             notificationFeedback.notificationOccurred(.success)
