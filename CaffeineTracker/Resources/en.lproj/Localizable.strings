@@ -34,8 +34,11 @@
 // LogView
 "log.title" = "Log";
 "log.empty.title" = "No Entries";
-"log.empty.description" = "Your consumed drinks will be shown here.";
+"log.empty.description" = "Start tracking your caffeine intake to see your history here.";
 "log.delete" = "Delete";
+"log.zero.caffeine" = "Zero caffeine this day";
+"log.untracked.day" = "Day not tracked";
+"log.mark.zero" = "Mark as zero";
 
 // FavoritesView
 "favorites.title" = "Favorites";
@@ -73,6 +76,8 @@
 "notification.morning.body" = "Time for your first coffee? Don't forget to track it!";
 "notification.afternoon.title" = "Afternoon Check-In";
 "notification.afternoon.body" = "How much caffeine have you had today?";
+"notification.sleep.title" = "How was your sleep?";
+"notification.sleep.body" = "How did you sleep last night? Don't forget to log it in CaffeineTracker!";
 
 // PrivacyPolicyView
 "privacy.title" = "Privacy Policy";

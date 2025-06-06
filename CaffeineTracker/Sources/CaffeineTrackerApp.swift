@@ -14,6 +14,7 @@ struct CaffeineTrackerApp: App {
             FavoriteDrink.self,
             ConsumptionEntry.self,
             SleepRating.self,
+            ZeroCaffeineDay.self
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 

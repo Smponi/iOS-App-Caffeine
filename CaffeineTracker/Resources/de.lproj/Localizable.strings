@@ -34,8 +34,11 @@
 // LogView
 "log.title" = "Protokoll";
 "log.empty.title" = "Keine Einträge";
-"log.empty.description" = "Deine konsumierten Getränke werden hier angezeigt.";
+"log.empty.description" = "Beginne mit dem Tracking deines Koffeinkonsums, um hier deine Historie zu sehen.";
 "log.delete" = "Löschen";
+"log.zero.caffeine" = "Kein Koffein an diesem Tag";
+"log.untracked.day" = "Tag nicht erfasst";
+"log.mark.zero" = "Als koffeinfrei markieren";
 
 // FavoritesView
 "favorites.title" = "Favoriten";
@@ -73,6 +76,8 @@
 "notification.morning.body" = "Zeit für deinen ersten Kaffee? Vergiss nicht zu tracken!";
 "notification.afternoon.title" = "Nachmittags-Check";
 "notification.afternoon.body" = "Wie viel Koffein hast du heute schon getrunken?";
+"notification.sleep.title" = "Wie war dein Schlaf?";
+"notification.sleep.body" = "Wie hast du letzte Nacht geschlafen? Vergiss nicht, es in CaffeineTracker einzutragen!";
 
 // PrivacyPolicyView
 "privacy.title" = "Datenschutzerklärung";
@@ -92,10 +97,6 @@
 "default.cappuccino" = "Cappuccino";
 "default.black_tea" = "Schwarztee";
 "default.energy_drink" = "Energy Drink";
-
-// Sleep Rating Notification
-"notification.sleep.title" = "Schlafqualität eintragen";
-"notification.sleep.body" = "Wie hast du letzte Nacht geschlafen? Vergiss nicht, es in CaffeineTracker einzutragen!";
 
 // Tab Bar
 "tab.home" = "Home";
