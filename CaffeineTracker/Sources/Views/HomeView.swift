@@ -206,12 +206,8 @@ struct FavoriteButton: View {
             }
             .frame(maxWidth: .infinity)
             .frame(height: 100)
-            .background(Color(white: 0.95))
+            .background(Color(.secondarySystemGroupedBackground))
             .cornerRadius(12)
-            .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(Color.gray.opacity(0.5), lineWidth: 0.5)
-            )
             .scaleEffect(isPressed ? 0.95 : 1.0)
         }
         .buttonStyle(.plain)
@@ -248,9 +244,8 @@ struct UndoNotificationView: View {
                 }
             }
             .padding()
-            .background(Color(white: 0.95))
+            .background(Color(.secondarySystemGroupedBackground))
             .cornerRadius(12)
-            .shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 2)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .onAppear {
                 // This could be used for auto-dismissal if not handled by the parent view

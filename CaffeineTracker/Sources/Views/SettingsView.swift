@@ -2,6 +2,7 @@ import SwiftUI
 import UserNotifications
 
 struct SettingsView: View {
+    @EnvironmentObject var colorSchemeManager: ColorSchemeManager
     @AppStorage("dailyLimitMg") private var dailyLimit: Int = 400
     @AppStorage("remindersEnabled") private var remindersEnabled: Bool = false
     @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
@@ -9,6 +10,16 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // Appearance Section
+                Section(header: Text("settings.section.appearance")) {
+                    Picker("settings.appearance.theme", selection: $colorSchemeManager.colorSchemeOption) {
+                        ForEach(ColorSchemeOption.allCases, id: \.self) { option in
+                            Text(option.localizedName).tag(option)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+                
                 // Notifications & Limits Section
                 Section {
                     // Daily Limit
@@ -99,6 +110,11 @@ struct SettingsView: View {
             #if os(iOS)
             .navigationBarTitleDisplayMode(.large)
             #endif
+        }
+        .onAppear {
+            // Ensure the picker is correctly initialized with the persisted value
+            // This is mostly to handle any edge cases where the view might not update
+            // on its own.
         }
     }
     

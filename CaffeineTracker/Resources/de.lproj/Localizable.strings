@@ -61,6 +61,12 @@
 "settings.version" = "Version";
 "settings.rate_app" = "App bewerten";
 "settings.privacy_policy" = "Datenschutz";
+"settings.section.appearance" = "Erscheinungsbild";
+"settings.appearance.theme" = "theme";
+
+"theme.system" = "System";
+"theme.light" = "Hell";
+"theme.dark" = "Dunkel";
 
 // Notifications
 "notification.morning.title" = "Guten Morgen!";

@@ -39,7 +39,6 @@ public struct SleepRatingSheetView: View {
                         .frame(height: 100) // Fixed height for buttons
                         .background(Color(.secondarySystemGroupedBackground))
                         .cornerRadius(12) // Rounded corners for buttons
-                        .shadow(color: Color.black.opacity(0.05), radius: 3, x: 0, y: 2) // Subtle shadow
                     }
                     .buttonStyle(.plain)
                 }

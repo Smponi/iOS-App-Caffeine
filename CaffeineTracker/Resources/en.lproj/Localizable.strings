@@ -61,6 +61,12 @@
 "settings.version" = "Version";
 "settings.rate_app" = "Rate App";
 "settings.privacy_policy" = "Privacy Policy";
+"settings.section.appearance" = "Appearance";
+"settings.appearance.theme" = "Theme";
+
+"theme.system" = "System";
+"theme.light" = "Light";
+"theme.dark" = "Dark";
 
 // Notifications
 "notification.morning.title" = "Good Morning!";

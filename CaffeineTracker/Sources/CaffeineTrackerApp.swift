@@ -7,6 +7,7 @@ import UserNotifications
 @main
 struct CaffeineTrackerApp: App {
     @StateObject private var appState = AppState()
+    @StateObject private var colorSchemeManager = ColorSchemeManager()
 
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
@@ -58,6 +59,8 @@ struct CaffeineTrackerApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(appState)
+                .environmentObject(colorSchemeManager)
+                .preferredColorScheme(colorSchemeManager.colorSchemeOption.colorScheme)
         }
         .modelContainer(sharedModelContainer)
     }
@@ -101,40 +104,6 @@ struct CaffeineTrackerApp: App {
                 } else {
                     print("Daily sleep rating notification scheduled successfully for 9:00 AM.")
                 }
-            }
-        }
-    }
-}
-
-struct ContentView: View {
-    var body: some View {
-        TabView {
-            NavigationStack {
-                HomeView()
-            }
-            .tabItem {
-                Label("tab.home", systemImage: "house.fill")
-            }
-
-            NavigationStack {
-                LogView()
-            }
-            .tabItem {
-                Label("tab.log", systemImage: "list.bullet")
-            }
-
-            NavigationStack {
-                FavoritesView()
-            }
-            .tabItem {
-                Label("tab.favorites", systemImage: "heart.fill")
-            }
-
-            NavigationStack {
-                SettingsView()
-            }
-            .tabItem {
-                Label("tab.settings", systemImage: "gearshape.fill")
             }
         }
     }
