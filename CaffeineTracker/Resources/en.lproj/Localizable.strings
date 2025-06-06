@@ -14,4 +14,65 @@
 
 "home.undo.added" = "Added %@";
 
-"common.undo" = "Undo"; 
+"common.undo" = "Undo";
+
+// DailyCaffeineDonutView
+"donut.of_limit" = "of %@ mg";
+"donut.consumed" = "consumed";
+"donut.over_limit" = "(+%@ mg over)";
+"donut.consumed_today" = "Consumed today:";
+
+// HomeChartView
+"chart.toggle.accumulated" = "Consumption (accumulated)";
+"chart.toggle.prognosis" = "Caffeine in Body (Prognosis)";
+"chart.axis.time" = "Time";
+"chart.axis.prognosis" = "Prognosis";
+"chart.axis.consumption" = "Consumption";
+"chart.axis.daily_limit" = "Daily Limit";
+"chart.limit_annotation" = "Limit: %@ mg";
+
+// LogView
+"log.title" = "Log";
+"log.empty.title" = "No Entries";
+"log.empty.description" = "Your consumed drinks will be shown here.";
+"log.delete" = "Delete";
+
+// FavoritesView
+"favorites.title" = "Favorites";
+
+// AddFavoriteView / FavoriteDetailView
+"favorites.add.title" = "New Favorite";
+"favorites.detail.title" = "Edit Favorite";
+"favorites.form.name" = "Name";
+"favorites.form.caffeine_portion" = "Caffeine per Serving";
+"favorites.form.symbol" = "Icon";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+
+// SettingsView
+"settings.title" = "Settings";
+"settings.section.notifications_limits" = "Notifications & Limits";
+"settings.daily_limit" = "Daily Limit";
+"settings.reminders" = "Reminders";
+"settings.section.feedback" = "Feedback";
+"settings.haptic_feedback" = "Haptic Feedback";
+"settings.haptic_feedback.footer" = "Vibration feedback for actions in the app.";
+"settings.section.about" = "About";
+"settings.version" = "Version";
+"settings.rate_app" = "Rate App";
+"settings.privacy_policy" = "Privacy Policy";
+
+// Notifications
+"notification.morning.title" = "Good Morning!";
+"notification.morning.body" = "Time for your first coffee? Don't forget to track it!";
+"notification.afternoon.title" = "Afternoon Check-In";
+"notification.afternoon.body" = "How much caffeine have you had today?";
+
+// PrivacyPolicyView
+"privacy.title" = "Privacy Policy";
+"privacy.section.data_collection" = "Data Collection";
+"privacy.section.data_collection.body" = "This app stores all data locally on your device. No personal data is transmitted to external servers.";
+"privacy.section.healthkit" = "HealthKit Integration";
+"privacy.section.healthkit.body" = "When enabled, caffeine consumption data is synchronized with Apple Health. This data remains in your personal iCloud account and is not shared with the app developer.";
+"privacy.section.contact" = "Contact";
+"privacy.section.contact.body" = "For questions about data protection, contact us at: privacy@example.com"; 

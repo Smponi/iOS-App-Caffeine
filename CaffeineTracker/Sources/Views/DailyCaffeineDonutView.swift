@@ -61,17 +61,17 @@ struct DailyCaffeineDonutView: View {
                         .foregroundColor(isOverLimitStateBasedOnInput ? .red : .primary) // Use direct state for color
                     
                     if dailyLimit > 0 {
-                        Text("von \(dailyLimit) mg")
+                        Text(String.localizedStringWithFormat(NSLocalizedString("donut.of_limit", comment: ""), "\(dailyLimit)"))
                             .font(.caption)
                             .foregroundColor(.secondary)
                     } else {
-                        Text("konsumiert")
+                        Text("donut.consumed")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
 
                     if isOverLimitStateBasedOnInput && dailyLimit > 0 {
-                        Text("(+\(overLimitAmount) mg drüber)")
+                        Text(String.localizedStringWithFormat(NSLocalizedString("donut.over_limit", comment: ""), "\(overLimitAmount)"))
                             .font(.caption2)
                             .foregroundColor(.red)
                             .padding(.top, 1)
@@ -129,7 +129,7 @@ struct DailyCaffeineDonutView: View {
 
             if !todayEntries.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Konsumiert heute:")
+                    Text("donut.consumed_today")
                         .font(.headline)
                         .padding(.bottom, 4)
                         .padding(.horizontal)

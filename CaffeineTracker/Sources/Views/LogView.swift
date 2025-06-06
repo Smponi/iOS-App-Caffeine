@@ -52,9 +52,9 @@ struct LogView: View {
             Group {
                 if entries.isEmpty {
                     ContentUnavailableView(
-                        "Keine Einträge",
+                        "log.empty.title",
                         systemImage: "clock.arrow.circlepath",
-                        description: Text("Deine konsumierten Getränke werden hier angezeigt.")
+                        description: Text("log.empty.description")
                     )
                 } else {
                     List {
@@ -66,7 +66,7 @@ struct LogView: View {
                                             Button(role: .destructive) {
                                                 deleteEntry(entry)
                                             } label: {
-                                                Label("Löschen", systemImage: "trash")
+                                                Label("log.delete", systemImage: "trash")
                                             }
                                         }
                                 }
@@ -106,7 +106,7 @@ struct LogView: View {
                     .listStyle(.plain)
                 }
             }
-            .navigationTitle("Protokoll")
+            .navigationTitle("log.title")
             .navigationBarTitleDisplayMode(.large)
         }
     }
@@ -161,8 +161,7 @@ struct LogEntryRow: View {
 // Date formatters
 private let dateFormatter: DateFormatter = {
     let formatter = DateFormatter()
-    formatter.locale = Locale(identifier: "de_DE")
-    formatter.dateFormat = "EEEE, d. MMMM yyyy"
+    formatter.setLocalizedDateFormatFromTemplate("EEEE, d. MMMM yyyy")
     return formatter
 }()
 

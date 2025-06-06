@@ -14,4 +14,65 @@
 
 "home.undo.added" = "%@ hinzugefügt";
 
-"common.undo" = "Rückgängig"; 
+"common.undo" = "Rückgängig";
+
+// DailyCaffeineDonutView
+"donut.of_limit" = "von %@ mg";
+"donut.consumed" = "konsumiert";
+"donut.over_limit" = "(+%@ mg drüber)";
+"donut.consumed_today" = "Konsumiert heute:";
+
+// HomeChartView
+"chart.toggle.accumulated" = "Konsum (kumuliert)";
+"chart.toggle.prognosis" = "Koffein im Körper (Prognose)";
+"chart.axis.time" = "Uhrzeit";
+"chart.axis.prognosis" = "Prognose";
+"chart.axis.consumption" = "Konsum";
+"chart.axis.daily_limit" = "Tageslimit";
+"chart.limit_annotation" = "Limit: %@ mg";
+
+// LogView
+"log.title" = "Protokoll";
+"log.empty.title" = "Keine Einträge";
+"log.empty.description" = "Deine konsumierten Getränke werden hier angezeigt.";
+"log.delete" = "Löschen";
+
+// FavoritesView
+"favorites.title" = "Favoriten";
+
+// AddFavoriteView / FavoriteDetailView
+"favorites.add.title" = "Neuer Favorit";
+"favorites.detail.title" = "Favorit bearbeiten";
+"favorites.form.name" = "Name";
+"favorites.form.caffeine_portion" = "Koffein pro Portion";
+"favorites.form.symbol" = "Symbol";
+"common.cancel" = "Abbrechen";
+"common.save" = "Speichern";
+
+// SettingsView
+"settings.title" = "Einstellungen";
+"settings.section.notifications_limits" = "Benachrichtigungen & Limits";
+"settings.daily_limit" = "Tageslimit";
+"settings.reminders" = "Erinnerungen";
+"settings.section.feedback" = "Feedback";
+"settings.haptic_feedback" = "Haptisches Feedback";
+"settings.haptic_feedback.footer" = "Vibrationsfeedback bei Aktionen in der App.";
+"settings.section.about" = "Über";
+"settings.version" = "Version";
+"settings.rate_app" = "App bewerten";
+"settings.privacy_policy" = "Datenschutz";
+
+// Notifications
+"notification.morning.title" = "Guten Morgen!";
+"notification.morning.body" = "Zeit für deinen ersten Kaffee? Vergiss nicht zu tracken!";
+"notification.afternoon.title" = "Nachmittags-Check";
+"notification.afternoon.body" = "Wie viel Koffein hast du heute schon getrunken?";
+
+// PrivacyPolicyView
+"privacy.title" = "Datenschutzerklärung";
+"privacy.section.data_collection" = "Datenerfassung";
+"privacy.section.data_collection.body" = "Diese App speichert alle Daten lokal auf deinem Gerät. Es werden keine persönlichen Daten an externe Server übertragen.";
+"privacy.section.healthkit" = "HealthKit Integration";
+"privacy.section.healthkit.body" = "Wenn aktiviert, werden Koffeinkonsum-Daten mit Apple Health synchronisiert. Diese Daten bleiben in deinem persönlichen iCloud-Konto und werden nicht mit dem App-Entwickler geteilt.";
+"privacy.section.contact" = "Kontakt";
+"privacy.section.contact.body" = "Bei Fragen zum Datenschutz kontaktiere uns unter: privacy@example.com"; 

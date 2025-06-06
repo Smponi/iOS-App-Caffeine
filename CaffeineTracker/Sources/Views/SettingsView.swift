@@ -13,7 +13,7 @@ struct SettingsView: View {
                 Section {
                     // Daily Limit
                     HStack {
-                        Label("Tageslimit", systemImage: "gauge.medium")
+                        Label("settings.daily_limit", systemImage: "gauge.medium")
                         
                         Spacer()
                         
@@ -46,7 +46,7 @@ struct SettingsView: View {
                     
                     // Reminders
                     Toggle(isOn: $remindersEnabled) {
-                        Label("Erinnerungen", systemImage: "bell.fill")
+                        Label("settings.reminders", systemImage: "bell.fill")
                     }
                     .onChange(of: remindersEnabled) { _, newValue in
                         if newValue {
@@ -54,24 +54,24 @@ struct SettingsView: View {
                         }
                     }
                 } header: {
-                    Text("Benachrichtigungen & Limits")
+                    Text("settings.section.notifications_limits")
                 }
                 
                 // Feedback Section
                 Section {
                     Toggle(isOn: $hapticFeedbackEnabled) {
-                        Label("Haptisches Feedback", systemImage: "hand.tap.fill")
+                        Label("settings.haptic_feedback", systemImage: "hand.tap.fill")
                     }
                 } header: {
-                    Text("Feedback")
+                    Text("settings.section.feedback")
                 } footer: {
-                    Text("Vibrationsfeedback bei Aktionen in der App.")
+                    Text("settings.haptic_feedback.footer")
                 }
                 
                 // About Section
                 Section {
                     HStack {
-                        Text("Version")
+                        Text("settings.version")
                         Spacer()
                         Text(appVersion)
                             .foregroundStyle(.secondary)
@@ -79,7 +79,7 @@ struct SettingsView: View {
                     
                     Link(destination: URL(string: "https://apps.apple.com/app/id123456789")!) {
                         HStack {
-                            Text("App bewerten")
+                            Text("settings.rate_app")
                             Spacer()
                             Image(systemName: "star.fill")
                                 .foregroundStyle(.yellow)
@@ -89,13 +89,13 @@ struct SettingsView: View {
                     NavigationLink {
                         PrivacyPolicyView()
                     } label: {
-                        Text("Datenschutz")
+                        Text("settings.privacy_policy")
                     }
                 } header: {
-                    Text("Über")
+                    Text("settings.section.about")
                 }
             }
-            .navigationTitle("Einstellungen")
+            .navigationTitle("settings.title")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.large)
             #endif
@@ -128,8 +128,8 @@ struct SettingsView: View {
         
         // Schedule morning reminder at 9:00
         let morningContent = UNMutableNotificationContent()
-        morningContent.title = "Guten Morgen!"
-        morningContent.body = "Zeit für deinen ersten Kaffee? Vergiss nicht zu tracken!"
+        morningContent.title = NSLocalizedString("notification.morning.title", comment: "")
+        morningContent.body = NSLocalizedString("notification.morning.body", comment: "")
         morningContent.sound = .default
         
         var morningComponents = DateComponents()
@@ -143,8 +143,8 @@ struct SettingsView: View {
         
         // Schedule afternoon reminder at 14:00
         let afternoonContent = UNMutableNotificationContent()
-        afternoonContent.title = "Nachmittags-Check"
-        afternoonContent.body = "Wie viel Koffein hast du heute schon getrunken?"
+        afternoonContent.title = NSLocalizedString("notification.afternoon.title", comment: "")
+        afternoonContent.body = NSLocalizedString("notification.afternoon.body", comment: "")
         afternoonContent.sound = .default
         
         var afternoonComponents = DateComponents()
@@ -162,29 +162,29 @@ struct PrivacyPolicyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Text("Datenschutzerklärung")
+                Text("privacy.title")
                     .font(.largeTitle)
                     .bold()
                     .padding(.bottom)
                 
-                Text("Datenerfassung")
+                Text("privacy.section.data_collection")
                     .font(.headline)
                 
-                Text("Diese App speichert alle Daten lokal auf deinem Gerät. Es werden keine persönlichen Daten an externe Server übertragen.")
+                Text("privacy.section.data_collection.body")
                 
-                Text("HealthKit Integration")
+                Text("privacy.section.healthkit")
                     .font(.headline)
                 
-                Text("Wenn aktiviert, werden Koffeinkonsum-Daten mit Apple Health synchronisiert. Diese Daten bleiben in deinem persönlichen iCloud-Konto und werden nicht mit dem App-Entwickler geteilt.")
+                Text("privacy.section.healthkit.body")
                 
-                Text("Kontakt")
+                Text("privacy.section.contact")
                     .font(.headline)
                 
-                Text("Bei Fragen zum Datenschutz kontaktiere uns unter: privacy@example.com")
+                Text("privacy.section.contact.body")
             }
             .padding()
         }
-        .navigationTitle("Datenschutz")
+        .navigationTitle("settings.privacy_policy")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif

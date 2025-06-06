@@ -174,14 +174,14 @@ public struct HomeChartView: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 12) {
                 ToggleButton(
-                    title: "Konsum (kumuliert)",
+                    title: "chart.toggle.accumulated",
                     isOn: $showAccumulatedGraph,
                     onColor: Color.green.opacity(0.3),
                     offColor: Color.gray.opacity(0.15)
                 )
                 
                 ToggleButton(
-                    title: "Koffein im Körper (Prognose)",
+                    title: "chart.toggle.prognosis",
                     isOn: $showPrognosisGraph,
                     onColor: Color.blue.opacity(0.3),
                     offColor: Color.gray.opacity(0.15)
@@ -195,8 +195,8 @@ public struct HomeChartView: View {
                 if showPrognosisGraph {
                     ForEach(prognosisSeries) { point in
                         AreaMark(
-                            x: .value("Uhrzeit", point.time),
-                            y: .value("Prognose", point.value)
+                            x: .value("chart.axis.time", point.time),
+                            y: .value("chart.axis.prognosis", point.value)
                         )
                         .foregroundStyle(
                             LinearGradient(
@@ -212,8 +212,8 @@ public struct HomeChartView: View {
                     }
                     ForEach(prognosisSeries) { point in
                         LineMark(
-                            x: .value("Uhrzeit", point.time),
-                            y: .value("Prognose", point.value)
+                            x: .value("chart.axis.time", point.time),
+                            y: .value("chart.axis.prognosis", point.value)
                         )
                         .foregroundStyle(Color.blue.opacity(0.8))
                         .lineStyle(StrokeStyle(lineWidth: 2.5))
@@ -225,8 +225,8 @@ public struct HomeChartView: View {
                 if showAccumulatedGraph {
                     ForEach(accumulatedSeries) { point in
                         LineMark(
-                            x: .value("Uhrzeit", point.time),
-                            y: .value("Konsum", point.value)
+                            x: .value("chart.axis.time", point.time),
+                            y: .value("chart.axis.consumption", point.value)
                         )
                         .foregroundStyle(
                             LinearGradient(
@@ -246,17 +246,31 @@ public struct HomeChartView: View {
                 }
                 
                 // Graph #1: Daily Limit (Dashed Red Line)
-                RuleMark(y: .value("Tageslimit", dailyLimit))
+                RuleMark(y: .value("chart.axis.daily_limit", dailyLimit))
                     .lineStyle(StrokeStyle(lineWidth: 2, dash: [6, 3]))
                     .foregroundStyle(Color.red.opacity(0.8))
                     .annotation(position: .topLeading, alignment: .leading) {
-                         Text("Limit: \(Int(dailyLimit)) mg")
+                         Text(String.localizedStringWithFormat(NSLocalizedString("chart.limit_annotation", comment: ""), "\(Int(dailyLimit))"))
                             .font(.caption2)
                             .padding(EdgeInsets(top: 2, leading: 4, bottom: 2, trailing: 4))
                             .background(Color.red.opacity(0.1))
                             .cornerRadius(4)
                             .foregroundStyle(Color.red)
                     }
+                
+                // Graph #0: Current Time Indicator
+                if calendar.isDateInToday(displayDate) {
+                    RuleMark(y: .value("chart.axis.daily_limit", dailyLimit))
+                        .lineStyle(StrokeStyle(lineWidth: 2, dash: [6, 3]))
+                        .foregroundStyle(.red.opacity(0.8))
+                        .annotation(position: .topLeading, alignment: .leading) {
+                            Text(String.localizedStringWithFormat(NSLocalizedString("chart.current_time_indicator", comment: ""), "\(displayDate.formatted(date: .omitted, time: .shortened))"))
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                                .padding(.leading, 4)
+                                .padding(.bottom, -2)
+                        }
+                }
             }
             .chartYScale(domain: 0...yAxisMax)
             .chartXScale(domain: xAxisStart...xAxisEnd) // Fixed 24-hour X-axis

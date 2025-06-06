@@ -18,7 +18,7 @@ struct FavoritesView: View {
                 .onMove(perform: moveFavorites)
                 .onDelete(perform: deleteFavorites)
             }
-            .navigationTitle("Favoriten")
+            .navigationTitle("favorites.title")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -123,13 +123,18 @@ struct AddFavoriteView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Name", text: $name)
+                    TextField("favorites.form.name", text: $name)
                 }
                 
                 Section {
-                    Stepper("\(caffeineMg) mg", value: $caffeineMg, in: 0...500, step: 5)
+                    Stepper(
+                        "\(caffeineMg) mg",
+                        value: $caffeineMg,
+                        in: 0...500,
+                        step: 5
+                    )
                 } header: {
-                    Text("Koffein pro Portion")
+                    Text("favorites.form.caffeine_portion")
                 }
                 
                 Section {
@@ -162,20 +167,20 @@ struct AddFavoriteView: View {
                         .padding(.vertical, 5)
                     }
                 } header: {
-                    Text("Symbol")
+                    Text("favorites.form.symbol")
                 }
             }
-            .navigationTitle("Neuer Favorit")
+            .navigationTitle("favorites.add.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Abbrechen") {
+                    Button("common.cancel") {
                         dismiss()
                     }
                 }
                 
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Speichern") {
+                    Button("common.save") {
                         addFavorite()
                     }
                     .disabled(name.isEmpty)
@@ -232,13 +237,18 @@ struct FavoriteDetailView: View {
     var body: some View {
         Form {
             Section {
-                TextField("Name", text: $name)
+                TextField("favorites.form.name", text: $name)
             }
             
             Section {
-                Stepper("\(caffeineMg) mg", value: $caffeineMg, in: 0...500, step: 5)
+                Stepper(
+                    "\(caffeineMg) mg",
+                    value: $caffeineMg,
+                    in: 0...500,
+                    step: 5
+                )
             } header: {
-                Text("Koffein pro Portion")
+                Text("favorites.form.caffeine_portion")
             }
             
             Section {
@@ -271,28 +281,22 @@ struct FavoriteDetailView: View {
                     .padding(.vertical, 5)
                 }
             } header: {
-                Text("Symbol")
+                Text("favorites.form.symbol")
             }
         }
-        .navigationTitle("Favorit bearbeiten")
+        .navigationTitle("favorites.detail.title")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Fertig") {
-                    saveFavorite()
-                    dismiss()
-                }
-                .disabled(name.isEmpty)
-            }
-        }
-        .onAppear {
-            name = favorite.name
-            caffeineMg = favorite.caffeineMg
-            selectedIcon = favorite.iconName
-        }
+        .onAppear(perform: loadFavoriteData)
+        .onDisappear(perform: saveChanges)
     }
     
-    private func saveFavorite() {
+    private func loadFavoriteData() {
+        name = favorite.name
+        caffeineMg = favorite.caffeineMg
+        selectedIcon = favorite.iconName
+    }
+    
+    private func saveChanges() {
         favorite.name = name
         favorite.caffeineMg = caffeineMg
         favorite.iconName = selectedIcon
