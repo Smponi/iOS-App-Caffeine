@@ -1,0 +1,17 @@
+/* 
+  Localizable.strings
+  CaffeineTracker
+
+  Created by Your Name on Current Date.
+*/
+
+"home.title" = "Today";
+"home.sleep.rate.button" = "Rate last night's sleep";
+
+"home.favorites.none.title" = "No Favorites";
+"home.favorites.none.description" = "Add your favorite drinks in the Favorites tab.";
+"home.favorites.quick_selection" = "Quick Add";
+
+"home.undo.added" = "Added %@";
+
+"common.undo" = "Undo"; 

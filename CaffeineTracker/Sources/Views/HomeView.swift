@@ -57,7 +57,7 @@ struct HomeView: View {
                             HStack {
                                 Image(systemName: "powersleep")
                                     .font(.headline)
-                                Text("Schlaf der letzten Nacht bewerten")
+                                Text("home.sleep.rate.button")
                                     .font(.headline)
                                 Spacer()
                                 Image(systemName: "chevron.right")
@@ -78,14 +78,14 @@ struct HomeView: View {
                     // Favorites Grid
                     if favorites.isEmpty {
                         ContentUnavailableView(
-                            "Keine Favoriten",
+                            "home.favorites.none.title",
                             systemImage: "heart.slash",
-                            description: Text("Füge deine Lieblingsgetränke im Favoriten-Tab hinzu.")
+                            description: Text("home.favorites.none.description")
                         )
                         .padding(.top, 40)
                     } else {
                         VStack(alignment: .leading, spacing: 16) {
-                            Text("Schnellauswahl")
+                            Text("home.favorites.quick_selection")
                                 .font(.headline)
                                 .foregroundStyle(.secondary)
                                 .padding(.horizontal)
@@ -104,7 +104,7 @@ struct HomeView: View {
                     Spacer(minLength: 100)
                 }
             }
-            .navigationTitle("Heute")
+            .navigationTitle("home.title")
             .navigationBarTitleDisplayMode(.large)
             .overlay(
                 VStack {
@@ -139,7 +139,7 @@ struct HomeView: View {
         
         modelContext.insert(entry)
         lastAddedEntry = entry
-        notificationMessage = favorite.name + " hinzugefügt"
+        notificationMessage = String(format: NSLocalizedString("home.undo.added", comment: ""), favorite.name)
         showUndoNotification = true
         
         // Dismiss notification after a few seconds
@@ -239,7 +239,7 @@ struct UndoNotificationView: View {
                 Button {
                     undoAction()
                 } label: {
-                    Text("Rückgängig")
+                    Text("common.undo")
                         .foregroundColor(.blue)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)

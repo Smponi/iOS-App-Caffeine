@@ -14,6 +14,7 @@ let project = Project(
                         "UIColorName": "",
                         "UIImageName": "",
                     ],
+                    "CFBundleLocalizations": ["en", "de"],
                 ]
             ),
             sources: ["CaffeineTracker/Sources/**"],
