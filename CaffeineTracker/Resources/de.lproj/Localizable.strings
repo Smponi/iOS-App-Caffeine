@@ -39,6 +39,8 @@
 "log.zero.caffeine" = "Kein Koffein an diesem Tag";
 "log.untracked.day" = "Tag nicht erfasst";
 "log.mark.zero" = "Als koffeinfrei markieren";
+"log.filter.no_results.title" = "Keine Ergebnisse";
+"log.filter.no_results.description" = "Für deine Filtereinstellungen wurden keine Einträge gefunden. Versuche den Filter anzupassen.";
 
 // FavoritesView
 "favorites.title" = "Favoriten";

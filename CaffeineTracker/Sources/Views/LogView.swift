@@ -13,6 +13,14 @@ struct LogView: View {
     
     // MARK: - Data Structures
     
+    enum LogFilter: Equatable {
+        case all
+        case tracked
+        case overCustomLimit(mg: Int)
+        case underDailyLimit
+        case overDailyLimit
+    }
+    
     enum DayStatus {
         case tracked(entries: [ConsumptionEntry], totalMg: Int, dailyLimitForDay: Int, sleepQuality: SleepQuality?)
         case zeroCaffeine(sleepQuality: SleepQuality?)
@@ -25,7 +33,47 @@ struct LogView: View {
         let status: DayStatus
     }
     
+    // MARK: - State
+    
+    @State private var activeFilter: LogFilter = .all
+    @State private var isShowingFilterSheet = false
+    
     // MARK: - Computed Properties
+    
+    private var filteredDailyLogs: [DailyLog] {
+        switch activeFilter {
+        case .all:
+            return dailyLogs
+        case .tracked:
+            return dailyLogs.filter {
+                if case .tracked = $0.status { return true }
+                return false
+            }
+        case .overCustomLimit(let limit):
+            return dailyLogs.filter {
+                if case .tracked(_, let totalMg, _, _) = $0.status {
+                    return totalMg > limit
+                }
+                return false
+            }
+        case .underDailyLimit:
+            return dailyLogs.filter {
+                if case .tracked(_, let totalMg, let dailyLimit, _) = $0.status, dailyLimit > 0 {
+                    return totalMg <= dailyLimit
+                }
+                // Also include days marked as zero, as they are technically under the limit.
+                if case .zeroCaffeine = $0.status { return true }
+                return false
+            }
+        case .overDailyLimit:
+            return dailyLogs.filter {
+                if case .tracked(_, let totalMg, let dailyLimit, _) = $0.status, dailyLimit > 0 {
+                    return totalMg > dailyLimit
+                }
+                return false
+            }
+        }
+    }
     
     private var dailyLogs: [DailyLog] {
         let calendar = Calendar.current
@@ -111,9 +159,15 @@ struct LogView: View {
                         systemImage: "clock.arrow.circlepath",
                         description: Text("log.empty.description")
                     )
+                } else if filteredDailyLogs.isEmpty {
+                    ContentUnavailableView(
+                        "log.filter.no_results.title",
+                        systemImage: "magnifyingglass",
+                        description: Text("log.filter.no_results.description")
+                    )
                 } else {
                     List {
-                        ForEach(dailyLogs) { log in
+                        ForEach(filteredDailyLogs) { log in
                             Section {
                                 switch log.status {
                                 case .tracked(let entries, _, _, _):
@@ -137,7 +191,7 @@ struct LogView: View {
                                             }
                                         }
                                 case .untracked:
-                                    UntrackedDayRow(onMarkAsZero: {
+                                    UntrackedDayRow(date: log.date, onMarkAsZero: {
                                         markDayAsZeroCaffeine(date: log.date)
                                     })
                                 }
@@ -152,9 +206,20 @@ struct LogView: View {
             .navigationTitle("log.title")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button {
+                        isShowingFilterSheet.toggle()
+                    } label: {
+                        Label("Filter", systemImage: "funnel")
+                    }
+                }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     StreakView(streak: currentStreak)
                 }
+            }
+            .sheet(isPresented: $isShowingFilterSheet) {
+                FilterConfigurationView(activeFilter: $activeFilter)
+                    .presentationDetents([.height(340)])
             }
         }
     }
@@ -293,14 +358,24 @@ struct ZeroCaffeineRow: View {
 }
 
 struct UntrackedDayRow: View {
+    let date: Date
     var onMarkAsZero: () -> Void
+    
+    private var isMarkingAllowed: Bool {
+        let calendar = Calendar.current
+        // Allow marking for today and 3 days prior.
+        guard let cutOffDate = calendar.date(byAdding: .day, value: -4, to: calendar.startOfDay(for: Date())) else { return false }
+        return date > cutOffDate
+    }
     
     var body: some View {
         HStack(spacing: 16) {
-            Button(action: onMarkAsZero) {
-                Label("log.mark.zero", systemImage: "powersleep")
+            if isMarkingAllowed {
+                Button(action: onMarkAsZero) {
+                    Label("log.mark.zero", systemImage: "powersleep")
+                }
+                .buttonStyle(.bordered)
             }
-            .buttonStyle(.bordered)
             
             Spacer()
             
@@ -333,4 +408,79 @@ private let timeFormatter: DateFormatter = {
     let formatter = DateFormatter()
     formatter.timeStyle = .short
     return formatter
-}() 
+}()
+
+// MARK: - Filter Configuration
+
+private struct FilterConfigurationView: View {
+    @Binding var activeFilter: LogView.LogFilter
+    @Environment(\.dismiss) var dismiss
+
+    @State private var filterSelection: Int
+    @State private var limitAmount: Int
+
+    init(activeFilter: Binding<LogView.LogFilter>) {
+        self._activeFilter = activeFilter
+        switch activeFilter.wrappedValue {
+        case .all:
+            _filterSelection = State(initialValue: 0)
+            _limitAmount = State(initialValue: 150) // Default value
+        case .tracked:
+            _filterSelection = State(initialValue: 1)
+            _limitAmount = State(initialValue: 150) // Default value
+        case .overCustomLimit(let mg):
+            _filterSelection = State(initialValue: 2)
+            _limitAmount = State(initialValue: mg)
+        case .underDailyLimit:
+            _filterSelection = State(initialValue: 3)
+            _limitAmount = State(initialValue: 150)
+        case .overDailyLimit:
+            _filterSelection = State(initialValue: 4)
+            _limitAmount = State(initialValue: 150)
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Picker("Filter Type", selection: $filterSelection) {
+                    Text("Show All").tag(0)
+                    Text("Only Tracked Days").tag(1)
+                    Text("Under Daily Limit").tag(3)
+                    Text("Over Daily Limit").tag(4)
+                    Text("Consumption Over...").tag(2)
+                }
+                .pickerStyle(.inline)
+                
+                if filterSelection == 2 {
+                    Section(header: Text("Caffeine Amount (mg)")) {
+                        TextField("mg", value: $limitAmount, format: .number)
+                            .keyboardType(.numberPad)
+                    }
+                }
+            }
+            .navigationTitle("Filter Log")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Apply") {
+                        withAnimation {
+                            switch filterSelection {
+                            case 0: activeFilter = .all
+                            case 1: activeFilter = .tracked
+                            case 2: activeFilter = .overCustomLimit(mg: limitAmount)
+                            case 3: activeFilter = .underDailyLimit
+                            case 4: activeFilter = .overDailyLimit
+                            default: break
+                            }
+                        }
+                        dismiss()
+                    }
+                }
+            }
+        }
+    }
+} 

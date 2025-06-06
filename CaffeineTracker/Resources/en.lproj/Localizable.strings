@@ -39,6 +39,8 @@
 "log.zero.caffeine" = "Zero caffeine this day";
 "log.untracked.day" = "Day not tracked";
 "log.mark.zero" = "Mark as zero";
+"log.filter.no_results.title" = "No Results";
+"log.filter.no_results.description" = "No entries were found for your filter settings. Try adjusting the filter.";
 
 // FavoritesView
 "favorites.title" = "Favorites";
