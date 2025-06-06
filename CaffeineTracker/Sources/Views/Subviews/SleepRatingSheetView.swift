@@ -13,7 +13,7 @@ public struct SleepRatingSheetView: View {
     public var body: some View {
         VStack(alignment: .center, spacing: 0) { // Centered alignment for the main VStack
             // Title Area
-            Text("Wie war dein Schlaf letzte Nacht?")
+            Text("sleep_rating.question")
                 .font(.system(size: 20, weight: .semibold, design: .rounded))
                 .padding(.horizontal, 20)
                 .padding(.top, 30) // Increased top padding for title

@@ -27,12 +27,12 @@ struct CaffeineTrackerApp: App {
             if existingFavorites.isEmpty {
                 // Add default drinks
                 let defaultDrinks = [
-                    FavoriteDrink(name: "Espresso", caffeineMg: 80, iconName: "cup.and.saucer"),
-                    FavoriteDrink(name: "Filterkaffee", caffeineMg: 120, iconName: "cup.and.saucer.fill"),
-                    FavoriteDrink(name: "Cappuccino", caffeineMg: 80, iconName: "cup.and.saucer"),
-                    FavoriteDrink(name: "Schwarztee", caffeineMg: 50, iconName: "leaf.fill"),
+                    FavoriteDrink(name: NSLocalizedString("default.espresso", comment: ""), caffeineMg: 80, iconName: "cup.and.saucer"),
+                    FavoriteDrink(name: NSLocalizedString("default.filter_coffee", comment: ""), caffeineMg: 120, iconName: "cup.and.saucer.fill"),
+                    FavoriteDrink(name: NSLocalizedString("default.cappuccino", comment: ""), caffeineMg: 80, iconName: "cup.and.saucer"),
+                    FavoriteDrink(name: NSLocalizedString("default.black_tea", comment: ""), caffeineMg: 50, iconName: "leaf.fill"),
                     // FavoriteDrink(name: "Cola", caffeineMg: 40, iconName: "wineglass.fill"),
-                    FavoriteDrink(name: "Energy Drink", caffeineMg: 80, iconName: "bolt.fill")
+                    FavoriteDrink(name: NSLocalizedString("default.energy_drink", comment: ""), caffeineMg: 80, iconName: "bolt.fill")
                 ]
                 
                 for (index, drink) in defaultDrinks.enumerated() {
@@ -83,8 +83,8 @@ struct CaffeineTrackerApp: App {
             }
 
             let content = UNMutableNotificationContent()
-            content.title = "Schlafqualität eintragen"
-            content.body = "Wie hast du letzte Nacht geschlafen? Vergiss nicht, es in CaffeineTracker einzutragen!"
+            content.title = NSLocalizedString("notification.sleep.title", comment: "Sleep rating notification title")
+            content.body = NSLocalizedString("notification.sleep.body", comment: "Sleep rating notification body")
             content.sound = .default
 
             var dateComponents = DateComponents()
@@ -113,28 +113,28 @@ struct ContentView: View {
                 HomeView()
             }
             .tabItem {
-                Label("Home", systemImage: "house.fill")
+                Label("tab.home", systemImage: "house.fill")
             }
 
             NavigationStack {
                 LogView()
             }
             .tabItem {
-                Label("Protokoll", systemImage: "list.bullet")
+                Label("tab.log", systemImage: "list.bullet")
             }
 
             NavigationStack {
                 FavoritesView()
             }
             .tabItem {
-                Label("Favoriten", systemImage: "heart.fill")
+                Label("tab.favorites", systemImage: "heart.fill")
             }
 
             NavigationStack {
                 SettingsView()
             }
             .tabItem {
-                Label("Einstellungen", systemImage: "gearshape.fill")
+                Label("tab.settings", systemImage: "gearshape.fill")
             }
         }
     }

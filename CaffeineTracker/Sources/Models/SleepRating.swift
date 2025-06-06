@@ -38,11 +38,11 @@ public enum SleepQuality: Int, Codable, CaseIterable, Identifiable {
     public var description: String {
         switch self {
         case .bad:
-            return "Schlecht"
+            return NSLocalizedString("sleep_quality.bad", comment: "Bad sleep quality")
         case .medium:
-            return "Mittel"
+            return NSLocalizedString("sleep_quality.medium", comment: "Medium sleep quality")
         case .good:
-            return "Gut"
+            return NSLocalizedString("sleep_quality.good", comment: "Good sleep quality")
         }
     }
 } 

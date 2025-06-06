@@ -75,4 +75,29 @@
 "privacy.section.healthkit" = "HealthKit Integration";
 "privacy.section.healthkit.body" = "Wenn aktiviert, werden Koffeinkonsum-Daten mit Apple Health synchronisiert. Diese Daten bleiben in deinem persönlichen iCloud-Konto und werden nicht mit dem App-Entwickler geteilt.";
 "privacy.section.contact" = "Kontakt";
-"privacy.section.contact.body" = "Bei Fragen zum Datenschutz kontaktiere uns unter: privacy@example.com"; 
+"privacy.section.contact.body" = "Bei Fragen zum Datenschutz kontaktiere uns unter: privacy@example.com";
+
+// SleepRatingSheetView
+"sleep_rating.question" = "Wie war dein Schlaf letzte Nacht?";
+
+// Default Favorites
+"default.espresso" = "Espresso";
+"default.filter_coffee" = "Filterkaffee";
+"default.cappuccino" = "Cappuccino";
+"default.black_tea" = "Schwarztee";
+"default.energy_drink" = "Energy Drink";
+
+// Sleep Rating Notification
+"notification.sleep.title" = "Schlafqualität eintragen";
+"notification.sleep.body" = "Wie hast du letzte Nacht geschlafen? Vergiss nicht, es in CaffeineTracker einzutragen!";
+
+// Tab Bar
+"tab.home" = "Home";
+"tab.log" = "Protokoll";
+"tab.favorites" = "Favoriten";
+"tab.settings" = "Einstellungen";
+
+// SleepQuality
+"sleep_quality.bad" = "Schlecht";
+"sleep_quality.medium" = "Mittel";
+"sleep_quality.good" = "Gut"; 
