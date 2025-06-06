@@ -37,71 +37,99 @@ struct HomeView: View {
     
     var body: some View {
         NavigationStack {
-                VStack(spacing: 20) {
-                    // Daily Summary
-                    VStack(spacing: 4) {
-                        DailyCaffeineDonutView(
-                            todayEntries: todayEntries,
-                            dailyLimit: dailyLimit
-                        )
-                        .padding(.top)
-                    }
-                    
-                    Spacer()
-
-                    // Sleep Rating Button
-                    if !hasRatedSleepForYesterday && isMorning() {
-                        Button {
-                            showSleepRatingSheet = true
-                        } label: {
-                            HStack {
-                                Image(systemName: "powersleep")
-                                    .font(.headline)
-                                Text("home.sleep.rate.button")
-                                    .font(.headline)
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .font(.callout)
-                                    .foregroundStyle(.secondary)
-                            }
-                            .padding()
-                            .frame(maxWidth: .infinity)
-                            .background(Color(.systemGray6))
-                            .cornerRadius(10)
-                        }
-                        .padding(.horizontal)
-                        .padding(.bottom, 20)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                    }
-
-                    ScrollView {
-                    // Favorites Grid
-                    if favorites.isEmpty {
-                        ContentUnavailableView(
-                            "home.favorites.none.title",
-                            systemImage: "heart.slash",
-                            description: Text("home.favorites.none.description")
-                        )
-                        .padding(.top, 40)
-                    } else {
-                        VStack(alignment: .leading, spacing: 16) {
-                            Text("home.favorites.quick_selection")
-                                .font(.headline)
-                                .foregroundStyle(.secondary)
-                                .padding(.horizontal)
-                            
-                            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))], spacing: 16) {
-                                ForEach(favorites) { favorite in
-                                    FavoriteButton(favorite: favorite) {
-                                        addConsumption(favorite)
-                                    }
+            VStack(spacing: 20) {
+                // Daily Summary
+                VStack(spacing: 4) {
+                    DailyCaffeineDonutView(
+                        todayEntries: todayEntries,
+                        dailyLimit: dailyLimit
+                    )
+                    .padding(.top)
+                }
+                
+                ScrollView {
+                    VStack(spacing: 20) {
+                        // Sleep Rating Button
+                        if !hasRatedSleepForYesterday && isMorning() {
+                            Button {
+                                showSleepRatingSheet = true
+                            } label: {
+                                HStack {
+                                    Image(systemName: "powersleep")
+                                        .font(.headline)
+                                    Text("home.sleep.rate.button")
+                                        .font(.headline)
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                        .font(.callout)
+                                        .foregroundStyle(.secondary)
                                 }
+                                .padding()
+                                .frame(maxWidth: .infinity)
+                                .background(Color(.systemGray6))
+                                .cornerRadius(10)
                             }
                             .padding(.horizontal)
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
                         }
+                        
+                        // Favorites Grid
+                        if favorites.isEmpty {
+                            ContentUnavailableView(
+                                "home.favorites.none.title",
+                                systemImage: "heart.slash",
+                                description: Text("home.favorites.none.description")
+                            )
+                            .padding(.top, 40)
+                        } else {
+                            VStack(alignment: .leading, spacing: 16) {
+                                Text("home.favorites.quick_selection")
+                                    .font(.headline)
+                                    .foregroundStyle(.secondary)
+                                    .padding(.horizontal)
+                                
+                                LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))], spacing: 16) {
+                                    ForEach(favorites) { favorite in
+                                        FavoriteButton(favorite: favorite) {
+                                            addConsumption(favorite)
+                                        }
+                                    }
+                                }
+                                .padding(.horizontal)
+                            }
+                        }
+                        
+                        // Today's entries list
+                        if !todayEntries.isEmpty {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("donut.consumed_today")
+                                    .font(.headline)
+                                    .padding(.bottom, 4)
+                                    .padding(.horizontal)
+                                
+                                VStack(alignment: .leading, spacing: 8) {
+                                    ForEach(todayEntries.sorted(by: { $0.timestamp > $1.timestamp })) { entry in
+                                        HStack {
+                                            Image(systemName: entry.iconName)
+                                                .foregroundColor(.secondary)
+                                            Text("\(entry.drinkName) (\(entry.caffeineMg) mg)")
+                                                .font(.footnote)
+                                            Spacer()
+                                            Text(entry.timestamp, style: .time)
+                                                .font(.caption2)
+                                                .foregroundColor(.secondary)
+                                        }
+                                        .padding(.vertical, 2)
+                                        Divider()
+                                    }
+                                }
+                                .padding(.horizontal)
+                            }
+                            .animation(.default, value: todayEntries)
+                        }
+                        
+                        Spacer(minLength: 100)
                     }
-                    
-                    Spacer(minLength: 100)
                 }
             }
             .navigationTitle("home.title")
