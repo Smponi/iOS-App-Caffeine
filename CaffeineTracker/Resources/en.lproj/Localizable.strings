@@ -113,4 +113,10 @@
 // SleepQuality
 "sleep_quality.bad" = "Bad";
 "sleep_quality.medium" = "Medium";
-"sleep_quality.good" = "Good"; 
+"sleep_quality.good" = "Good";
+
+// App Intents
+"Koffein-Konsum hinzufügen" = "Add Caffeine Consumption";
+"Fügt einen Konsumeintrag für das gewählte Getränk hinzu und zeigt die aktuelle Tages-Summe an." = "Adds a consumption entry for the selected drink and shows the current daily total.";
+"Getränk" = "Drink";
+"intent.added_drink" = "Added %@."; 
