@@ -29,8 +29,8 @@ struct SettingsView: View {
                         Spacer()
                         
                         Button {
-                            if dailyLimit >= 50 {
-                                dailyLimit -= 50
+                            if dailyLimit >= 25 {
+                                dailyLimit -= 25
                             }
                         } label: {
                             Image(systemName: "minus.circle")
@@ -46,8 +46,8 @@ struct SettingsView: View {
                         Text("mg") // Display "mg" unit
                         
                         Button {
-                            if dailyLimit <= 950 { // Ensure we don't exceed 1000
-                                dailyLimit += 50
+                            if dailyLimit <= 975 { // Ensure we don't exceed 1000
+                                dailyLimit += 25
                             }
                         } label: {
                             Image(systemName: "plus.circle")

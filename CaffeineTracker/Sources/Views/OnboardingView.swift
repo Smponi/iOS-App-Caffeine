@@ -33,8 +33,8 @@ struct OnboardingView: View {
                 
                 HStack {
                     Button {
-                        if dailyLimit >= 50 {
-                            dailyLimit -= 50
+                        if dailyLimit >= 25 {
+                            dailyLimit -= 25
                         }
                     } label: {
                         Image(systemName: "minus.circle.fill")
@@ -49,7 +49,7 @@ struct OnboardingView: View {
                     
                     Button {
                         if dailyLimit <= 950 {
-                            dailyLimit += 50
+                            dailyLimit += 25
                         }
                     } label: {
                         Image(systemName: "plus.circle.fill")
