@@ -7,10 +7,12 @@ struct HomeView: View {
     @Query(sort: \FavoriteDrink.sortOrder) private var favorites: [FavoriteDrink]
     @AppStorage("dailyLimitMg") private var dailyLimit: Int = 400
     @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding: Bool = false
     @State private var showUndoNotification = false
     @State private var lastAddedEntry: ConsumptionEntry?
     @State private var notificationMessage = ""
     @State private var showSleepRatingSheet = false
+    @State private var showOnboardingSheet = false
     @Query(sort: \SleepRating.dateStamp, order: .reverse) private var sleepRatings: [SleepRating]
     
     private var todayEntries: [ConsumptionEntry] {
@@ -154,6 +156,15 @@ struct HomeView: View {
                 .presentationDetents([.height(250), .medium] as Set<PresentationDetent>)
                 .presentationDragIndicator(.visible)
             }
+            .onAppear {
+                if !hasCompletedOnboarding {
+                    showOnboardingSheet = true
+                }
+            }
+            .sheet(isPresented: $showOnboardingSheet) {
+                OnboardingView(isPresented: $showOnboardingSheet)
+                    .interactiveDismissDisabled()
+            }
         }
     }
     
@@ -165,6 +176,7 @@ struct HomeView: View {
             dailyLimitAtConsumptionMg: dailyLimit
         )
         
+        HapticManager.shared.notify(.success)
         modelContext.insert(entry)
         lastAddedEntry = entry
         notificationMessage = String(format: NSLocalizedString("home.undo.added", comment: ""), favorite.name)
@@ -183,6 +195,7 @@ struct HomeView: View {
             modelContext.delete(entryToRemove)
             lastAddedEntry = nil
             showUndoNotification = false
+            HapticManager.shared.notify(.warning)
         }
     }
 
@@ -190,17 +203,7 @@ struct HomeView: View {
         let newRating = SleepRating(dateStamp: date, quality: quality)
         modelContext.insert(newRating)
         // Optionally, trigger haptic feedback
-        if hapticFeedbackEnabled {
-            #if canImport(UIKit)
-            // On iOS, use UIKit haptics
-            let impactFeedback = UIImpactFeedbackGenerator(style: .medium)
-            impactFeedback.impactOccurred()
-            #elseif canImport(AppKit)
-            // On macOS, potentially use NSFeedbackPerformer if a subtle haptic is desired
-            // For now, let's skip macOS haptics for this specific action or use a simple print statement
-            // print("Haptic feedback (macOS placeholder)")
-            #endif
-        }
+        HapticManager.shared.play(.soft)
     }
 
     private func isMorning() -> Bool {

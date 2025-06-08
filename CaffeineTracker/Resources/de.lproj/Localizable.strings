@@ -15,6 +15,13 @@
 "home.undo.added" = "%@ hinzugefügt";
 
 "common.undo" = "Rückgängig";
+"common.finish" = "Los geht's";
+
+// Onboarding
+"onboarding.title" = "Willkommen bei Caffeine Tracker";
+"onboarding.description" = "Um Ihre Erfahrung zu personalisieren, legen Sie bitte Ihr tägliches Koffeinlimit fest. Dies ermöglicht maßgeschneiderte Einblicke. Sie können diesen Wert jederzeit in den Einstellungen anpassen.";
+"onboarding.set_daily_limit" = "Ihr tägliches Limit";
+"onboarding.disclaimer" = "Hinweis: Die voreingestellten Favoriten verwenden geschätzte Koffeinwerte. Sie können diese in der Favoritenansicht jederzeit an Ihre Getränke anpassen.";
 
 // DailyCaffeineDonutView
 "donut.of_limit" = "von %@ mg";

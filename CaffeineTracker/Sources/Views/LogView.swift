@@ -9,7 +9,6 @@ struct LogView: View {
     @Query(sort: \ZeroCaffeineDay.dateStamp, order: .reverse) private var zeroDays: [ZeroCaffeineDay]
     
     @AppStorage("dailyLimitMg") private var dailyLimit: Int = 400
-    @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
     
     // MARK: - Data Structures
     
@@ -229,28 +228,19 @@ struct LogView: View {
     private func markDayAsZeroCaffeine(date: Date) {
         let zeroDay = ZeroCaffeineDay(dateStamp: date)
         modelContext.insert(zeroDay)
-        triggerHapticFeedback()
+        HapticManager.shared.notify(.success)
     }
     
     private func deleteZeroDay(for date: Date) {
         if let dayToDelete = zeroDays.first(where: { Calendar.current.isDate($0.dateStamp, inSameDayAs: date) }) {
             modelContext.delete(dayToDelete)
-            triggerHapticFeedback()
+            HapticManager.shared.notify(.warning)
         }
     }
     
     private func deleteEntry(_ entry: ConsumptionEntry) {
         modelContext.delete(entry)
-        triggerHapticFeedback()
-    }
-    
-    private func triggerHapticFeedback() {
-#if canImport(UIKit)
-        if hapticFeedbackEnabled {
-            let impactFeedback = UIImpactFeedbackGenerator(style: .medium)
-            impactFeedback.impactOccurred()
-        }
-#endif
+        HapticManager.shared.notify(.warning)
     }
 }
 

@@ -4,9 +4,14 @@ import SwiftUI
 import SwiftData
 import UserNotifications
 
+#if canImport(UIKit)
+import UIKit
+#endif
+
 @main
 struct CaffeineTrackerApp: App {
-    @StateObject private var appState = AppState()
+   
+
     @StateObject private var colorSchemeManager = ColorSchemeManager()
 
     var sharedModelContainer: ModelContainer = {
@@ -51,66 +56,24 @@ struct CaffeineTrackerApp: App {
         }
     }()
 
-    init() {
-        requestNotificationPermission()
-        scheduleDailySleepRatingNotification()
-    }
-
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environmentObject(appState)
                 .environmentObject(colorSchemeManager)
                 .preferredColorScheme(colorSchemeManager.colorSchemeOption.colorScheme)
         }
         .modelContainer(sharedModelContainer)
     }
-
-    func requestNotificationPermission() {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
-            if granted {
-                print("Notification permission granted.")
-            } else if let error = error {
-                print("Notification permission error: \(error.localizedDescription)")
-            }
-        }
-    }
-
-    func scheduleDailySleepRatingNotification() {
-        let center = UNUserNotificationCenter.current()
-
-        // Check if notification is already scheduled to avoid duplicates
-        center.getPendingNotificationRequests { requests in
-            if requests.contains(where: { $0.identifier == "dailySleepRatingReminder" }) {
-                print("Daily sleep rating notification already scheduled.")
-                return
-            }
-
-            let content = UNMutableNotificationContent()
-            content.title = NSLocalizedString("notification.sleep.title", comment: "Sleep rating notification title")
-            content.body = NSLocalizedString("notification.sleep.body", comment: "Sleep rating notification body")
-            content.sound = .default
-
-            var dateComponents = DateComponents()
-            dateComponents.hour = 9 // 9 AM
-            dateComponents.minute = 0
-            // For a repeating notification
-            let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
-
-            let request = UNNotificationRequest(identifier: "dailySleepRatingReminder", content: content, trigger: trigger)
-
-            center.add(request) { error in
-                if let error = error {
-                    print("Error scheduling notification: \(error.localizedDescription)")
-                } else {
-                    print("Daily sleep rating notification scheduled successfully for 9:00 AM.")
-                }
-            }
-        }
-    }
 }
 
-// You might have an AppState class like this, or manage state differently
-class AppState: ObservableObject {
-    // Your global app state properties can go here
+#if os(iOS)
+class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+        return true
+    }
+
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        return .portrait
+    }
 }
+#endif

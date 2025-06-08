@@ -6,7 +6,6 @@ struct FavoritesView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \FavoriteDrink.sortOrder) private var favorites: [FavoriteDrink]
     @State private var showingAddFavorite = false
-    @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
     
     var body: some View {
         NavigationStack {
@@ -49,10 +48,7 @@ struct FavoritesView: View {
         }
         
         // Haptic feedback
-        if hapticFeedbackEnabled {
-            let impactFeedback = UIImpactFeedbackGenerator(style: .light)
-            impactFeedback.impactOccurred()
-        }
+        HapticManager.shared.play(.light)
     }
     
     private func deleteFavorites(offsets: IndexSet) {
@@ -70,10 +66,7 @@ struct FavoritesView: View {
         }
         
         // Haptic feedback
-        if hapticFeedbackEnabled {
-            let impactFeedback = UIImpactFeedbackGenerator(style: .medium)
-            impactFeedback.impactOccurred()
-        }
+        HapticManager.shared.notify(.warning)
     }
 }
 
@@ -103,7 +96,6 @@ struct FavoriteRow: View {
 struct AddFavoriteView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
     
     @State private var name = ""
     @State private var caffeineMg = 80
@@ -158,10 +150,7 @@ struct AddFavoriteView: View {
                                         selectedIcon = icon
                                         
                                         // Haptic feedback
-                                        if hapticFeedbackEnabled {
-                                            let selectionFeedback = UISelectionFeedbackGenerator()
-                                            selectionFeedback.selectionChanged()
-                                        }
+                                        HapticManager.shared.selectionChanged()
                                     }
                             }
                         }
@@ -206,10 +195,7 @@ struct AddFavoriteView: View {
         modelContext.insert(newFavorite)
         
         // Haptic feedback
-        if hapticFeedbackEnabled {
-            let notificationFeedback = UINotificationFeedbackGenerator()
-            notificationFeedback.notificationOccurred(.success)
-        }
+        HapticManager.shared.notify(.success)
         
         dismiss()
     }
@@ -219,7 +205,6 @@ struct FavoriteDetailView: View {
     @Bindable var favorite: FavoriteDrink
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    @AppStorage("hapticFeedbackEnabled") private var hapticFeedbackEnabled: Bool = true
     
     @State private var name: String = ""
     @State private var caffeineMg: Int = 0
@@ -274,10 +259,7 @@ struct FavoriteDetailView: View {
                                     selectedIcon = icon
                                     
                                     // Haptic feedback
-                                    if hapticFeedbackEnabled {
-                                        let selectionFeedback = UISelectionFeedbackGenerator()
-                                        selectionFeedback.selectionChanged()
-                                    }
+                                    HapticManager.shared.selectionChanged()
                                 }
                         }
                     }
@@ -314,10 +296,7 @@ struct FavoriteDetailView: View {
         isDeleting = true
         modelContext.delete(favorite)
         
-        if hapticFeedbackEnabled {
-            let notificationFeedback = UINotificationFeedbackGenerator()
-            notificationFeedback.notificationOccurred(.success)
-        }
+        HapticManager.shared.notify(.warning)
         
         dismiss()
     }
@@ -327,9 +306,6 @@ struct FavoriteDetailView: View {
         favorite.caffeineMg = caffeineMg
         favorite.iconName = selectedIcon
         
-        if hapticFeedbackEnabled {
-            let notificationFeedback = UINotificationFeedbackGenerator()
-            notificationFeedback.notificationOccurred(.success)
-        }
+        HapticManager.shared.notify(.success)
     }
 } 

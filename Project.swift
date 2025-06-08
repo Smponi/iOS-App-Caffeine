@@ -14,6 +14,7 @@ let project = Project(
                         "UIColorName": "",
                         "UIImageName": "",
                     ],
+                    "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
                     "CFBundleLocalizations": ["en", "de"],
                 ]
             ),

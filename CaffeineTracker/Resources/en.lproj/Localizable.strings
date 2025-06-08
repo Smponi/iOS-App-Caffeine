@@ -15,6 +15,7 @@
 "home.undo.added" = "Added %@";
 
 "common.undo" = "Undo";
+"common.finish" = "Get Started";
 
 // DailyCaffeineDonutView
 "donut.of_limit" = "of %@ mg";
@@ -119,4 +120,10 @@
 "Koffein-Konsum hinzufügen" = "Add Caffeine Consumption";
 "Fügt einen Konsumeintrag für das gewählte Getränk hinzu und zeigt die aktuelle Tages-Summe an." = "Adds a consumption entry for the selected drink and shows the current daily total.";
 "Getränk" = "Drink";
-"intent.added_drink" = "Added %@."; 
+"intent.added_drink" = "Added %@.";
+
+// Onboarding
+"onboarding.title" = "Welcome to Caffeine Tracker";
+"onboarding.description" = "To personalize your experience, please set a daily caffeine limit. This helps in providing tailored insights. You can easily change this later in the settings.";
+"onboarding.set_daily_limit" = "Your Daily Limit";
+"onboarding.disclaimer" = "Please note: The pre-defined favorites use estimated caffeine values. You can adjust these in the favorites view at any time to match your drinks."; 

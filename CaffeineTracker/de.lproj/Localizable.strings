@@ -1,0 +1,14 @@
+/* 
+  Localizable.strings
+  CaffeineTracker
+
+  Created by Gemini on 20.07.24.
+  
+*/
+
+"common.finish" = "Fertig";
+"common.undo" = "Rückgängig";
+
+"onboarding.title" = "Willkommen beim Koffein-Tracker";
+"onboarding.description" = "Legen Sie Ihr tägliches Koffeinlimit fest, um zu beginnen. Sie können dies später jederzeit in den Einstellungen ändern.";
+"onboarding.set_daily_limit" = "Tageslimit festlegen"; 

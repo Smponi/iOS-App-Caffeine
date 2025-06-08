@@ -171,6 +171,21 @@ struct SettingsView: View {
         let afternoonRequest = UNNotificationRequest(identifier: "afternoon_reminder", content: afternoonContent, trigger: afternoonTrigger)
         
         UNUserNotificationCenter.current().add(afternoonRequest)
+        
+        // Schedule daily sleep rating notification
+        let sleepContent = UNMutableNotificationContent()
+        sleepContent.title = NSLocalizedString("notification.sleep.title", comment: "Sleep rating notification title")
+        sleepContent.body = NSLocalizedString("notification.sleep.body", comment: "Sleep rating notification body")
+        sleepContent.sound = .default
+        
+        var sleepDateComponents = DateComponents()
+        sleepDateComponents.hour = 9
+        sleepDateComponents.minute = 0
+        
+        let sleepTrigger = UNCalendarNotificationTrigger(dateMatching: sleepDateComponents, repeats: true)
+        let sleepRequest = UNNotificationRequest(identifier: "dailySleepRatingReminder", content: sleepContent, trigger: sleepTrigger)
+        
+        UNUserNotificationCenter.current().add(sleepRequest)
     }
 }
 
