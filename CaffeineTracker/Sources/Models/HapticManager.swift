@@ -20,7 +20,7 @@ class HapticManager {
             engine = try CHHapticEngine()
             try engine?.start()
         } catch {
-            print("Haptic engine creation error: \(error.localizedDescription)")
+            AppLogger.error(category: AppLogger.haptics, "Haptic engine creation error: \(error.localizedDescription)")
         }
     }
     

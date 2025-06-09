@@ -58,6 +58,9 @@ struct SettingsView: View {
                         )
                         .frame(width: 60)  // Adjusted width to make space for "mg"
                         .multilineTextAlignment(.center)  // Center the text
+                        .onChange(of: dailyLimit) { _, newValue in
+                            AppLogger.info(category: AppLogger.settings, "Daily caffeine limit changed to \(newValue)mg.")
+                        }
                         .onSubmit {
                             // Optional: Add validation or cleanup if needed upon submission
                         }
@@ -137,6 +140,7 @@ struct SettingsView: View {
             #endif
         }
         .onAppear {
+            AppLogger.info(category: AppLogger.viewCycle, "SettingsView appeared.")
             // Ensure the picker is correctly initialized with the persisted value
             // This is mostly to handle any edge cases where the view might not update
             // on its own.
@@ -156,6 +160,13 @@ struct SettingsView: View {
         UNUserNotificationCenter.current().requestAuthorization(options: [
             .alert, .sound, .badge,
         ]) { granted, error in
+            if let error = error {
+                AppLogger.error(category: AppLogger.notifications, "Error requesting notification permissions: \(error.localizedDescription)")
+                return
+            }
+            
+            AppLogger.info(category: AppLogger.notifications, "Notification permission granted: \(granted)")
+
             if granted {
                 scheduleNotifications()
             } else {
@@ -170,8 +181,12 @@ struct SettingsView: View {
         // Cancel all existing notifications
         UNUserNotificationCenter.current()
             .removeAllPendingNotificationRequests()
+        AppLogger.info(category: AppLogger.notifications, "All pending notifications removed.")
 
-        guard remindersEnabled else { return }
+        guard remindersEnabled else { 
+            AppLogger.info(category: AppLogger.notifications, "Reminders are disabled, skipping scheduling.")
+            return
+        }
 
         // Schedule morning reminder at 9:00
         let morningContent = UNMutableNotificationContent()
@@ -200,6 +215,7 @@ struct SettingsView: View {
         )
 
         UNUserNotificationCenter.current().add(morningRequest)
+        AppLogger.info(category: AppLogger.notifications, "Morning reminder scheduled for 9:00.")
 
         // Schedule afternoon reminder at 14:00
         let afternoonContent = UNMutableNotificationContent()
@@ -228,6 +244,7 @@ struct SettingsView: View {
         )
 
         UNUserNotificationCenter.current().add(afternoonRequest)
+        AppLogger.info(category: AppLogger.notifications, "Afternoon reminder scheduled for 14:00.")
 
         // Schedule daily sleep rating notification
         let sleepContent = UNMutableNotificationContent()
@@ -256,6 +273,7 @@ struct SettingsView: View {
         )
 
         UNUserNotificationCenter.current().add(sleepRequest)
+        AppLogger.info(category: AppLogger.notifications, "Daily sleep rating reminder scheduled for 9:00.")
     }
 }
 

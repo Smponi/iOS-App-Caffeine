@@ -72,7 +72,7 @@ public struct SleepRatingSheetView: View {
 struct SleepRatingSheetView_Previews: PreviewProvider {
     static var previews: some View {
         SleepRatingSheetView(dateToRate: Date()) { quality in
-            print("Rated: \(quality.description)")
+            AppLogger.debug(category: AppLogger.viewCycle, "Rated sleep quality in preview: \(quality.description)")
         }
         .previewLayout(.fixed(width: 375, height: 280)) // Preview with a typical sheet height
         // .preferredColorScheme(.dark) // For dark mode testing

@@ -32,6 +32,7 @@ struct CaffeineTrackerApp: App {
             let existingFavorites = try context.fetch(descriptor)
             
             if existingFavorites.isEmpty {
+                AppLogger.info(category: AppLogger.database, "No existing favorites found. Seeding default favorites.")
                 // Add default drinks
                 let defaultDrinks = [
                     FavoriteDrink(name: NSLocalizedString("default.espresso", comment: ""), caffeineMg: 80, iconName: "cup.and.saucer"),
@@ -48,10 +49,12 @@ struct CaffeineTrackerApp: App {
                 }
                 
                 try context.save()
+                AppLogger.info(category: AppLogger.database, "Default favorites seeded successfully.")
             }
             
             return container
         } catch {
+            AppLogger.fault(category: AppLogger.database, "Could not create ModelContainer: \(error.localizedDescription)")
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()

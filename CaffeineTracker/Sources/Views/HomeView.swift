@@ -157,8 +157,10 @@ struct HomeView: View {
                 .presentationDragIndicator(.visible)
             }
             .onAppear {
+                AppLogger.info(category: AppLogger.viewCycle, "HomeView appeared.")
                 if !hasCompletedOnboarding {
                     showOnboardingSheet = true
+                    AppLogger.info(category: AppLogger.onboarding, "Onboarding required, presenting sheet.")
                 }
             }
             .sheet(isPresented: $showOnboardingSheet) {
@@ -169,6 +171,7 @@ struct HomeView: View {
     }
     
     private func addConsumption(_ favorite: FavoriteDrink) {
+        AppLogger.info(category: AppLogger.home, "Adding consumption from favorite: '\(favorite.name)' (\(favorite.caffeineMg)mg)")
         let entry = ConsumptionEntry(
             drinkName: favorite.name,
             caffeineMg: favorite.caffeineMg,
@@ -192,6 +195,7 @@ struct HomeView: View {
 
     private func undoLastEntry() {
         if let entryToRemove = lastAddedEntry {
+            AppLogger.info(category: AppLogger.home, "Undoing last consumption entry: '\(entryToRemove.drinkName)'")
             modelContext.delete(entryToRemove)
             lastAddedEntry = nil
             showUndoNotification = false
@@ -200,6 +204,7 @@ struct HomeView: View {
     }
 
     private func rateSleep(quality: SleepQuality, date: Date) {
+        AppLogger.info(category: AppLogger.home, "Rating sleep for date \(date) with quality '\(quality.description)'")
         let newRating = SleepRating(dateStamp: date, quality: quality)
         modelContext.insert(newRating)
         // Optionally, trigger haptic feedback

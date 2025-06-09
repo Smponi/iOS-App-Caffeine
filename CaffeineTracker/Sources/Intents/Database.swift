@@ -24,7 +24,7 @@ enum Database {
         do {
             return try modelContainer.mainContext.fetch(descriptor)
         } catch {
-            print("Failed to fetch drinks: \(error)")
+            AppLogger.error(category: AppLogger.database, "Failed to fetch drinks: \(error.localizedDescription)")
             return []
         }
     }
@@ -35,7 +35,7 @@ enum Database {
             guard let drink = try modelContainer.mainContext.fetch(descriptor).first else { return 0 }
             return drink.caffeineMg
         } catch {
-            print("Failed to fetch drink: \(error)")
+            AppLogger.error(category: AppLogger.database, "Failed to fetch drink with id \(id): \(error.localizedDescription)")
             return 0
         }
     }
@@ -52,8 +52,9 @@ enum Database {
         modelContainer.mainContext.insert(entry)
         do {
             try modelContainer.mainContext.save()
+            AppLogger.info(category: AppLogger.database, "Successfully saved new consumption entry: \(entry.drinkName) (\(entry.caffeineMg)mg)")
         } catch {
-            print("Failed to save consumption entry: \(error)")
+            AppLogger.error(category: AppLogger.database, "Failed to save consumption entry: \(error.localizedDescription)")
         }
     }
 
@@ -66,7 +67,7 @@ enum Database {
             let entries = try modelContainer.mainContext.fetch(descriptor)
             return entries.reduce(0) { $0 + $1.caffeineMg }
         } catch {
-            print("Failed to fetch today's entries: \(error)")
+            AppLogger.error(category: AppLogger.database, "Failed to fetch today's entries: \(error.localizedDescription)")
             return 0
         }
     }
