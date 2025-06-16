@@ -14,5 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - uses: jdx/mise-action@v2
+      - uses: swift-actions/setup-swift@v1
+        with:
+          swift-version: "6.1"
       - run: tuist install
       - run: tuist build
