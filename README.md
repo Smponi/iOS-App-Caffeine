@@ -1,6 +1,14 @@
+![Icon](./images/icon.png)
 # CaffeineTracker
 
 Eine native iOS-App zum Tracken des Koffeinkonsums im Apple-Design.
+
+<p float="left">
+  <img src="./images/1.jpeg" width="22%" />
+  <img src="./images/2.jpeg" width="22%" />
+  <img src="./images/3.jpeg" width="22%" />
+  <img src="./images/4.jpeg" width="22%" />
+</p>
 
 ## Überblick
 
