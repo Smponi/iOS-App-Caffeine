@@ -33,6 +33,6 @@ struct AddConsumptionIntent: AppIntent {
     }
 
     static var parameterSummary: some ParameterSummary {
-        Summary("Füge \(\.$drink) hinzu")
+        Summary("Add \(\.$drink)")
     }
 } 

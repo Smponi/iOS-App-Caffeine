@@ -122,4 +122,5 @@
 "Koffein-Konsum hinzufügen" = "Koffein-Konsum hinzufügen";
 "Fügt einen Konsumeintrag für das gewählte Getränk hinzu und zeigt die aktuelle Tages-Summe an." = "Fügt einen Konsumeintrag für das gewählte Getränk hinzu und zeigt die aktuelle Tages-Summe an.";
 "Getränk" = "Getränk";
-"intent.added_drink" = "%@ hinzugefügt."; 
+"intent.added_drink" = "%@ hinzugefügt.";
+"Add ^(drink)" = "Füge ^(Getränk) hinzu"; 
