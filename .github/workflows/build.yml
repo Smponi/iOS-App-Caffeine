@@ -14,5 +14,5 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - uses: jdx/mise-action@v2
-      - run: tuist fetch
+      - run: tuist install
       - run: tuist build
