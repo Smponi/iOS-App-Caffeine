@@ -1,0 +1,30 @@
+name: Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    name: Build App
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Tuist
+        uses: tuist/tuist-action@v1
+        with:
+          version: '4.x'
+
+      - name: Fetch dependencies
+        run: tuist fetch
+
+      - name: Generate project
+        run: tuist generate
+
+      - name: Build app
+        run: tuist build CaffeineTracker --device "iPhone 15" 
