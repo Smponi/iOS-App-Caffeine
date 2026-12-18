@@ -1,0 +1,94 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Cocoa & chocolate" : {
+      "comment" : "Drink category",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kakao & Schokolade"
+          }
+        }
+      }
+    },
+    "Coffee" : {
+      "comment" : "Drink category",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaffee"
+          }
+        }
+      }
+    },
+    "Energy" : {
+      "comment" : "Drink category",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energy"
+          }
+        }
+      }
+    },
+    "Mate & soft drinks" : {
+      "comment" : "Drink category",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mate & Softdrinks"
+          }
+        }
+      }
+    },
+    "Okay" : {
+      "comment" : "Sleep quality: medium night",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okay"
+          }
+        }
+      }
+    },
+    "Rested" : {
+      "comment" : "Sleep quality: good night",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erholt"
+          }
+        }
+      }
+    },
+    "Tea" : {
+      "comment" : "Drink category",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tee"
+          }
+        }
+      }
+    },
+    "Tired" : {
+      "comment" : "Sleep quality: bad night",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müde"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
