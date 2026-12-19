@@ -121,12 +121,30 @@ struct HistoryView: View {
             }
             modeMenu
                 .padding(.top, 6)
-            Text(mode == .week ? weekSentence(data) : monthSentence(data))
-                .serif(20, relativeTo: .title3)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 8)
-                .contentTransition(.opacity)
+            switch mode {
+            case .week:
+                // The insight is the second sentence: the first thing one reads (§ 5.3).
+                let insight = Insights.analyze(records: data.records, today: now, settings: settings.snapshot, calendar: calendar)
+                summary(weekSentence(data) + " " + Insights.sentence(for: insight, calendar: calendar))
+                if let footnote = Insights.footnote(for: insight) {
+                    Text(footnote)
+                        .sans(12, relativeTo: .caption)
+                        .foregroundStyle(palette.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 8)
+                }
+            case .month:
+                summary(monthSentence(data))
+            }
         }
+    }
+
+    private func summary(_ text: String) -> some View {
+        Text(text)
+            .serif(20, relativeTo: .title3)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 8)
+            .contentTransition(.opacity)
     }
 
     /// The title is the switch between week and month: "Diese Woche ⌄" / "Dezember ⌄".
