@@ -47,15 +47,19 @@ struct QuickLogControl: ControlWidget {
 
     struct Provider: AppIntentControlValueProvider {
         func previewValue(configuration: QuickLogControlConfiguration) -> Drink {
-            configuration.drink.map { Drink(id: $0.id, name: $0.name, symbolName: $0.symbolName) } ?? .espresso
+            configuration.drinkName
+                .flatMap { DrinkChoice.matching(name: $0, favorites: []) }
+                .map(Drink.init) ?? .espresso
         }
 
         func currentValue(configuration: QuickLogControlConfiguration) async throws -> Drink {
             let context = ModelContext(try BeanlineStore.shared.get())
-            if let id = configuration.drink?.id, let choice = try BeanlineData.drink(id: id, in: context) {
+            let favorites = try BeanlineData.favorites(in: context)
+            // A drink that was renamed or removed falls back to the first favourite.
+            if let name = configuration.drinkName, let choice = DrinkChoice.matching(name: name, favorites: favorites) {
                 return Drink(choice)
             }
-            return try BeanlineData.favorites(in: context).first.map(Drink.init) ?? .espresso
+            return favorites.first.map(Drink.init) ?? .espresso
         }
     }
 }

@@ -128,3 +128,16 @@ public enum DrinkSuggestions {
         }
     }
 }
+
+extension DrinkChoice {
+    /// The drink a stored name refers to (the "Getränk eintragen" control keeps a name, not an
+    /// identifier): a favourite with that name first, else the library drink of that name.
+    /// Case and diacritics are ignored; `nil` if nothing matches.
+    public static func matching(name: String, favorites: [DrinkChoice]) -> DrinkChoice? {
+        func same(_ other: String) -> Bool {
+            other.compare(name, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
+        }
+        if let favorite = favorites.first(where: { same($0.name) }) { return favorite }
+        return DrinkLibrary.search(name).map(DrinkChoice.init).first { same($0.name) }
+    }
+}

@@ -217,3 +217,18 @@ struct MilestoneTests {
         #expect(Milestone.longestStreak(in: [:], calendar: berlin) == 0)
     }
 }
+
+@Suite("Drink by name")
+struct DrinkByNameTests {
+    private let custom = DrinkChoice(id: "custom", name: "Büro-Kaffee", symbolName: "mug", category: .coffee, sizes: [DrinkSize(milligrams: 110)])
+
+    @Test func favouritesWinThenTheLibrary() {
+        #expect(DrinkChoice.matching(name: "büro-kaffee", favorites: [custom])?.id == "custom")
+        #expect(DrinkChoice.matching(name: "BURO-KAFFEE", favorites: [custom])?.id == "custom")
+        let espresso = DrinkChoice.matching(name: "Espresso", favorites: [custom])
+        #expect(espresso?.libraryID == "espresso")
+        #expect(DrinkChoice.matching(name: "Gibt es nicht", favorites: [custom]) == nil)
+        // Partial matches do not count.
+        #expect(DrinkChoice.matching(name: "Büro", favorites: [custom]) == nil)
+    }
+}
