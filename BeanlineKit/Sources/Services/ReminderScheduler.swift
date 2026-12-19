@@ -61,7 +61,8 @@ public enum ReminderScheduler {
                     trackingEnabled: tracking,
                     deadline: deadline,
                     loggedToday: loggedToday,
-                    lastNightRated: BeanlineData.lastNightRated(now: now, in: context, calendar: calendar)
+                    lastNightRated: BeanlineData.lastNightRated(now: now, in: context, calendar: calendar),
+                    times: BeanlineData.reminderTimes(now: now, in: context, calendar: calendar)
                 ),
                 calendar: calendar
             )
@@ -103,7 +104,7 @@ public enum ReminderScheduler {
             content.title = String(localized: "Last coffee", bundle: .beanlineKit, comment: "Notification title, 15 minutes before the caffeine deadline")
             content.body = String(localized: "One more espresso still works until \(time).", bundle: .beanlineKit, comment: "Notification body; the time is the caffeine deadline")
         case .tracking:
-            content.title = String(localized: "Nothing logged yet", bundle: .beanlineKit, comment: "Tracking reminder title at 11:00 when nothing was logged")
+            content.title = String(localized: "Nothing logged yet", bundle: .beanlineKit, comment: "Tracking reminder title, a little after the usual first drink, when nothing was logged")
             content.body = String(localized: "Had caffeine today? One tap is enough.", bundle: .beanlineKit, comment: "Tracking reminder body")
         }
         return content

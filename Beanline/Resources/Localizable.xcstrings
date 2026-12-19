@@ -311,6 +311,16 @@
         }
       }
     },
+    "15 minutes before your deadline." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 Minuten vor deiner Deadline."
+          }
+        }
+      }
+    },
     "25 mg less" : {
       "localizations" : {
         "de" : {
@@ -487,6 +497,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Health"
+          }
+        }
+      }
+    },
+    "At %@, after you usually wake up. With answer buttons." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um %@, nachdem du meist aufwachst. Mit Antwort-Buttons."
+          }
+        }
+      }
+    },
+    "At %@, around your first coffee. With answer buttons." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um %@, um deinen ersten Kaffee herum. Mit Antwort-Buttons."
+          }
+        }
+      }
+    },
+    "At %@, only if nothing is logged by then." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um %@, nur wenn bis dahin nichts eingetragen ist."
+          }
+        }
+      }
+    },
+    "At %@, with answer buttons." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um %@, mit Antwort-Buttons."
           }
         }
       }
@@ -1137,16 +1187,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Letzter Kaffee"
-          }
-        }
-      }
-    },
-    "Last coffee: 15 minutes before your deadline. Sleep check: at 8:30, with answer buttons. Tracking: at 11:00, only if nothing was logged." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Letzter Kaffee: 15 Minuten vor deiner Deadline. Schlaf-Check: um 8:30, mit Antwort-Buttons. Erinnerung: um 11:00, nur wenn noch nichts eingetragen ist."
           }
         }
       }
@@ -1947,6 +1987,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Schlafzone wäre heute außer Sicht."
+          }
+        }
+      }
+    },
+    "The times follow your days: Beanline learns them from your history and Apple Health, right on this iPhone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zeiten folgen deinen Tagen: Beanline lernt sie aus deinem Verlauf und Apple Health, direkt auf diesem iPhone."
           }
         }
       }
