@@ -143,8 +143,8 @@ Project.swift          Tuist-Projektbeschreibung
 **Voraussetzungen:** macOS mit Xcode 26 oder neuer und [mise](https://mise.jdx.dev). Tuist wird in der festgelegten Version über `.mise.toml` installiert.
 
 ```bash
-git clone git@github.com:Smponi/caffeine.git
-cd caffeine
+git clone https://github.com/Smponi/iOS-App-Caffeine.git
+cd iOS-App-Caffeine
 mise install
 mise exec -- tuist install
 mise exec -- tuist generate
