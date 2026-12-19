@@ -104,10 +104,100 @@ public struct PlannedReminder: Hashable, Sendable {
     }
 }
 
+/// When the morning sleep check and the tracking reminder fire, learned from the person's own
+/// history instead of fixed times (REDESIGN § 5.5, "intelligent"). Local and deterministic:
+/// medians of recent days, rounded to quarter hours.
+public struct ReminderTimes: Hashable, Sendable {
+    /// Minutes after midnight.
+    public var sleepCheck: Int
+    /// Minutes after midnight.
+    public var tracking: Int
+    public var sleepCheckSource: Source
+    public var trackingSource: Source
+
+    public enum Source: Hashable, Sendable {
+        /// From Apple Health's wake times.
+        case wakeTime
+        /// From the usual first drink of the day.
+        case firstDrink
+        /// Not enough history yet.
+        case fallback
+    }
+
+    public init(sleepCheck: Int, tracking: Int, sleepCheckSource: Source = .fallback, trackingSource: Source = .fallback) {
+        self.sleepCheck = sleepCheck
+        self.tracking = tracking
+        self.sleepCheckSource = sleepCheckSource
+        self.trackingSource = trackingSource
+    }
+
+    /// 08:30 and 11:00 – the 1.0 times, until there is enough history.
+    public static let fallback = ReminderTimes(sleepCheck: 8 * 60 + 30, tracking: 11 * 60)
+
+    /// Days of history the times are learned from.
+    public static let lookbackDays = 28
+    /// Days needed before a learned time replaces the fallback.
+    public static let minimumDays = 5
+    /// The tracking reminder comes this long after the usual first drink, so a normal morning
+    /// never triggers it.
+    public static let trackingMargin = 90
+    /// The sleep check comes this long after waking up (Health).
+    public static let wakeMargin = 30
+    public static let trackingRange = (8 * 60)...(14 * 60)
+    public static let sleepCheckRange = (6 * 60)...(11 * 60)
+
+    /// - Parameters:
+    ///   - firstDrinks: The first caffeinated drink of each recent day.
+    ///   - wakeTimes: Wake times of recent nights from Apple Health.
+    public static func learn(firstDrinks: [Date], wakeTimes: [Date], calendar: Calendar = .current) -> ReminderTimes {
+        var times = fallback
+        let drinkMinutes = firstDrinks.map { minutes(of: $0, calendar: calendar) }
+        let wakeMinutes = wakeTimes.map { minutes(of: $0, calendar: calendar) }
+
+        if drinkMinutes.count >= minimumDays, let usual = median(drinkMinutes) {
+            times.tracking = clamp(roundedUpToQuarter(usual + trackingMargin), trackingRange)
+            times.trackingSource = .firstDrink
+        }
+        if wakeMinutes.count >= minimumDays, let usual = median(wakeMinutes) {
+            times.sleepCheck = clamp(roundedUpToQuarter(usual + wakeMargin), sleepCheckRange)
+            times.sleepCheckSource = .wakeTime
+        } else if drinkMinutes.count >= minimumDays, let usual = median(drinkMinutes) {
+            // Whoever has their first coffee is awake: ask then.
+            times.sleepCheck = clamp(roundedUpToQuarter(usual), sleepCheckRange)
+            times.sleepCheckSource = .firstDrink
+        }
+        // The question about the night comes before the nudge to log.
+        if times.sleepCheck >= times.tracking {
+            times.sleepCheck = max(sleepCheckRange.lowerBound, times.tracking - 60)
+        }
+        return times
+    }
+
+    static func minutes(of date: Date, calendar: Calendar) -> Int {
+        let c = calendar.dateComponents([.hour, .minute], from: date)
+        return (c.hour ?? 0) * 60 + (c.minute ?? 0)
+    }
+
+    static func median(_ values: [Int]) -> Int? {
+        guard !values.isEmpty else { return nil }
+        let sorted = values.sorted()
+        let middle = sorted.count / 2
+        return sorted.count % 2 == 1 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2
+    }
+
+    static func roundedUpToQuarter(_ minutes: Int) -> Int {
+        (minutes + 14) / 15 * 15
+    }
+
+    static func clamp(_ value: Int, _ range: ClosedRange<Int>) -> Int {
+        min(max(value, range.lowerBound), range.upperBound)
+    }
+}
+
 /// Decides which notifications should be pending (REDESIGN § 5.5, "intelligent"):
-/// - morning sleep check, unless last night is already rated,
+/// - morning sleep check after the usual wake time, unless last night is already rated,
 /// - "last coffee" 15 minutes before the deadline,
-/// - tracking reminder at 11:00, only if nothing was logged that day.
+/// - tracking reminder a little after the usual first drink, only if nothing was logged that day.
 ///
 /// Days ahead are planned one notification per day (not repeating), so the planner can skip
 /// days that need no reminder; the app replans on every change and launch.
@@ -120,6 +210,7 @@ public enum ReminderPlanner {
         public var deadline: Date?
         public var loggedToday: Bool
         public var lastNightRated: Bool
+        public var times: ReminderTimes
 
         public init(
             now: Date,
@@ -128,7 +219,8 @@ public enum ReminderPlanner {
             trackingEnabled: Bool,
             deadline: Date?,
             loggedToday: Bool,
-            lastNightRated: Bool
+            lastNightRated: Bool,
+            times: ReminderTimes = .fallback
         ) {
             self.now = now
             self.sleepCheckEnabled = sleepCheckEnabled
@@ -137,26 +229,26 @@ public enum ReminderPlanner {
             self.deadline = deadline
             self.loggedToday = loggedToday
             self.lastNightRated = lastNightRated
+            self.times = times
         }
     }
 
-    public static let sleepCheckTime = (hour: 8, minute: 30)
-    public static let trackingTime = (hour: 11, minute: 0)
     public static let lastCoffeeLead: TimeInterval = 15 * 60
     public static let daysAhead = 7
 
     public static func plan(_ inputs: Inputs, calendar: Calendar = .current) -> [PlannedReminder] {
         var result: [PlannedReminder] = []
         let today = calendar.startOfDay(for: inputs.now)
+        let times = inputs.times
         for offset in 0..<daysAhead {
             guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { continue }
             if inputs.sleepCheckEnabled, !(offset == 0 && inputs.lastNightRated),
-               let date = calendar.date(bySettingHour: sleepCheckTime.hour, minute: sleepCheckTime.minute, second: 0, of: day),
+               let date = calendar.date(bySettingHour: times.sleepCheck / 60, minute: times.sleepCheck % 60, second: 0, of: day),
                date > inputs.now {
                 result.append(PlannedReminder(kind: .sleepCheck, date: date))
             }
             if inputs.trackingEnabled, !(offset == 0 && inputs.loggedToday),
-               let date = calendar.date(bySettingHour: trackingTime.hour, minute: trackingTime.minute, second: 0, of: day),
+               let date = calendar.date(bySettingHour: times.tracking / 60, minute: times.tracking % 60, second: 0, of: day),
                date > inputs.now {
                 result.append(PlannedReminder(kind: .tracking, date: date))
             }

@@ -5,7 +5,7 @@ import SwiftData
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Settings (REDESIGN § 5.5) – a sheet, not a tab. The tip jar follows in 1.1.
+/// Settings (REDESIGN § 5.5) – a sheet, not a tab.
 struct SettingsSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(SettingsStore.self) private var settings
@@ -132,15 +132,38 @@ struct SettingsSheet: View {
     // MARK: Erinnerungen
 
     private var reminders: some View {
-        Section {
-            Toggle("Last coffee", isOn: reminderBinding(\.deadlineReminderEnabled))
-            Toggle("Morning sleep check", isOn: reminderBinding(\.sleepCheckReminderEnabled))
-            Toggle("Tracking reminder", isOn: reminderBinding(\.trackingReminderEnabled))
+        let times = BeanlineData.reminderTimes(now: AppClock.now, in: model.container.mainContext)
+        return Section {
+            Toggle(isOn: reminderBinding(\.deadlineReminderEnabled)) {
+                Text("Last coffee")
+                Text("15 minutes before your deadline.")
+            }
+            Toggle(isOn: reminderBinding(\.sleepCheckReminderEnabled)) {
+                Text("Morning sleep check")
+                Text(sleepCheckDetail(times))
+            }
+            Toggle(isOn: reminderBinding(\.trackingReminderEnabled)) {
+                Text("Tracking reminder")
+                Text("At \(clock(times.tracking)), only if nothing is logged by then.")
+            }
         } header: {
             Text("Reminders")
         } footer: {
-            Text("Last coffee: 15 minutes before your deadline. Sleep check: at 8:30, with answer buttons. Tracking: at 11:00, only if nothing was logged.")
+            Text("The times follow your days: Beanline learns them from your history and Apple Health, right on this iPhone.")
         }
+    }
+
+    private func sleepCheckDetail(_ times: ReminderTimes) -> String {
+        let time = clock(times.sleepCheck)
+        return switch times.sleepCheckSource {
+        case .wakeTime: String(localized: "At \(time), after you usually wake up. With answer buttons.")
+        case .firstDrink: String(localized: "At \(time), around your first coffee. With answer buttons.")
+        case .fallback: String(localized: "At \(time), with answer buttons.")
+        }
+    }
+
+    private func clock(_ minutes: Int) -> String {
+        Copy.time(Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: .now) ?? .now)
     }
 
     private func reminderBinding(_ keyPath: ReferenceWritableKeyPath<SettingsStore, Bool>) -> Binding<Bool> {

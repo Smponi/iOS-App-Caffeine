@@ -41,6 +41,66 @@
         }
       }
     },
+    "%@ · %lld mg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld mg"
+          }
+        }
+      }
+    },
+    "%@ · %lld mg · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld mg · %@"
+          }
+        }
+      }
+    },
+    "%lld caffeine-free days." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ein koffeinfreier Tag."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld koffeinfreie Tage."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "One caffeine-free day."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld caffeine-free days."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld days in a row" : {
       "localizations" : {
         "de" : {
@@ -74,6 +134,86 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld days in a row"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days over your limit." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ein Tag über deinem Limit."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tage über deinem Limit."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "One day over your limit."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days over your limit."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days to go" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "noch %lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "noch %lld Tage"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day to go"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days to go"
                 }
               }
             }
@@ -161,6 +301,16 @@
         }
       }
     },
+    "%lld of %lld days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld Tagen"
+          }
+        }
+      }
+    },
     "%lld over your limit" : {
       "localizations" : {
         "de" : {
@@ -177,6 +327,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "vor 15 Min."
+          }
+        }
+      }
+    },
+    "15 minutes before your deadline." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 Minuten vor deiner Deadline."
           }
         }
       }
@@ -357,6 +517,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Health"
+          }
+        }
+      }
+    },
+    "At %@, after you usually wake up. With answer buttons." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um %@, nachdem du meist aufwachst. Mit Antwort-Buttons."
+          }
+        }
+      }
+    },
+    "At %@, around your first coffee. With answer buttons." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um %@, um deinen ersten Kaffee herum. Mit Antwort-Buttons."
+          }
+        }
+      }
+    },
+    "At %@, only if nothing is logged by then." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um %@, nur wenn bis dahin nichts eingetragen ist."
+          }
+        }
+      }
+    },
+    "At %@, with answer buttons." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um %@, mit Antwort-Buttons."
           }
         }
       }
@@ -561,6 +761,36 @@
         }
       }
     },
+    "Changed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geändert"
+          }
+        }
+      }
+    },
+    "Choose a drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränk wählen"
+          }
+        }
+      }
+    },
+    "Choose the drink this control logs. Without a choice it logs your first favorite." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle das Getränk, das diese Steuerung einträgt. Ohne Auswahl trägt sie deinen ersten Favoriten ein."
+          }
+        }
+      }
+    },
     "Clear search" : {
       "localizations" : {
         "de" : {
@@ -761,22 +991,12 @@
         }
       }
     },
-    "Delete this drink?" : {
+    "Deleted" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieses Getränk löschen?"
-          }
-        }
-      }
-    },
-    "Delete this entry?" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diesen Eintrag löschen?"
+            "value" : "Gelöscht"
           }
         }
       }
@@ -991,16 +1211,6 @@
         }
       }
     },
-    "Last coffee: 15 minutes before your deadline. Sleep check: at 8:30, with answer buttons. Tracking: at 11:00, only if nothing was logged." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Letzter Kaffee: 15 Minuten vor deiner Deadline. Schlaf-Check: um 8:30, mit Antwort-Buttons. Erinnerung: um 11:00, nur wenn noch nichts eingetragen ist."
-          }
-        }
-      }
-    },
     "Last night" : {
       "localizations" : {
         "de" : {
@@ -1071,6 +1281,16 @@
         }
       }
     },
+    "Log %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ eintragen"
+          }
+        }
+      }
+    },
     "Log a drink" : {
       "localizations" : {
         "de" : {
@@ -1091,6 +1311,16 @@
         }
       }
     },
+    "Logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingetragen"
+          }
+        }
+      }
+    },
     "Logs a drink in Beanline with its usual amount." : {
       "localizations" : {
         "de" : {
@@ -1101,12 +1331,42 @@
         }
       }
     },
+    "Logs your first favorite with one press. Edit the control to choose another drink." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trägt deinen ersten Favoriten mit einem Druck ein. Bearbeite die Steuerung, um ein anderes Getränk zu wählen."
+          }
+        }
+      }
+    },
+    "Longest: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Längste: %lld"
+          }
+        }
+      }
+    },
     "Mark caffeine-free" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Als koffeinfrei markieren"
+          }
+        }
+      }
+    },
+    "Marked caffeine-free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffeinfrei"
           }
         }
       }
@@ -1127,6 +1387,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Empfindlichkeit"
+          }
+        }
+      }
+    },
+    "Milestones" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meilensteine"
+          }
+        }
+      }
+    },
+    "Month" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monat"
           }
         }
       }
@@ -1181,6 +1461,16 @@
         }
       }
     },
+    "New favorite" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Favorit"
+          }
+        }
+      }
+    },
     "Night" : {
       "localizations" : {
         "de" : {
@@ -1201,6 +1491,16 @@
         }
       }
     },
+    "Night: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nacht: %@"
+          }
+        }
+      }
+    },
     "No drink found. Create your own with +." : {
       "localizations" : {
         "de" : {
@@ -1217,6 +1517,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kein Limit gesetzt"
+          }
+        }
+      }
+    },
+    "No longer a favorite" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Favorit mehr"
+          }
+        }
+      }
+    },
+    "No longer caffeine-free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht koffeinfrei"
           }
         }
       }
@@ -1281,6 +1601,16 @@
         }
       }
     },
+    "Nothing logged this month." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In diesem Monat ist noch nichts eingetragen."
+          }
+        }
+      }
+    },
     "Nothing logged this week yet." : {
       "localizations" : {
         "de" : {
@@ -1311,6 +1641,26 @@
         }
       }
     },
+    "On average %lld mg a day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Schnitt %lld mg am Tag."
+          }
+        }
+      }
+    },
+    "Opens Beanline to pour any drink." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet Beanline, um ein Getränk einzugießen."
+          }
+        }
+      }
+    },
     "Order = circles on Now" : {
       "localizations" : {
         "de" : {
@@ -1331,6 +1681,16 @@
         }
       }
     },
+    "over your limit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "über deinem Limit"
+          }
+        }
+      }
+    },
     "Pick favorites under Drinks." : {
       "localizations" : {
         "de" : {
@@ -1347,6 +1707,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bitte starte die App neu. Passiert das wieder, hilft eine Neuinstallation – deine Daten in Apple Health bleiben erhalten."
+          }
+        }
+      }
+    },
+    "Pour a drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränk eingießen"
           }
         }
       }
@@ -1631,6 +2001,16 @@
         }
       }
     },
+    "Switches between week and month." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wechselt zwischen Woche und Monat."
+          }
+        }
+      }
+    },
     "Symbol" : {
       "localizations" : {
         "de" : {
@@ -1677,6 +2057,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Schlafzone wäre heute außer Sicht."
+          }
+        }
+      }
+    },
+    "The times follow your days: Beanline learns them from your history and Apple Health, right on this iPhone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zeiten folgen deinen Tagen: Beanline lernt sie aus deinem Verlauf und Apple Health, direkt auf diesem iPhone."
           }
         }
       }
@@ -1827,6 +2217,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version"
+          }
+        }
+      }
+    },
+    "Week" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woche"
           }
         }
       }

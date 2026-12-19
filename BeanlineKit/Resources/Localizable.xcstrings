@@ -1,6 +1,47 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld days tracked" : {
+      "comment" : "Milestone: number of days with entries in total",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tag erfasst"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tage erfasst"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day tracked"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days tracked"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld mg today" : {
       "comment" : "Total consumed today",
       "localizations" : {
@@ -23,6 +64,50 @@
         }
       }
     },
+    "A week without caffeine" : {
+      "comment" : "Milestone: seven caffeine-free days in a row",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Woche ohne Koffein"
+          }
+        }
+      }
+    },
+    "After caffeine from %@ on, you sleep %lld minutes less." : {
+      "comment" : "Insight; an hour like '3 PM', then minutes of sleep",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach Koffein ab %1$@ schläfst du %2$lld Minuten kürzer."
+          }
+        }
+      }
+    },
+    "After caffeine from %@ on, you sleep worse." : {
+      "comment" : "Insight; the time is an hour like '3 PM' / '15 Uhr'",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach Koffein ab %@ schläfst du schlechter."
+          }
+        }
+      }
+    },
+    "Based on %lld of your nights – a pattern in your data, not a medical finding." : {
+      "comment" : "Small print under an insight",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus %lld deiner Nächte – ein Muster in deinen Daten, kein medizinischer Befund."
+          }
+        }
+      }
+    },
     "Caffeine in you" : {
       "comment" : "Label above the current caffeine level",
       "localizations" : {
@@ -41,6 +126,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Koffein heute: jetzt %1$lld Milligramm, höchstens %2$lld Milligramm."
+          }
+        }
+      }
+    },
+    "Caffeine-free" : {
+      "comment" : "History filter: days without caffeine",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffeinfrei"
           }
         }
       }
@@ -89,6 +185,17 @@
         }
       }
     },
+    "First caffeine-free day" : {
+      "comment" : "Milestone",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erster koffeinfreier Tag"
+          }
+        }
+      }
+    },
     "Good morning" : {
       "comment" : "Morning sleep check notification title",
       "localizations" : {
@@ -133,6 +240,47 @@
         }
       }
     },
+    "In %lld more nights, Beanline will show what caffeine does to your sleep." : {
+      "comment" : "Insight placeholder; the number counts nights with sleep data still needed",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch eine Nacht, dann zeigt Beanline, was Koffein mit deinem Schlaf macht."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch %lld Nächte, dann zeigt Beanline, was Koffein mit deinem Schlaf macht."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "One more night, and Beanline will show what caffeine does to your sleep."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "In %lld more nights, Beanline will show what caffeine does to your sleep."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "In the sleep zone" : {
       "comment" : "Short status in widgets when below the sleep threshold",
       "localizations" : {
@@ -151,6 +299,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Letzter Kaffee"
+          }
+        }
+      }
+    },
+    "Late caffeine" : {
+      "comment" : "History filter: days with caffeine in the 8 hours before bedtime",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spätes Koffein"
           }
         }
       }
@@ -177,6 +336,17 @@
         }
       }
     },
+    "No clear link between caffeine and your sleep so far." : {
+      "comment" : "Insight when there is enough data but no clear pattern",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bisher kein klarer Zusammenhang zwischen Koffein und deinem Schlaf."
+          }
+        }
+      }
+    },
     "Nothing logged yet" : {
       "comment" : "Tracking reminder title at 11:00 when nothing was logged",
       "localizations" : {
@@ -199,6 +369,28 @@
         }
       }
     },
+    "On days with more than %lld mg, you sleep %lld minutes less." : {
+      "comment" : "Insight; milligrams per day, then minutes of sleep",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An Tagen mit mehr als %1$lld mg schläfst du %2$lld Minuten kürzer."
+          }
+        }
+      }
+    },
+    "On days with more than %lld mg, you sleep worse." : {
+      "comment" : "Insight; milligrams per day",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An Tagen mit mehr als %lld mg schläfst du schlechter."
+          }
+        }
+      }
+    },
     "One more espresso still works until %@." : {
       "comment" : "Notification body; the time is the caffeine deadline",
       "localizations" : {
@@ -217,6 +409,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein Espresso geht noch bis %@."
+          }
+        }
+      }
+    },
+    "Over the limit" : {
+      "comment" : "History filter: days above the daily limit",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über dem Limit"
+          }
+        }
+      }
+    },
+    "Poor sleep" : {
+      "comment" : "History filter: days followed by a bad night",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlecht geschlafen"
+          }
+        }
+      }
+    },
+    "Rate your nights, and Beanline will show what caffeine does to your sleep." : {
+      "comment" : "Insight placeholder when no night has sleep data yet",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewerte deine Nächte, dann zeigt Beanline, was Koffein mit deinem Schlaf macht."
           }
         }
       }
@@ -371,6 +596,61 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heute %1$lld mg – mehr als dein Limit von %2$lld."
+          }
+        }
+      }
+    },
+    "Two weeks of sleep" : {
+      "comment" : "Milestone: 14 nights with sleep data; insights start",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwei Wochen Schlaf"
+          }
+        }
+      }
+    },
+    "When you go to bed with more than %lld mg in you, you sleep %lld minutes less." : {
+      "comment" : "Insight; milligrams at bedtime, then minutes of sleep",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gehst du mit mehr als %1$lld mg ins Bett, schläfst du %2$lld Minuten kürzer."
+          }
+        }
+      }
+    },
+    "When you go to bed with more than %lld mg in you, you sleep worse." : {
+      "comment" : "Insight; milligrams still active at bedtime (the sleep threshold)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gehst du mit mehr als %lld mg ins Bett, schläfst du schlechter."
+          }
+        }
+      }
+    },
+    "When your last coffee is after %@, you sleep %lld minutes less." : {
+      "comment" : "Insight; an hour like '2 PM', then minutes of sleep",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist dein letzter Kaffee nach %1$@, schläfst du %2$lld Minuten kürzer."
+          }
+        }
+      }
+    },
+    "When your last coffee is after %@, you sleep worse." : {
+      "comment" : "Insight; the time is an hour like '2 PM' / '14 Uhr'",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist dein letzter Kaffee nach %@, schläfst du schlechter."
           }
         }
       }

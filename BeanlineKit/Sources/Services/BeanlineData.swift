@@ -71,6 +71,21 @@ public enum BeanlineData {
         )
     }
 
+    /// Reminder times learned from the last four weeks: first caffeinated drinks and Health
+    /// wake times (``ReminderTimes/learn(firstDrinks:wakeTimes:calendar:)``).
+    public static func reminderTimes(now: Date, in context: ModelContext, calendar: Calendar = .current) -> ReminderTimes {
+        let todayStart = calendar.startOfDay(for: now)
+        let start = calendar.date(byAdding: .day, value: -ReminderTimes.lookbackDays, to: todayStart) ?? todayStart
+        let entries = (try? self.entries(since: start, in: context)) ?? []
+        // Past days only: today's first drink may still be ahead.
+        let byDay = Dictionary(grouping: entries.filter { $0.timestamp < todayStart && Double($0.caffeineMg) > DayRecord.caffeineFreeBound }) {
+            calendar.startOfDay(for: $0.timestamp)
+        }
+        let firstDrinks = byDay.values.compactMap { $0.map(\.timestamp).min() }
+        let nights = (try? context.fetch(FetchDescriptor<SleepRating>(predicate: #Predicate { $0.dateStamp >= start }))) ?? []
+        return ReminderTimes.learn(firstDrinks: firstDrinks, wakeTimes: nights.compactMap(\.wakeTime), calendar: calendar)
+    }
+
     // MARK: Writing
 
     /// Logs a drink. The caller saves (the app's autosave or an explicit `save()`).
@@ -156,10 +171,11 @@ public enum BeanlineData {
 
     // MARK: Side effects
 
-    /// Everything that must follow a data change outside the UI: widget timelines and the
-    /// reminders that depend on the data.
+    /// Everything that must follow a data change outside the UI: widget timelines, controls
+    /// (they show the first favourite) and the reminders that depend on the data.
     public static func didChange(container: ModelContainer) async {
         WidgetCenter.shared.reloadAllTimelines()
+        ControlCenter.shared.reloadAllControls()
         await ReminderScheduler.refresh(container: container)
     }
 }

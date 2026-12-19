@@ -14,9 +14,16 @@ struct HistoryView: View {
     @Query private var zeroDays: [ZeroCaffeineDay]
     @Query private var ratings: [SleepRating]
 
+    @State private var mode: Mode = .week
+    @State private var month = MonthCalendar.start(ofMonthContaining: .now)
     @State private var expandedDay: Date?
     @State private var visibleDays = 28
     @State private var editing: ConsumptionEntry?
+
+    /// Woche = one line per day; Monat = calendar (REDESIGN § 5.3).
+    enum Mode: Hashable {
+        case week, month
+    }
 
     /// One scale for every day, so days compare at a glance (canvas: 260 mg).
     static let sharedYMax = 260.0
@@ -24,40 +31,14 @@ struct HistoryView: View {
     private var calendar: Calendar { .current }
 
     var body: some View {
-        let data = HistoryData(entries: entries, zeroDays: zeroDays, ratings: ratings, now: now, calendar: calendar)
+        let data = HistoryData(entries: entries, zeroDays: zeroDays, ratings: ratings, defaultLimit: settings.dailyLimitMg, now: now, calendar: calendar)
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 header(data)
                     .padding(.bottom, 22)
-                ForEach(weeks(data), id: \.start) { week in
-                    if week.index > 0 {
-                        Text(weekTitle(week))
-                            .sans(15, relativeTo: .subheadline, weight: .semibold)
-                            .foregroundStyle(atmosphere.palette.ink2)
-                            .padding(.top, 26)
-                            .padding(.bottom, 6)
-                            .accessibilityAddTraits(.isHeader)
-                    }
-                    ForEach(week.days, id: \.self) { day in
-                        DayRow(
-                            day: day,
-                            data: data,
-                            settings: settings.snapshot,
-                            isToday: calendar.isDate(day, inSameDayAs: now),
-                            now: now,
-                            isExpanded: expandedDay == day,
-                            toggle: {
-                                withAnimation(.smooth) { expandedDay = expandedDay == day ? nil : day }
-                            },
-                            edit: { editing = $0 }
-                        )
-                    }
-                }
-                if data.firstDay < earliestVisibleDay {
-                    Button("Show earlier days") { visibleDays += 28 }
-                        .buttonStyle(ChipStyle(isSelected: false))
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 20)
+                switch mode {
+                case .week: weekContent(data)
+                case .month: MonthSection(month: $month, data: data, now: now, edit: { editing = $0 })
                 }
             }
             .padding(.horizontal, 24)
@@ -68,6 +49,40 @@ struct HistoryView: View {
         .sheet(item: $editing) { entry in
             EntryEditor(entry: entry)
                 .sheetChrome(atmosphere)
+        }
+    }
+
+    @ViewBuilder
+    private func weekContent(_ data: HistoryData) -> some View {
+        ForEach(weeks(data), id: \.start) { week in
+            if week.index > 0 {
+                Text(weekTitle(week))
+                    .sans(15, relativeTo: .subheadline, weight: .semibold)
+                    .foregroundStyle(atmosphere.palette.ink2)
+                    .padding(.top, 26)
+                    .padding(.bottom, 6)
+                    .accessibilityAddTraits(.isHeader)
+            }
+            ForEach(week.days, id: \.self) { day in
+                DayRow(
+                    day: day,
+                    data: data,
+                    settings: settings.snapshot,
+                    isToday: calendar.isDate(day, inSameDayAs: now),
+                    now: now,
+                    isExpanded: expandedDay == day,
+                    toggle: {
+                        withAnimation(.smooth) { expandedDay = expandedDay == day ? nil : day }
+                    },
+                    edit: { editing = $0 }
+                )
+            }
+        }
+        if data.firstDay < earliestVisibleDay {
+            Button("Show earlier days") { visibleDays += 28 }
+                .buttonStyle(ChipStyle(isSelected: false))
+                .frame(maxWidth: .infinity)
+                .padding(.top, 20)
         }
     }
 
@@ -84,9 +99,14 @@ struct HistoryView: View {
         let streak = DailyStats.streak(trackedDays: data.trackedDays, today: now, calendar: calendar)
         return VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Text((weekStart..<today.addingTimeInterval(1)).formatted(.interval.day().month(.wide)))
-                    .sans(15, relativeTo: .subheadline, weight: .semibold)
-                    .foregroundStyle(palette.ink2)
+                Group {
+                    switch mode {
+                    case .week: Text((weekStart..<today.addingTimeInterval(1)).formatted(.interval.day().month(.wide)))
+                    case .month: Text(month.formatted(.dateTime.year()))
+                    }
+                }
+                .sans(15, relativeTo: .subheadline, weight: .semibold)
+                .foregroundStyle(palette.ink2)
                 Spacer()
                 if streak > 1 {
                     Label {
@@ -99,19 +119,76 @@ struct HistoryView: View {
                     .foregroundStyle(palette.ink2)
                 }
             }
-            Text("This week")
-                .serif(38, relativeTo: .largeTitle)
-                .kerning(-0.7)
+            modeMenu
                 .padding(.top, 6)
-                .accessibilityAddTraits(.isHeader)
-            Text(summarySentence(data))
-                .serif(20, relativeTo: .title3)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 8)
+            switch mode {
+            case .week:
+                // The insight is the second sentence: the first thing one reads (§ 5.3).
+                let insight = Insights.analyze(records: data.records, today: now, settings: settings.snapshot, calendar: calendar)
+                summary(weekSentence(data) + " " + Insights.sentence(for: insight, calendar: calendar))
+                if let footnote = Insights.footnote(for: insight) {
+                    Text(footnote)
+                        .sans(12, relativeTo: .caption)
+                        .foregroundStyle(palette.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 8)
+                }
+            case .month:
+                summary(monthSentence(data))
+            }
         }
     }
 
-    private func summarySentence(_ data: HistoryData) -> String {
+    private func summary(_ text: String) -> some View {
+        Text(text)
+            .serif(20, relativeTo: .title3)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 8)
+            .contentTransition(.opacity)
+    }
+
+    /// The title is the switch between week and month: "Diese Woche ⌄" / "Dezember ⌄".
+    private var modeMenu: some View {
+        Menu {
+            Picker(selection: $mode.animation(.smooth)) {
+                Label("Week", systemImage: "list.bullet").tag(Mode.week)
+                Label("Month", systemImage: "calendar").tag(Mode.month)
+            } label: {
+                EmptyView()
+            }
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(mode == .week ? String(localized: "This week") : month.formatted(.dateTime.month(.wide)))
+                    .serif(38, relativeTo: .largeTitle)
+                    .kerning(-0.7)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(atmosphere.palette.ink2)
+            }
+            .foregroundStyle(atmosphere.palette.ink)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(mode == .week ? String(localized: "This week") : month.formatted(.dateTime.month(.wide).year())))
+        .accessibilityHint(Text("Switches between week and month."))
+        .accessibilityAddTraits(.isHeader)
+        .onChange(of: mode) { _, newMode in
+            if newMode == .month { month = MonthCalendar.start(ofMonthContaining: now, calendar: calendar) }
+        }
+    }
+
+    private func monthSentence(_ data: HistoryData) -> String {
+        let summary = MonthCalendar.summary(of: data.records, monthContaining: month, today: now, calendar: calendar)
+        guard summary.trackedDays > 0 else { return String(localized: "Nothing logged this month.") }
+        var parts = [String(localized: "On average \(summary.averageMg) mg a day.")]
+        if summary.caffeineFreeDays > 0 { parts.append(String(localized: "\(summary.caffeineFreeDays) caffeine-free days.")) }
+        if summary.overLimitDays > 0 { parts.append(String(localized: "\(summary.overLimitDays) days over your limit.")) }
+        return parts.joined(separator: " ")
+    }
+
+    private func weekSentence(_ data: HistoryData) -> String {
         switch WeekSummary.compute(totals: data.totals, caffeineFreeDays: data.caffeineFreeDays, today: now, calendar: calendar) {
         case .calmer(let percent):
             String(localized: "Calmer than last week: \(percent) % less caffeine.")
@@ -165,8 +242,10 @@ struct HistoryData {
     let ratingsByDay: [Date: SleepRating]
     let firstDay: Date
     let trackedDays: Set<Date>
+    /// The same facts as pure values, for the month view, milestones and insights.
+    let records: [Date: DayRecord]
 
-    init(entries: [ConsumptionEntry], zeroDays: [ZeroCaffeineDay], ratings: [SleepRating], now: Date, calendar: Calendar) {
+    init(entries: [ConsumptionEntry], zeroDays: [ZeroCaffeineDay], ratings: [SleepRating], defaultLimit: Int, now: Date, calendar: Calendar) {
         let byDay = Dictionary(grouping: entries) { calendar.startOfDay(for: $0.timestamp) }
         entriesByDay = byDay
         totals = byDay.mapValues { $0.reduce(0) { $0 + Double($1.caffeineMg) } }
@@ -174,11 +253,18 @@ struct HistoryData {
         ratingsByDay = Dictionary(ratings.map { (calendar.startOfDay(for: $0.dateStamp), $0) }) { first, _ in first }
         trackedDays = Set(byDay.keys).union(caffeineFreeDays)
         firstDay = trackedDays.min() ?? calendar.startOfDay(for: now)
+        records = DayRecords.build(
+            logged: entries.map { DayRecords.Logged(intake: $0.intake, dailyLimit: $0.dailyLimitAtConsumptionMg) },
+            caffeineFreeDays: caffeineFreeDays,
+            nights: ratingsByDay.mapValues { NightRecord(quality: $0.quality, durationMinutes: $0.durationMinutes, bedtime: $0.bedtime) },
+            defaultLimit: defaultLimit,
+            calendar: calendar
+        )
     }
 }
 
 /// One day: weekday, the day's line, total and the following night (canvas: Verlauf).
-private struct DayRow: View {
+struct DayRow: View {
     let day: Date
     let data: HistoryData
     let settings: SettingsSnapshot
@@ -396,7 +482,6 @@ struct EntryEditor: View {
     @Environment(\.atmosphere) private var atmosphere
     @State private var milligrams = 0
     @State private var date = Date()
-    @State private var confirmsDelete = false
 
     var body: some View {
         NavigationStack {
@@ -405,16 +490,14 @@ struct EntryEditor: View {
                     PourControl(milligrams: $milligrams, cupHeight: 150)
                     DatePicker("Time", selection: $date, in: ...AppClock.now, displayedComponents: [.date, .hourAndMinute])
                         .sans(15, relativeTo: .subheadline, weight: .semibold)
-                    Button("Delete entry", role: .destructive) { confirmsDelete = true }
-                        .sans(17, relativeTo: .body, weight: .semibold)
-                        .foregroundStyle(atmosphere.palette.alert)
-                        .frame(minHeight: 44)
-                        .confirmationDialog("Delete this entry?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                            Button("Delete", role: .destructive) {
-                                model.delete(entry)
-                                dismiss()
-                            }
-                        }
+                    // No confirmation: the notice afterwards offers "Undo".
+                    Button("Delete entry", role: .destructive) {
+                        model.delete(entry)
+                        dismiss()
+                    }
+                    .sans(17, relativeTo: .body, weight: .semibold)
+                    .foregroundStyle(atmosphere.palette.alert)
+                    .frame(minHeight: 44)
                 }
                 .padding(24)
             }

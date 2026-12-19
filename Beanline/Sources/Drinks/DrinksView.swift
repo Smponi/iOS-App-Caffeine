@@ -232,15 +232,12 @@ struct DrinksView: View {
             }
             .buttonStyle(.plain)
             star(isOn: false, name: drink.displayName) {
-                drink.isFavorite = true
-                drink.favoriteOrder = (favorites.map(\.favoriteOrder).max() ?? -1) + 1
-                changed()
+                model.addFavorite(drink, order: nextFavoriteOrder)
             }
         }
         .swipeActions {
             Button("Delete", role: .destructive) {
-                context.delete(drink)
-                changed()
+                model.deleteDrink(drink)
             }
         }
     }
@@ -262,20 +259,16 @@ struct DrinksView: View {
 
     // MARK: Actions
 
+    private var nextFavoriteOrder: Int {
+        (favorites.map(\.favoriteOrder).max() ?? -1) + 1
+    }
+
     private func favorite(_ drink: LibraryDrink) {
-        let order = (favorites.map(\.favoriteOrder).max() ?? -1) + 1
-        context.insert(drink.makeDefinition(isFavorite: true, favoriteOrder: order))
-        changed()
+        model.addFavorite(drink, order: nextFavoriteOrder)
     }
 
     private func unfavorite(_ drink: DrinkDefinition) {
-        if drink.isCustom {
-            drink.isFavorite = false
-        } else {
-            // Library drinks are stored only while they are favourites.
-            context.delete(drink)
-        }
-        changed()
+        model.removeFavorite(drink)
     }
 
     private func moveFavorites(from source: IndexSet, to destination: Int) {
@@ -284,12 +277,7 @@ struct DrinksView: View {
         for (index, drink) in ordered.enumerated() where drink.favoriteOrder != index {
             drink.favoriteOrder = index
         }
-        changed()
-    }
-
-    private func changed() {
-        model.save()
-        Task { await model.afterChange(startActivity: false) }
+        model.drinksChanged()
     }
 }
 
@@ -318,7 +306,6 @@ struct CustomDrinkEditor: View {
     @State private var symbol = DrinkSymbol.cup
     @State private var category: DrinkCategory = .coffee
     @State private var milligrams = 80
-    @State private var confirmsDelete = false
 
     var body: some View {
         NavigationStack {
@@ -366,18 +353,14 @@ struct CustomDrinkEditor: View {
                     PourControl(milligrams: $milligrams, cupHeight: 150)
                         .frame(maxWidth: .infinity)
 
-                    if drink != nil {
-                        Button("Delete drink", role: .destructive) { confirmsDelete = true }
-                            .foregroundStyle(atmosphere.palette.alert)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .confirmationDialog("Delete this drink?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                                Button("Delete", role: .destructive) {
-                                    if let drink { context.delete(drink) }
-                                    finish()
-                                }
-                            } message: {
-                                Text("Entries you already logged stay.")
-                            }
+                    if let drink {
+                        // No confirmation: the notice afterwards offers "Undo".
+                        Button("Delete drink", role: .destructive) {
+                            model.deleteDrink(drink)
+                            dismiss()
+                        }
+                        .foregroundStyle(atmosphere.palette.alert)
+                        .frame(maxWidth: .infinity, minHeight: 44)
                     }
                 }
                 .padding(24)

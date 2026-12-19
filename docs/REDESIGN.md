@@ -63,7 +63,7 @@ Das Orange des Icons (`#FF9C42`) bleibt dem **Icon und dem Licht** vorbehalten. 
 - Zahl 116 pt New York Regular, Satz 22 pt, Dynamic Type bis XXXL. Zahlen animieren mit `.contentTransition(.numericText())`.
 
 ### 3.4 Material (iOS 26 Liquid Glass)
-- **Klares Glas, ungetönt**, nur für Steuerung: Tab-Bar, Plus, Einstellungen, Getränke-Kreise, Toast. `glassEffect(.regular.interactive())` in einem `GlassEffectContainer`.
+- **Klares Glas, ungetönt**, nur für Steuerung: Tab-Bar, Plus, Einstellungen, Getränke-Kreise. `glassEffect(.regular.interactive())` in einem `GlassEffectContainer`. Einzige Ausnahme: die Rückmeldung über der Tab-Bar ist leicht mit der Sheet-Fläche getönt, damit Text dahinter nicht durchscheint.
 - **Kein Leuchten, keine farbigen Schatten, keine Verläufe auf Buttons.** Höchstens ein Haarstrich und ein sehr weicher Schatten, wie im System.
 - Primäre Aktionen (z. B. „Eintragen“) sind solide Espresso-Kapseln mit heller Schrift.
 - Inhalte (Zahl, Satz, Linie) liegen direkt auf der Atmosphäre, ohne Karten.
@@ -95,7 +95,7 @@ Das Orange des Icons (`#FF9C42`) bleibt dem **Icon und dem Licht** vorbehalten. 
 | Home: Donut + Limit | Jetzt: Tap auf die Zahl → „280 mg heute · noch 120 bis zum Limit“; Hinweis im Satz bei Überschreitung |
 | Home: Favoriten-Grid | Jetzt: Getränke-Kreise (je nach Tageszeit) + Eingießen-Sheet |
 | Home: Liste „heute“ | Jetzt: Bohnen auf der Linie (antippen → Eintrag) + aufgeklappter Tag im Verlauf |
-| Undo-Toast | bleibt, als klarer Glas-Toast über der Tab-Bar |
+| Undo-Toast | wird zur Rückmeldung für alle Aktionen mit sichtbarer Folge: Eintragen, Ändern, Löschen, koffeinfrei, Favoriten. Symbol, kurzer Titel („Eingetragen“), darunter Getränk und Menge, rechts „Rückgängig“. Löschen fragt nicht mehr nach, die Rückmeldung ersetzt die Bestätigung (wie Mail, Fotos). Steht 5 s (mit VoiceOver 10 s), lässt sich nach unten wegwischen |
 | Schlaf-Bewertung (Karte 5–14 Uhr) | Morgenfrage auf Jetzt (Müde · Okay · Erholt) **+ interaktive Notification** **+ automatisch aus Apple Health** |
 | Protokoll-Liste | Verlauf: eine Linie pro Tag, aufklappbar, Monat/Jahr |
 | Koffeinfrei markieren | Verlauf: Tagesdetail „Koffeinfrei“ (beliebige Tage, nicht nur 4) |
@@ -151,7 +151,7 @@ Ein Sheet, das sich wie Eingießen anfühlt:
 - **Erinnerungen** (intelligent, einzeln schaltbar): „Letzter-Kaffee“-Hinweis 15 min vor der Deadline, Morgen-Schlaf-Check (mit Antwort-Buttons in der Notification), Tracking-Erinnerung nur, wenn bis 11 Uhr nichts geloggt wurde.
 - Darstellung (System/Hell/Dunkel), Haptik, App-Icon bleibt fix.
 - Daten: Export (CSV), alles löschen.
-- **Unterstützen** (optional): Trinkgeld-Kasse „Spendier mir einen Espresso“ (StoreKit, Verbrauchsartikel, 3 Stufen). Sie schaltet nichts frei, alle Features bleiben für alle gratis.
+- ~~Unterstützen: Trinkgeld-Kasse~~ – gestrichen (19.12.2026): Beanline hat keine In-App-Käufe.
 - Über: Version, Bewerten (`requestReview`), Datenschutz, Medizinischer Hinweis.
 
 ### 5.6 Onboarding (Canvas: Artboard 5, vier klickbare Schritte, ~30 s)
@@ -231,7 +231,7 @@ Die Timeline der Widgets lässt sich **vorab berechnen**, weil die Kurve determi
 - Einstellungen in `UserDefaults(suiteName: appGroup)` statt `@AppStorage`-Standard.
 - Targets (Tuist): App, `CaffeineModel` (Framework + Tests), `CaffeineWidgets` (Widgets + Live Activity + Controls), später Watch.
 - HealthKit: `dietaryCaffeine` schreiben, `sleepAnalysis` lesen, alles optional.
-- **Kein Backend, kein Account, kein Abo.** StoreKit nur für die optionale Trinkgeld-Kasse.
+- **Kein Backend, kein Account, kein Abo, keine In-App-Käufe.**
 - Lokalisierung über String Catalog (`.xcstrings`) statt `Localizable.strings`, DE + EN.
 
 ---
@@ -242,7 +242,7 @@ Die Timeline der Widgets lässt sich **vorab berechnen**, weil die Kurve determi
 |---|---|---|
 | **0 · Fundament** | Bundle-ID, App Group, Schema-Versionierung, `CaffeineModel` + Tests, String Catalog, Repo aufräumen, Reminder-Bug | stabile Basis |
 | **1 · Version 1.0** | Jetzt mit Tageslicht-Atmosphäre, Eingießen-Sheet (inkl. Nachtragen), Verlauf „eine Linie pro Tag“ + Tagesdetail, Getränke + Bibliothek, Einstellungen, Onboarding, Widgets (klein/mittel/Sperrbildschirm), **Live Activity + Dynamic Island**, App Shortcuts, HealthKit (Koffein schreiben, **Schlaf lesen**), manuelle Schlafbewertung inkl. Notification-Buttons, Privacy Manifest | **App-Store-Release** |
-| **2 · 1.1** | Controls (Control Center/Aktionstaste), Monats-Heatmap, Insights, intelligente Erinnerungen, Trinkgeld-Kasse | Wow-Update |
+| **2 · 1.1** | Controls (Control Center/Aktionstaste), Monats-Heatmap, Insights, intelligente Erinnerungen | Wow-Update |
 | **3 · 1.2+** | Apple Watch, iCloud-Sync, Jahresansicht, StandBy-Feinschliff | Ökosystem |
 
 Die Live Activity ist in 1.0, weil sie der stärkste Wow-Effekt und das beste Screenshot-Motiv ist. Damit 1.0 nicht ausufert, wandern Controls und Insights nach 1.1. Insights brauchen ohnehin erst ~2 Wochen Nutzerdaten.
@@ -256,13 +256,13 @@ Die Live Activity ist in 1.0, weil sie der stärkste Wow-Effekt und das beste Sc
 - 5 Screenshots: ① Hero „Wie viel wirkt gerade?“ ② „Weiß, wann du schlafen kannst“ (Kurve + Deadline) ③ Dynamic Island / Widgets ④ Verlauf + Schlaf-Erkenntnis ⑤ „Ein Tap. Überall.“ (Controls, Siri)
 - Datenschutz-Label: „Keine Daten erfasst“ (alles lokal, Health bleibt auf dem Gerät).
 - Kategorie Gesundheit & Fitness, deutlicher Hinweis „keine medizinische Beratung“.
-- Preis: **kostenlos**, ohne Werbung, ohne In-App-Käufe außer der optionalen Trinkgeld-Kasse (ab 1.1). „Kostenlos & ohne Tracking“ wird Teil der Store-Beschreibung.
+- Preis: **kostenlos**, ohne Werbung, ohne In-App-Käufe. „Kostenlos & ohne Tracking“ wird Teil der Store-Beschreibung.
 
 ### Entschieden
 | Thema | Entscheidung | Folgen |
 |---|---|---|
 | Name | **Beanline** („Beanline – Koffein & Schlaf“) | Bundle-ID, App Group, Store-Eintrag, Texte, Siri-Phrasen |
-| Geschäftsmodell | komplett kostenlos (+ optionales Trinkgeld) | keine Paywall, kein Abo, kein Backend |
+| Geschäftsmodell | komplett kostenlos, ohne Trinkgeld-Kasse (19.12.2026) | keine Paywall, kein Abo, kein Backend, kein StoreKit |
 | Live Activity | schon in 1.0 | Controls + Insights wandern nach 1.1 |
 | Schlaf | Apple Health + manuelle Bewertung | § 5.7; Health-Lesen ist Teil von 1.0 |
 | Mindestversion | iOS 26 (angenommen, nicht widersprochen) | kein Fallback für Liquid Glass |
