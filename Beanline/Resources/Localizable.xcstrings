@@ -1,0 +1,1936 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "%@ logged. %lld mg in you, sleep zone from %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ eingetragen. %2$lld mg in dir, Schlafzone ab %3$@."
+          }
+        }
+      }
+    },
+    "%@ logged. %lld mg in you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ eingetragen. %2$lld mg in dir."
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%lld days in a row" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tag am Stück"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tage am Stück"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day in a row"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days in a row"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld left until your limit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "noch %lld bis zum Limit"
+          }
+        }
+      }
+    },
+    "%lld mg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mg"
+          }
+        }
+      }
+    },
+    "%lld mg in you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mg in dir."
+          }
+        }
+      }
+    },
+    "%lld mg in you. Sleep zone from %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld mg in dir. Schlafzone ab %2$@."
+          }
+        }
+      }
+    },
+    "%lld mg in you. You’re in the sleep zone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mg in dir. Du bist in der Schlafzone."
+          }
+        }
+      }
+    },
+    "%lld milligrams" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Milligramm"
+          }
+        }
+      }
+    },
+    "%lld milligrams of caffeine in you" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Milligramm Koffein in dir"
+          }
+        }
+      }
+    },
+    "%lld milligrams of caffeine in you, %lld more on the way" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Milligramm Koffein in dir, %2$lld im Anflug"
+          }
+        }
+      }
+    },
+    "%lld over your limit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld über dem Limit"
+          }
+        }
+      }
+    },
+    "15 min ago" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vor 15 Min."
+          }
+        }
+      }
+    },
+    "25 mg less" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "25 mg weniger"
+          }
+        }
+      }
+    },
+    "25 mg more" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "25 mg mehr"
+          }
+        }
+      }
+    },
+    "30 min ago" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vor 30 Min."
+          }
+        }
+      }
+    },
+    "5 mg less" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 mg weniger"
+          }
+        }
+      }
+    },
+    "5 mg more" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 mg mehr"
+          }
+        }
+      }
+    },
+    "A note shortly before your coffee deadline and, in the morning, the question about your night. Nothing else." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Hinweis kurz vor deiner Kaffee-Deadline und morgens die Frage nach deiner Nacht. Sonst nichts."
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über"
+          }
+        }
+      }
+    },
+    "About as much caffeine as last week." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungefähr so viel Koffein wie letzte Woche."
+          }
+        }
+      }
+    },
+    "Add %@ to favorites" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ zu Favoriten hinzufügen"
+          }
+        }
+      }
+    },
+    "Add %@, %lld milligrams" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ hinzufügen, %2$lld Milligramm"
+          }
+        }
+      }
+    },
+    "Add a drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränk hinzufügen"
+          }
+        }
+      }
+    },
+    "After the lunchtime coffee, you’re done with caffeine for the day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach dem Mittagskaffee ist für dich Schluss mit Koffein."
+          }
+        }
+      }
+    },
+    "All drinks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Getränke"
+          }
+        }
+      }
+    },
+    "All drinks, nights and caffeine-free days are deleted from this iPhone. This can’t be undone. Data already in Apple Health stays there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Getränke, Nächte und koffeinfreien Tage werden von diesem iPhone gelöscht. Das lässt sich nicht rückgängig machen. Daten in Apple Health bleiben dort."
+          }
+        }
+      }
+    },
+    "Almost done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fast fertig"
+          }
+        }
+      }
+    },
+    "Amount" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menge"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darstellung"
+          }
+        }
+      }
+    },
+    "Apple Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Health"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
+          }
+        }
+      }
+    },
+    "Beanline app icon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline-App-Icon"
+          }
+        }
+      }
+    },
+    "Beanline can’t open its data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline kann seine Daten nicht öffnen"
+          }
+        }
+      }
+    },
+    "Beanline collects no data. Everything you log stays on this iPhone, in the app and its widgets. There is no account, no server, no tracking and no advertising.\n\nIf you switch it on, Beanline saves caffeine in Apple Health and reads your sleep duration from it. Health data never leaves your device through Beanline.\n\nYou can export or delete all data at any time in the settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline erfasst keine Daten. Alles, was du einträgst, bleibt auf diesem iPhone, in der App und ihren Widgets. Es gibt keinen Account, keinen Server, kein Tracking und keine Werbung.\n\nWenn du es einschaltest, speichert Beanline Koffein in Apple Health und liest dort deine Schlafdauer. Gesundheitsdaten verlassen dein Gerät durch Beanline nie.\n\nIn den Einstellungen kannst du jederzeit alle Daten exportieren oder löschen."
+          }
+        }
+      }
+    },
+    "Beanline doesn’t forbid you anything. It shows you where you stand and tells you when you’re over." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline verbietet dir nichts. Es zeigt dir, wo du stehst, und sagt Bescheid, wenn du drüber bist."
+          }
+        }
+      }
+    },
+    "Beanline is not a medical device and does not replace medical advice. The caffeine curve is an estimate based on an average model (absorption over 45 minutes, exponential breakdown with your chosen half-life). Real values depend on your body, medication, pregnancy and much more.\n\nIf you have health concerns about caffeine, talk to a doctor." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline ist kein Medizinprodukt und ersetzt keinen ärztlichen Rat. Die Koffeinkurve ist eine Schätzung nach einem Durchschnittsmodell (Aufnahme über 45 Minuten, exponentieller Abbau mit deiner gewählten Halbwertszeit). Echte Werte hängen von deinem Körper, Medikamenten, einer Schwangerschaft und vielem mehr ab.\n\nWenn du gesundheitliche Bedenken wegen Koffein hast, sprich mit einer Ärztin oder einem Arzt."
+          }
+        }
+      }
+    },
+    "Beanline is not a medical device and doesn’t replace medical advice. All data stays on your device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline ist kein Medizinprodukt und ersetzt keinen ärztlichen Rat. Alle Daten bleiben auf deinem Gerät."
+          }
+        }
+      }
+    },
+    "Beanline saves each drink as caffeine and reads how long you slept. Nothing leaves your device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline speichert jedes Getränk als Koffein und liest, wie lange du geschlafen hast. Nichts verlässt dein Gerät."
+          }
+        }
+      }
+    },
+    "Bedtime" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bettzeit"
+          }
+        }
+      }
+    },
+    "Both are optional and can be changed later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beides ist freiwillig und lässt sich später ändern."
+          }
+        }
+      }
+    },
+    "Caffeine in milligrams" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffein in Milligramm"
+          }
+        }
+      }
+    },
+    "Caffeine in you" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffein in dir"
+          }
+        }
+      }
+    },
+    "Caffeine line" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffeinlinie"
+          }
+        }
+      }
+    },
+    "Caffeine now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffein jetzt"
+          }
+        }
+      }
+    },
+    "Caffeine right now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffein gerade"
+          }
+        }
+      }
+    },
+    "Caffeine today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffein heute"
+          }
+        }
+      }
+    },
+    "caffeine-free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "koffeinfrei"
+          }
+        }
+      }
+    },
+    "Calmer than last week: %lld %% less caffeine." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruhiger als letzte Woche: %lld %% weniger Koffein."
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Category" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorie"
+          }
+        }
+      }
+    },
+    "Clear search" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche löschen"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Coffee wears off quickly for me · half-life 3 h" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaffee wirkt bei mir kurz · Halbwertszeit 3 Std."
+          }
+        }
+      }
+    },
+    "Collapses the day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klappt den Tag zu."
+          }
+        }
+      }
+    },
+    "Connect" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinden"
+          }
+        }
+      }
+    },
+    "Connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden"
+          }
+        }
+      }
+    },
+    "Consciously caffeine-free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewusst ohne Koffein"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        }
+      }
+    },
+    "Cortado, cola, matcha …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cortado, Cola, Matcha …"
+          }
+        }
+      }
+    },
+    "Create your own drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigenes Getränk anlegen"
+          }
+        }
+      }
+    },
+    "Daily limit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tageslimit"
+          }
+        }
+      }
+    },
+    "Daily limit: %lld milligrams" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tageslimit: %lld Milligramm"
+          }
+        }
+      }
+    },
+    "Dark" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dunkel"
+          }
+        }
+      }
+    },
+    "Data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        }
+      }
+    },
+    "Delete all data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles löschen"
+          }
+        }
+      }
+    },
+    "Delete all data?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Daten löschen?"
+          }
+        }
+      }
+    },
+    "Delete drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränk löschen"
+          }
+        }
+      }
+    },
+    "Delete entry" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eintrag löschen"
+          }
+        }
+      }
+    },
+    "Delete everything" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles löschen"
+          }
+        }
+      }
+    },
+    "Delete this drink?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Getränk löschen?"
+          }
+        }
+      }
+    },
+    "Delete this entry?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Eintrag löschen?"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
+    },
+    "Drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränk"
+          }
+        }
+      }
+    },
+    "Drinks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränke"
+          }
+        }
+      }
+    },
+    "Drinks: %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränke: %@."
+          }
+        }
+      }
+    },
+    "Edit drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränk bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit time and amount." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uhrzeit und Menge bearbeiten."
+          }
+        }
+      }
+    },
+    "Entries you already logged stay." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereits eingetragene Getränke bleiben erhalten."
+          }
+        }
+      }
+    },
+    "Example day with coffee at 8 and 12" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispieltag mit Kaffee um 8 und 12 Uhr"
+          }
+        }
+      }
+    },
+    "Export (CSV)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportieren (CSV)"
+          }
+        }
+      }
+    },
+    "Fast" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnell"
+          }
+        }
+      }
+    },
+    "Fast · 3 h" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnell · 3 Std."
+          }
+        }
+      }
+    },
+    "Favorites" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriten"
+          }
+        }
+      }
+    },
+    "For the evening · caffeine-free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für den Abend · koffeinfrei"
+          }
+        }
+      }
+    },
+    "h" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Std."
+          }
+        }
+      }
+    },
+    "Haptics" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptik"
+          }
+        }
+      }
+    },
+    "History" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf"
+          }
+        }
+      }
+    },
+    "How fast does your body break caffeine down?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie schnell baust du Koffein ab?"
+          }
+        }
+      }
+    },
+    "How much caffeine is in you and when your sleep zone begins." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie viel Koffein in dir wirkt und wann deine Schlafzone beginnt."
+          }
+        }
+      }
+    },
+    "I don’t really know · 5 h" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiß ich nicht genau · 5 Std."
+          }
+        }
+      }
+    },
+    "In the evening it lasts a long time · 7 h" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abends wirkt er noch lange · 7 Std."
+          }
+        }
+      }
+    },
+    "Last coffee" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Kaffee"
+          }
+        }
+      }
+    },
+    "Last coffee: 15 minutes before your deadline. Sleep check: at 8:30, with answer buttons. Tracking: at 11:00, only if nothing was logged." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Kaffee: 15 Minuten vor deiner Deadline. Schlaf-Check: um 8:30, mit Antwort-Buttons. Erinnerung: um 11:00, nur wenn noch nichts eingetragen ist."
+          }
+        }
+      }
+    },
+    "Last night" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Nacht"
+          }
+        }
+      }
+    },
+    "Last night: %@ of sleep" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Nacht: %@ Schlaf"
+          }
+        }
+      }
+    },
+    "Last week" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Woche"
+          }
+        }
+      }
+    },
+    "Let’s go" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los geht’s"
+          }
+        }
+      }
+    },
+    "Library" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliothek"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hell"
+          }
+        }
+      }
+    },
+    "Log ${drink}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${drink} eintragen"
+          }
+        }
+      }
+    },
+    "Log a drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränk eintragen"
+          }
+        }
+      }
+    },
+    "Log · %lld mg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eintragen · %lld mg"
+          }
+        }
+      }
+    },
+    "Logs a drink in Beanline with its usual amount." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trägt ein Getränk mit seiner üblichen Menge in Beanline ein."
+          }
+        }
+      }
+    },
+    "Mark caffeine-free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als koffeinfrei markieren"
+          }
+        }
+      }
+    },
+    "Medical note" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medizinischer Hinweis"
+          }
+        }
+      }
+    },
+    "Metabolism" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfindlichkeit"
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
+          }
+        }
+      }
+    },
+    "More than last week: %lld %% more caffeine." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr als letzte Woche: %lld %% mehr Koffein."
+          }
+        }
+      }
+    },
+    "Morning sleep check" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morgen-Schlaf-Check"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "New drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Getränk"
+          }
+        }
+      }
+    },
+    "Night" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nacht"
+          }
+        }
+      }
+    },
+    "Night ahead" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nacht folgt"
+          }
+        }
+      }
+    },
+    "No drink found. Create your own with +." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Getränk gefunden. Mit + legst du ein eigenes an."
+          }
+        }
+      }
+    },
+    "No limit set" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Limit gesetzt"
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keins"
+          }
+        }
+      }
+    },
+    "Normal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        }
+      }
+    },
+    "Normal · 5 h" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal · 5 Std."
+          }
+        }
+      }
+    },
+    "Not caffeine-free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doch nicht koffeinfrei"
+          }
+        }
+      }
+    },
+    "not logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht erfasst"
+          }
+        }
+      }
+    },
+    "Nothing logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts eingetragen"
+          }
+        }
+      }
+    },
+    "Nothing logged this week yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Woche ist noch nichts eingetragen."
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen"
+          }
+        }
+      }
+    },
+    "Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt"
+          }
+        }
+      }
+    },
+    "Order = circles on Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reihenfolge = Kreise auf „Jetzt“"
+          }
+        }
+      }
+    },
+    "Other" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere"
+          }
+        }
+      }
+    },
+    "Pick favorites under Drinks." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leg unter „Getränke“ deine Favoriten fest."
+          }
+        }
+      }
+    },
+    "Please restart the app. If this keeps happening, reinstalling helps – your data in Apple Health stays." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte starte die App neu. Passiert das wieder, hilft eine Neuinstallation – deine Daten in Apple Health bleiben erhalten."
+          }
+        }
+      }
+    },
+    "Pour …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingießen …"
+          }
+        }
+      }
+    },
+    "Press and hold the cup to pour" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasse gedrückt halten zum Nachgießen"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        }
+      }
+    },
+    "Rate Beanline" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline bewerten"
+          }
+        }
+      }
+    },
+    "Read sleep" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlaf lesen"
+          }
+        }
+      }
+    },
+    "Reminders" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungen"
+          }
+        }
+      }
+    },
+    "Remove %@ from favorites" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ aus Favoriten entfernen"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern"
+          }
+        }
+      }
+    },
+    "Save caffeine" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffein speichern"
+          }
+        }
+      }
+    },
+    "Saves your caffeine and reads how long you slept. The data stays on your device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trägt dein Koffein ein und liest deine Schlafdauer. Die Daten bleiben auf deinem Gerät."
+          }
+        }
+      }
+    },
+    "Search all drinks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Getränke durchsuchen"
+          }
+        }
+      }
+    },
+    "Search drinks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränke durchsuchen"
+          }
+        }
+      }
+    },
+    "See how caffeine runs through your day – and when you can sleep." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh, wie Koffein durch deinen Tag läuft – und wann du schlafen kannst."
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        }
+      }
+    },
+    "Show earlier days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frühere Tage zeigen"
+          }
+        }
+      }
+    },
+    "Shows the caffeine in you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt das Koffein in dir."
+          }
+        }
+      }
+    },
+    "Shows the drinks of this day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt die Getränke dieses Tages."
+          }
+        }
+      }
+    },
+    "Shows today’s total and your limit." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt die Tagessumme und dein Limit."
+          }
+        }
+      }
+    },
+    "Sleep open" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlaf offen"
+          }
+        }
+      }
+    },
+    "Sleep zone below" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlafzone unter"
+          }
+        }
+      }
+    },
+    "Sleep zone from %@ instead of %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlafzone ab %1$@ statt %2$@."
+          }
+        }
+      }
+    },
+    "Sleep zone from %@ instead of now." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlafzone ab %@ statt jetzt."
+          }
+        }
+      }
+    },
+    "Slow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langsam"
+          }
+        }
+      }
+    },
+    "Slow · 7 h" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langsam · 7 Std."
+          }
+        }
+      }
+    },
+    "So far %lld mg a day on average." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bisher im Schnitt %lld mg am Tag."
+          }
+        }
+      }
+    },
+    "Star drinks in the library to see them on Now." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markiere Getränke in der Bibliothek mit einem Stern, dann erscheinen sie auf „Jetzt“."
+          }
+        }
+      }
+    },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritt %1$lld von %2$lld"
+          }
+        }
+      }
+    },
+    "Swipe up or down to change by 5 milligrams." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach oben oder unten wischen, um 5 Milligramm zu ändern."
+          }
+        }
+      }
+    },
+    "Symbol" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbol"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        }
+      }
+    },
+    "Tells you how much caffeine is in you and when your sleep zone begins." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sagt dir, wie viel Koffein in dir wirkt und wann deine Schlafzone beginnt."
+          }
+        }
+      }
+    },
+    "Thanks, noted. Have a good start to the day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke, ist notiert. Guten Start in den Tag."
+          }
+        }
+      }
+    },
+    "The sleep zone would be out of sight today." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Schlafzone wäre heute außer Sicht."
+          }
+        }
+      }
+    },
+    "Theme" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erscheinungsbild"
+          }
+        }
+      }
+    },
+    "This drink doesn’t exist anymore." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Getränk gibt es nicht mehr."
+          }
+        }
+      }
+    },
+    "This week" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Woche"
+          }
+        }
+      }
+    },
+    "Time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitpunkt"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute"
+          }
+        }
+      }
+    },
+    "Today %lld milligrams" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute %lld Milligramm"
+          }
+        }
+      }
+    },
+    "Today %lld milligrams, %lld left until your limit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute %1$lld Milligramm, noch %2$lld bis zum Limit"
+          }
+        }
+      }
+    },
+    "Today %lld milligrams, %lld over your limit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute %1$lld Milligramm, %2$lld über dem Limit"
+          }
+        }
+      }
+    },
+    "Top up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachlegen"
+          }
+        }
+      }
+    },
+    "Tracking reminder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerung ans Eintragen"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rückgängig"
+          }
+        }
+      }
+    },
+    "Up to 400 mg a day are considered safe for healthy adults, up to 200 mg during pregnancy (EFSA). Metabolism is how fast your body breaks caffeine down: the half-life. Most people are “normal”; if coffee keeps you awake for long, choose “slow”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis 400 mg am Tag gelten für gesunde Erwachsene als unbedenklich, in der Schwangerschaft bis 200 mg (EFSA). Die Empfindlichkeit beschreibt, wie schnell dein Körper Koffein abbaut: die Halbwertszeit. Die meisten sind „normal“; hält dich Kaffee lange wach, wähle „langsam“."
+          }
+        }
+      }
+    },
+    "Up to 400 mg a day are considered safe for healthy adults, up to 200 mg during pregnancy." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis 400 mg am Tag gelten für gesunde Erwachsene als unbedenklich, in der Schwangerschaft bis 200 mg."
+          }
+        }
+      }
+    },
+    "Use bedtime from Health (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bettzeit aus Health übernehmen (%@)"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    },
+    "When do you usually go to sleep?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wann gehst du meist schlafen?"
+          }
+        }
+      }
+    },
+    "With slow breakdown, even the lunchtime coffee lasts into the night." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei langsamem Abbau wirkt schon der Mittagskaffee bis in die Nacht."
+          }
+        }
+      }
+    },
+    "With this rhythm, one more espresso works until %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit diesem Rhythmus geht ein Espresso noch bis %@."
+          }
+        }
+      }
+    },
+    "You stay in the sleep zone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bleibst in der Schlafzone."
+          }
+        }
+      }
+    },
+    "Your body" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Körper"
+          }
+        }
+      }
+    },
+    "Your daily limit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Tageslimit"
+          }
+        }
+      }
+    },
+    "Your drinks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Getränke"
+          }
+        }
+      }
+    },
+    "Your morning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Morgen"
+          }
+        }
+      }
+    },
+    "Your rhythm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Rhythmus"
+          }
+        }
+      }
+    },
+    "Your sleep zone stays at %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Schlafzone bleibt bei %@."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

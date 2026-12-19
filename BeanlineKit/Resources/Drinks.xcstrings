@@ -1,0 +1,616 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Affogato" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affogato"
+          }
+        }
+      }
+    },
+    "Americano" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Americano"
+          }
+        }
+      }
+    },
+    "Assam" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assam"
+          }
+        }
+      }
+    },
+    "Black tea" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schwarztee"
+          }
+        }
+      }
+    },
+    "Bubble tea" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bubble Tea"
+          }
+        }
+      }
+    },
+    "Caffeine tablet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffeintablette"
+          }
+        }
+      }
+    },
+    "Caffè latte" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Milchkaffee"
+          }
+        }
+      }
+    },
+    "Caffè mocha" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffè Mocha"
+          }
+        }
+      }
+    },
+    "Cappuccino" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cappuccino"
+          }
+        }
+      }
+    },
+    "Chai latte" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chai Latte"
+          }
+        }
+      }
+    },
+    "Cocoa" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kakao"
+          }
+        }
+      }
+    },
+    "Coffee soda" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaffee-Limo"
+          }
+        }
+      }
+    },
+    "Coffee to go" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffee to go"
+          }
+        }
+      }
+    },
+    "Cola" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cola"
+          }
+        }
+      }
+    },
+    "Cola light" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cola light"
+          }
+        }
+      }
+    },
+    "Cola mix" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cola-Mix"
+          }
+        }
+      }
+    },
+    "Cola Zero" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cola Zero"
+          }
+        }
+      }
+    },
+    "Cold Brew" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cold Brew"
+          }
+        }
+      }
+    },
+    "Cortado" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cortado"
+          }
+        }
+      }
+    },
+    "Craft cola" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Craft-Cola"
+          }
+        }
+      }
+    },
+    "Darjeeling" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darjeeling"
+          }
+        }
+      }
+    },
+    "Dark chocolate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zartbitterschokolade"
+          }
+        }
+      }
+    },
+    "Decaf" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decaf"
+          }
+        }
+      }
+    },
+    "Decaf espresso" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decaf Espresso"
+          }
+        }
+      }
+    },
+    "Earl Grey" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earl Grey"
+          }
+        }
+      }
+    },
+    "Energy drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energy Drink"
+          }
+        }
+      }
+    },
+    "Energy drink, large" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energy Drink groß"
+          }
+        }
+      }
+    },
+    "Energy drink, sugar-free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energy Drink zuckerfrei"
+          }
+        }
+      }
+    },
+    "Energy shot" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energy Shot"
+          }
+        }
+      }
+    },
+    "English Breakfast" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "English Breakfast"
+          }
+        }
+      }
+    },
+    "Espresso" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espresso"
+          }
+        }
+      }
+    },
+    "Espresso macchiato" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espresso Macchiato"
+          }
+        }
+      }
+    },
+    "Espresso tonic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espresso Tonic"
+          }
+        }
+      }
+    },
+    "Filter coffee" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filterkaffee"
+          }
+        }
+      }
+    },
+    "Flat White" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flat White"
+          }
+        }
+      }
+    },
+    "Frappé" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frappé"
+          }
+        }
+      }
+    },
+    "French press" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "French Press"
+          }
+        }
+      }
+    },
+    "Green tea" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grüntee"
+          }
+        }
+      }
+    },
+    "Guarana soda" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarana-Limo"
+          }
+        }
+      }
+    },
+    "Herbal tea" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kräutertee"
+          }
+        }
+      }
+    },
+    "Hot chocolate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heiße Schokolade"
+          }
+        }
+      }
+    },
+    "Iced coffee" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eiskaffee"
+          }
+        }
+      }
+    },
+    "Iced latte" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iced Latte"
+          }
+        }
+      }
+    },
+    "Iced tea" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eistee"
+          }
+        }
+      }
+    },
+    "Instant coffee" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instantkaffee"
+          }
+        }
+      }
+    },
+    "Latte macchiato" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latte Macchiato"
+          }
+        }
+      }
+    },
+    "Lungo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lungo"
+          }
+        }
+      }
+    },
+    "Matcha" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matcha"
+          }
+        }
+      }
+    },
+    "Matcha latte" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matcha Latte"
+          }
+        }
+      }
+    },
+    "Mate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mate"
+          }
+        }
+      }
+    },
+    "Milk chocolate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vollmilchschokolade"
+          }
+        }
+      }
+    },
+    "Nitro Cold Brew" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nitro Cold Brew"
+          }
+        }
+      }
+    },
+    "Oolong" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oolong"
+          }
+        }
+      }
+    },
+    "Peppermint tea" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfefferminztee"
+          }
+        }
+      }
+    },
+    "Pre-workout" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pre-Workout"
+          }
+        }
+      }
+    },
+    "Ristretto" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ristretto"
+          }
+        }
+      }
+    },
+    "Rooibos" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rooibos"
+          }
+        }
+      }
+    },
+    "Sencha" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sencha"
+          }
+        }
+      }
+    },
+    "Turkish coffee" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Türkischer Mokka"
+          }
+        }
+      }
+    },
+    "White tea" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weißer Tee"
+          }
+        }
+      }
+    },
+    "Yerba mate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mate-Tee"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

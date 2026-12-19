@@ -1,0 +1,57 @@
+{
+  "sourceLanguage" : "en",
+  "version" : "1.0",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline"
+          }
+        }
+      },
+      "comment" : "App name under the icon"
+    },
+    "NSHealthShareUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline reads your sleep duration to show how caffeine affects your nights. The data stays on your device."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline liest deine Schlafdauer, um zu zeigen, wie Koffein deine Nächte beeinflusst. Die Daten bleiben auf deinem Gerät."
+          }
+        }
+      },
+      "comment" : "Health permission: reading sleep"
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline saves the caffeine you log in Apple Health. The data stays on your device."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beanline speichert das Koffein, das du einträgst, in Apple Health. Die Daten bleiben auf deinem Gerät."
+          }
+        }
+      },
+      "comment" : "Health permission: writing caffeine"
+    }
+  }
+}

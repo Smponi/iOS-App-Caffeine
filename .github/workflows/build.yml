@@ -1,5 +1,6 @@
-name: Build Application
+name: Build & Test Beanline
 on:
+  workflow_dispatch:
   pull_request:
     branches:
       - main
@@ -10,10 +11,20 @@ on:
       - master
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-26
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - uses: jdx/mise-action@v2
-      - uses: swift-actions/setup-swift@v2
-      - run: tuist install
-      - run: tuist build
+      - name: Generate project
+        run: |
+          tuist install
+          tuist generate --no-open
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -workspace Beanline.xcworkspace \
+            -scheme Beanline \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+            CODE_SIGNING_ALLOWED=NO
