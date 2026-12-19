@@ -8,8 +8,9 @@ enum AppTab: Hashable, CaseIterable {
     case now, history, drinks
 }
 
-/// App-wide state and the actions that touch more than one screen: logging with undo, the
-/// side effects after a change (Health, widgets, reminders, Live Activity) and navigation.
+/// App-wide state and the actions that touch more than one screen: logging and editing with
+/// a notice and undo, the side effects after a change (Health, widgets, reminders, Live
+/// Activity) and navigation.
 @Observable
 @MainActor
 final class AppModel {
@@ -20,7 +21,7 @@ final class AppModel {
     var selectedTab: AppTab = .now
     var pour: PourRequest?
     var showsSettings = false
-    var toast: Toast?
+    private(set) var notice: Notice?
     /// Bumped on every save, so time-dependent views re-evaluate with the current moment.
     private(set) var dataVersion = 0
 
@@ -30,12 +31,6 @@ final class AppModel {
         var drink: DrinkChoice?
         /// A preset time, e.g. when adding a drink to a past day from the history.
         var date: Date?
-    }
-
-    struct Toast: Identifiable, Equatable {
-        let id = UUID()
-        let text: String
-        let entryID: PersistentIdentifier
     }
 
     init(container: ModelContainer, settings: SettingsStore = SettingsStore()) {
@@ -79,31 +74,64 @@ final class AppModel {
         )
         save()
         Haptics.success()
-        showToast(Toast(text: "\(choice.name) · \(entry.caffeineMg) mg", entryID: entry.persistentModelID))
+        let id = entry.persistentModelID
+        notify(Notice(
+            symbol: choice.symbolName,
+            title: String(localized: "Logged"),
+            detail: String(localized: "\(choice.name) · \(entry.caffeineMg) mg"),
+            undo: { [weak self] in
+                guard let self, let entry = self.context.model(for: id) as? ConsumptionEntry, !entry.isDeleted else { return }
+                self.remove(entry)
+            }
+        ))
         writeToHealth(entry)
         Task { await afterChange(startActivity: true) }
     }
 
-    func undo(_ toast: Toast) {
-        self.toast = nil
-        guard let entry = context.model(for: toast.entryID) as? ConsumptionEntry, !entry.isDeleted else { return }
-        delete(entry)
+    // MARK: Notices
+
+    func notify(_ notice: Notice) {
+        withAnimation(.smooth) { self.notice = notice }
+        AccessibilityNotification.Announcement([notice.title, notice.detail].compactMap(\.self).joined(separator: ", ")).post()
+        Task {
+            try? await Task.sleep(for: notice.duration)
+            dismissNotice(notice)
+        }
     }
 
-    private func showToast(_ toast: Toast) {
-        withAnimation(.smooth) { self.toast = toast }
-        AccessibilityNotification.Announcement(toast.text).post()
-        Task {
-            try? await Task.sleep(for: .seconds(4))
-            if self.toast?.id == toast.id {
-                withAnimation(.smooth) { self.toast = nil }
-            }
-        }
+    func dismissNotice(_ notice: Notice) {
+        guard self.notice?.id == notice.id else { return }
+        withAnimation(.smooth) { self.notice = nil }
+    }
+
+    func undo(_ notice: Notice) {
+        dismissNotice(notice)
+        notice.undo?()
+        Haptics.impact(.soft)
     }
 
     // MARK: Editing
 
+    /// Deletes an entry at once; the notice offers to put it back.
     func delete(_ entry: ConsumptionEntry) {
+        let snapshot = EntrySnapshot(entry)
+        remove(entry)
+        Haptics.impact()
+        notify(Notice(
+            symbol: "trash",
+            title: String(localized: "Deleted"),
+            detail: String(localized: "\(snapshot.drinkName) · \(snapshot.caffeineMg) mg"),
+            undo: { [weak self] in
+                guard let self else { return }
+                let entry = snapshot.restore(in: self.context)
+                self.save()
+                self.writeToHealth(entry)
+                Task { await self.afterChange(startActivity: false) }
+            }
+        ))
+    }
+
+    private func remove(_ entry: ConsumptionEntry) {
         if let sampleID = entry.healthKitUUID {
             Task { try? await HealthBridge.shared.deleteCaffeine(sampleID: sampleID) }
         }
@@ -114,6 +142,21 @@ final class AppModel {
 
     func update(_ entry: ConsumptionEntry, milligrams: Int, date: Date) {
         guard entry.caffeineMg != milligrams || entry.timestamp != date else { return }
+        let old = (milligrams: entry.caffeineMg, date: entry.timestamp)
+        change(entry, milligrams: milligrams, date: date)
+        let id = entry.persistentModelID
+        notify(Notice(
+            symbol: "pencil",
+            title: String(localized: "Changed"),
+            detail: String(localized: "\(entry.drinkName) · \(entry.caffeineMg) mg · \(entry.timestamp.formatted(date: .omitted, time: .shortened))"),
+            undo: { [weak self] in
+                guard let self, let entry = self.context.model(for: id) as? ConsumptionEntry, !entry.isDeleted else { return }
+                self.change(entry, milligrams: old.milligrams, date: old.date)
+            }
+        ))
+    }
+
+    private func change(_ entry: ConsumptionEntry, milligrams: Int, date: Date) {
         entry.caffeineMg = max(0, milligrams)
         entry.timestamp = date
         if let sampleID = entry.healthKitUUID {
@@ -133,9 +176,112 @@ final class AppModel {
     }
 
     func setCaffeineFree(_ day: Date, _ value: Bool) {
+        applyCaffeineFree(day, value)
+        Haptics.selection()
+        notify(Notice(
+            symbol: value ? "leaf" : "xmark",
+            title: value ? String(localized: "Marked caffeine-free") : String(localized: "No longer caffeine-free"),
+            detail: day.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)),
+            undo: { [weak self] in self?.applyCaffeineFree(day, !value) }
+        ))
+    }
+
+    private func applyCaffeineFree(_ day: Date, _ value: Bool) {
         try? BeanlineData.setCaffeineFree(day, value, in: context)
         save()
         Task { await afterChange(startActivity: false) }
+    }
+
+    // MARK: Drinks
+
+    func addFavorite(_ drink: LibraryDrink, order: Int) {
+        let definition = drink.makeDefinition(isFavorite: true, favoriteOrder: order)
+        context.insert(definition)
+        drinksChanged()
+        let id = definition.persistentModelID
+        notifyFavorite(name: definition.displayName, symbol: definition.symbolName, added: true) { [weak self] in
+            guard let self, let drink = self.storedDrink(id) else { return }
+            self.context.delete(drink)
+            self.drinksChanged()
+        }
+    }
+
+    func addFavorite(_ drink: DrinkDefinition, order: Int) {
+        let old = (isFavorite: drink.isFavorite, order: drink.favoriteOrder)
+        drink.isFavorite = true
+        drink.favoriteOrder = order
+        drinksChanged()
+        let id = drink.persistentModelID
+        notifyFavorite(name: drink.displayName, symbol: drink.symbolName, added: true) { [weak self] in
+            guard let self, let drink = self.storedDrink(id) else { return }
+            drink.isFavorite = old.isFavorite
+            drink.favoriteOrder = old.order
+            self.drinksChanged()
+        }
+    }
+
+    func removeFavorite(_ drink: DrinkDefinition) {
+        let name = drink.displayName, symbol = drink.symbolName
+        if drink.isCustom {
+            let order = drink.favoriteOrder, id = drink.persistentModelID
+            drink.isFavorite = false
+            drinksChanged()
+            notifyFavorite(name: name, symbol: symbol, added: false) { [weak self] in
+                guard let self, let drink = self.storedDrink(id) else { return }
+                drink.isFavorite = true
+                drink.favoriteOrder = order
+                self.drinksChanged()
+            }
+        } else {
+            // Library drinks are stored only while they are favourites.
+            let snapshot = DrinkSnapshot(drink)
+            context.delete(drink)
+            drinksChanged()
+            notifyFavorite(name: name, symbol: symbol, added: false) { [weak self] in
+                guard let self else { return }
+                snapshot.restore(in: self.context)
+                self.drinksChanged()
+            }
+        }
+    }
+
+    /// Deletes a custom drink at once; entries logged with it stay. The notice offers to
+    /// put it back.
+    func deleteDrink(_ drink: DrinkDefinition) {
+        let snapshot = DrinkSnapshot(drink)
+        context.delete(drink)
+        drinksChanged()
+        Haptics.impact()
+        notify(Notice(
+            symbol: "trash",
+            title: String(localized: "Deleted"),
+            detail: snapshot.name,
+            undo: { [weak self] in
+                guard let self else { return }
+                snapshot.restore(in: self.context)
+                self.drinksChanged()
+            }
+        ))
+    }
+
+    /// The drink behind an id, unless it was deleted in the meantime.
+    private func storedDrink(_ id: PersistentIdentifier) -> DrinkDefinition? {
+        guard let drink = context.model(for: id) as? DrinkDefinition, !drink.isDeleted else { return nil }
+        return drink
+    }
+
+    func drinksChanged() {
+        save()
+        Task { await afterChange(startActivity: false) }
+    }
+
+    private func notifyFavorite(name: String, symbol: String, added: Bool, undo: @escaping @MainActor () -> Void) {
+        notify(Notice(
+            symbol: added ? "star.fill" : "star.slash",
+            title: added ? String(localized: "New favorite") : String(localized: "No longer a favorite"),
+            detail: name,
+            undo: undo
+        ))
     }
 
     func deleteEverything() {
@@ -144,7 +290,7 @@ final class AppModel {
         } catch {
             Log.store.error("Deleting everything failed: \(error.localizedDescription, privacy: .public)")
         }
-        toast = nil
+        notice = nil
         Task { await afterChange(startActivity: false) }
     }
 

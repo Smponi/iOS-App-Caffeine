@@ -36,11 +36,12 @@ struct RootView: View {
                 page(.history) { HistoryView(now: now) }
                 page(.drinks) { DrinksView() }
             }
-            // The content ends at the bar, so the toast floats just above it without
+            // The content ends at the bar, so the notice floats just above it without
             // pushing anything up.
             .overlay(alignment: .bottom) {
-                if let toast = model.toast {
-                    UndoToast(toast: toast)
+                if let notice = model.notice {
+                    NoticeBanner(notice: notice)
+                        .id(notice.id)
                         .padding(.horizontal, 20)
                         .padding(.bottom, 12)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -143,32 +144,5 @@ private struct BottomBar: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
-    }
-}
-
-/// "Espresso · 80 mg   Rückgängig" above the bar.
-private struct UndoToast: View {
-    let toast: AppModel.Toast
-    @Environment(AppModel.self) private var model
-
-    var body: some View {
-        HStack {
-            Text(toast.text)
-                .font(.system(size: 15, weight: .semibold))
-                .lineLimit(1)
-            Spacer(minLength: 8)
-            Button("Undo") { model.undo(toast) }
-                .font(.system(size: 15, weight: .semibold))
-                .underline()
-                .padding(.horizontal, 16)
-                .frame(minHeight: 44)
-                .buttonStyle(.plain)
-        }
-        .padding(.leading, 20)
-        .padding(.trailing, 6)
-        .frame(minHeight: 50)
-        .glassEffect(.regular.interactive(), in: .capsule)
-        .accessibilityElement(children: .contain)
-        .accessibilityAddTraits(.isStaticText)
     }
 }

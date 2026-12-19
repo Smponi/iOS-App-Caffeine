@@ -41,6 +41,26 @@
         }
       }
     },
+    "%@ · %lld mg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld mg"
+          }
+        }
+      }
+    },
+    "%@ · %lld mg · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld mg · %@"
+          }
+        }
+      }
+    },
     "%lld caffeine-free days." : {
       "localizations" : {
         "de" : {
@@ -741,6 +761,16 @@
         }
       }
     },
+    "Changed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geändert"
+          }
+        }
+      }
+    },
     "Choose a drink" : {
       "localizations" : {
         "de" : {
@@ -961,22 +991,12 @@
         }
       }
     },
-    "Delete this drink?" : {
+    "Deleted" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieses Getränk löschen?"
-          }
-        }
-      }
-    },
-    "Delete this entry?" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diesen Eintrag löschen?"
+            "value" : "Gelöscht"
           }
         }
       }
@@ -1291,6 +1311,16 @@
         }
       }
     },
+    "Logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingetragen"
+          }
+        }
+      }
+    },
     "Logs a drink in Beanline with its usual amount." : {
       "localizations" : {
         "de" : {
@@ -1327,6 +1357,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Als koffeinfrei markieren"
+          }
+        }
+      }
+    },
+    "Marked caffeine-free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffeinfrei"
           }
         }
       }
@@ -1421,6 +1461,16 @@
         }
       }
     },
+    "New favorite" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Favorit"
+          }
+        }
+      }
+    },
     "Night" : {
       "localizations" : {
         "de" : {
@@ -1467,6 +1517,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kein Limit gesetzt"
+          }
+        }
+      }
+    },
+    "No longer a favorite" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Favorit mehr"
+          }
+        }
+      }
+    },
+    "No longer caffeine-free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht koffeinfrei"
           }
         }
       }

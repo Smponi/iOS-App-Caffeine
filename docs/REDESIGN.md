@@ -63,7 +63,7 @@ Das Orange des Icons (`#FF9C42`) bleibt dem **Icon und dem Licht** vorbehalten. 
 - Zahl 116 pt New York Regular, Satz 22 pt, Dynamic Type bis XXXL. Zahlen animieren mit `.contentTransition(.numericText())`.
 
 ### 3.4 Material (iOS 26 Liquid Glass)
-- **Klares Glas, ungetönt**, nur für Steuerung: Tab-Bar, Plus, Einstellungen, Getränke-Kreise, Toast. `glassEffect(.regular.interactive())` in einem `GlassEffectContainer`.
+- **Klares Glas, ungetönt**, nur für Steuerung: Tab-Bar, Plus, Einstellungen, Getränke-Kreise. `glassEffect(.regular.interactive())` in einem `GlassEffectContainer`. Einzige Ausnahme: die Rückmeldung über der Tab-Bar ist leicht mit der Sheet-Fläche getönt, damit Text dahinter nicht durchscheint.
 - **Kein Leuchten, keine farbigen Schatten, keine Verläufe auf Buttons.** Höchstens ein Haarstrich und ein sehr weicher Schatten, wie im System.
 - Primäre Aktionen (z. B. „Eintragen“) sind solide Espresso-Kapseln mit heller Schrift.
 - Inhalte (Zahl, Satz, Linie) liegen direkt auf der Atmosphäre, ohne Karten.
@@ -95,7 +95,7 @@ Das Orange des Icons (`#FF9C42`) bleibt dem **Icon und dem Licht** vorbehalten. 
 | Home: Donut + Limit | Jetzt: Tap auf die Zahl → „280 mg heute · noch 120 bis zum Limit“; Hinweis im Satz bei Überschreitung |
 | Home: Favoriten-Grid | Jetzt: Getränke-Kreise (je nach Tageszeit) + Eingießen-Sheet |
 | Home: Liste „heute“ | Jetzt: Bohnen auf der Linie (antippen → Eintrag) + aufgeklappter Tag im Verlauf |
-| Undo-Toast | bleibt, als klarer Glas-Toast über der Tab-Bar |
+| Undo-Toast | wird zur Rückmeldung für alle Aktionen mit sichtbarer Folge: Eintragen, Ändern, Löschen, koffeinfrei, Favoriten. Symbol, kurzer Titel („Eingetragen“), darunter Getränk und Menge, rechts „Rückgängig“. Löschen fragt nicht mehr nach, die Rückmeldung ersetzt die Bestätigung (wie Mail, Fotos). Steht 5 s (mit VoiceOver 10 s), lässt sich nach unten wegwischen |
 | Schlaf-Bewertung (Karte 5–14 Uhr) | Morgenfrage auf Jetzt (Müde · Okay · Erholt) **+ interaktive Notification** **+ automatisch aus Apple Health** |
 | Protokoll-Liste | Verlauf: eine Linie pro Tag, aufklappbar, Monat/Jahr |
 | Koffeinfrei markieren | Verlauf: Tagesdetail „Koffeinfrei“ (beliebige Tage, nicht nur 4) |

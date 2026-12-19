@@ -482,7 +482,6 @@ struct EntryEditor: View {
     @Environment(\.atmosphere) private var atmosphere
     @State private var milligrams = 0
     @State private var date = Date()
-    @State private var confirmsDelete = false
 
     var body: some View {
         NavigationStack {
@@ -491,16 +490,14 @@ struct EntryEditor: View {
                     PourControl(milligrams: $milligrams, cupHeight: 150)
                     DatePicker("Time", selection: $date, in: ...AppClock.now, displayedComponents: [.date, .hourAndMinute])
                         .sans(15, relativeTo: .subheadline, weight: .semibold)
-                    Button("Delete entry", role: .destructive) { confirmsDelete = true }
-                        .sans(17, relativeTo: .body, weight: .semibold)
-                        .foregroundStyle(atmosphere.palette.alert)
-                        .frame(minHeight: 44)
-                        .confirmationDialog("Delete this entry?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                            Button("Delete", role: .destructive) {
-                                model.delete(entry)
-                                dismiss()
-                            }
-                        }
+                    // No confirmation: the notice afterwards offers "Undo".
+                    Button("Delete entry", role: .destructive) {
+                        model.delete(entry)
+                        dismiss()
+                    }
+                    .sans(17, relativeTo: .body, weight: .semibold)
+                    .foregroundStyle(atmosphere.palette.alert)
+                    .frame(minHeight: 44)
                 }
                 .padding(24)
             }
