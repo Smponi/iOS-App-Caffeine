@@ -91,6 +91,36 @@ let beanlineKitTests: Target = .target(
     settings: .settings(base: baseSettings)
 )
 
+/// Widgets (home + lock screen) and the Live Activity. Shares the App Group store and the
+/// App Intents in `Shared/Intents` with the app.
+let widgets: Target = .target(
+    name: "BeanlineWidgets",
+    destinations: [.iPhone],
+    product: .appExtension,
+    bundleId: "\(appBundleID).widgets",
+    deploymentTargets: deploymentTargets,
+    infoPlist: .extendingDefault(with: sharedInfoPlist.merging([
+        "CFBundleDisplayName": "Beanline",
+        "NSExtension": [
+            "NSExtensionPointIdentifier": "com.apple.widgetkit-extension",
+        ],
+    ]) { $1 }),
+    sources: ["BeanlineWidgets/Sources/**", "Shared/Intents/**"],
+    // The app's catalog holds the strings of the shared intents, so both bundles carry it.
+    resources: ["BeanlineWidgets/Resources/**", "Beanline/Resources/Localizable.xcstrings"],
+    entitlements: .dictionary([
+        "com.apple.security.application-groups": .array([.string(appGroupID)]),
+    ]),
+    dependencies: [
+        .target(name: "CaffeineModel"),
+        .target(name: "BeanlineKit"),
+    ],
+    settings: .settings(base: baseSettings.merging([
+        "APPLICATION_EXTENSION_API_ONLY": "YES",
+        "TARGETED_DEVICE_FAMILY": "1",
+    ]) { $1 })
+)
+
 let app: Target = .target(
     name: "Beanline",
     destinations: [.iPhone],
@@ -107,20 +137,48 @@ let app: Target = .target(
         "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
         "ITSAppUsesNonExemptEncryption": false,
         "LSApplicationCategoryType": "public.app-category.healthcare-fitness",
+        "NSSupportsLiveActivities": true,
+        // English source; translations in InfoPlist.xcstrings.
+        "NSHealthShareUsageDescription": "Beanline reads your sleep duration to show how caffeine affects your nights. The data stays on your device.",
+        "NSHealthUpdateUsageDescription": "Beanline saves the caffeine you log in Apple Health. The data stays on your device.",
+        "CFBundleURLTypes": [
+            ["CFBundleURLName": .string(appBundleID), "CFBundleURLSchemes": ["beanline"]],
+        ],
+        "UIBackgroundModes": ["fetch"],
+        "BGTaskSchedulerPermittedIdentifiers": [.string("\(appBundleID).refresh")],
     ]) { $1 }),
-    sources: ["Beanline/Sources/**"],
+    sources: [
+        "Beanline/Sources/**",
+        "Shared/Intents/**",
+        // Debug only (excluded in Release): the widget views, for the in-app widget gallery.
+        "BeanlineWidgets/Sources/NowWidget.swift",
+        "BeanlineWidgets/Sources/BeanlineLiveActivity.swift",
+    ],
     resources: ["Beanline/Resources/**"],
     entitlements: .dictionary([
         "com.apple.security.application-groups": .array([.string(appGroupID)]),
+        "com.apple.developer.healthkit": true,
+        "com.apple.developer.healthkit.access": .array([]),
     ]),
     dependencies: [
         .target(name: "CaffeineModel"),
         .target(name: "BeanlineKit"),
+        .target(name: "BeanlineWidgets"),
     ],
-    settings: .settings(base: baseSettings.merging([
-        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
-        "TARGETED_DEVICE_FAMILY": "1",
-    ]) { $1 })
+    settings: .settings(
+        base: baseSettings.merging([
+            "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+            "TARGETED_DEVICE_FAMILY": "1",
+        ]) { $1 },
+        configurations: [
+            // BEANLINE_APP: code in Shared/ that only the app process may run (ActivityKit requests).
+            .debug(name: .debug, settings: ["SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG BEANLINE_APP"]),
+            .release(name: .release, settings: [
+                "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "BEANLINE_APP",
+                "EXCLUDED_SOURCE_FILE_NAMES": "NowWidget.swift BeanlineLiveActivity.swift WidgetGallery.swift DemoData.swift",
+            ]),
+        ]
+    )
 )
 
 let project = Project(
@@ -130,7 +188,7 @@ let project = Project(
         developmentRegion: "en"
     ),
     settings: .settings(base: [:], defaultSettings: .recommended),
-    targets: [app, caffeineModel, caffeineModelTests, beanlineKit, beanlineKitTests],
+    targets: [app, widgets, caffeineModel, caffeineModelTests, beanlineKit, beanlineKitTests],
     schemes: [
         .scheme(
             name: "Beanline",
