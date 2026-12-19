@@ -71,7 +71,7 @@ Die Widget-Timeline wird **vorab berechnet**: Die Kurve ist deterministisch, als
 Das Herzstück ist ein eigenes, UI-freies Framework (`CaffeineModel`) aus reinen Funktionen mit Unit-Tests. App, Widgets, Live Activity und App Intents rechnen alle mit demselben Code.
 
 $$
-\text{aktiv}(t) = \sum_i \text{mg}_i \cdot \min\left(1, \frac{\Delta t_i}{0{,}75\,\text{h}}\right) \cdot 0{,}5^{\,\Delta t_i / h}
+\text{aktiv}(t) = \sum_i \text{mg}_i \cdot \min\left(1, \frac{\Delta t_i}{45 \text{ min}}\right) \cdot \left(\frac{1}{2}\right)^{\Delta t_i / h}
 $$
 
 - **Aufnahme** linear über 45 Minuten, **Abbau** exponentiell mit der persönlichen Halbwertszeit *h* (Standard 5 h).
