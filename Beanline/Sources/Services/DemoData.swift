@@ -54,6 +54,30 @@ enum DemoData {
         for offset in 7...13 {
             week[-offset] = [filter(8, 130), espresso(11), espresso(15)]
         }
+        // Six older weeks for the month view and the insights: afternoons with a late
+        // espresso are followed by shorter, worse nights.
+        var nights: [(Int, SleepQuality, Int)] = [(-2, .bad, 362), (-3, .good, 452), (-4, .good, 470), (-5, .good, 441), (-6, .bad, 380), (-7, .medium, 405)]
+        nights += [(-8, .medium, 401), (-9, .bad, 384), (-10, .medium, 410), (-11, .good, 436), (-12, .medium, 398), (-13, .bad, 377)]
+        var caffeineFree: [Int] = [-2]
+        for offset in 14...55 {
+            switch offset {
+            case 20, 21, 38:
+                caffeineFree.append(-offset)
+                nights.append((-offset, .good, 468 + offset % 9))
+                continue
+            case 26, 47:
+                continue // not logged
+            default:
+                break
+            }
+            var drinks = [filter(7.5 + Double(offset % 3) * 0.5, 120), espresso(11.5)]
+            let isLate = offset % 3 == 0 || offset % 7 == 4
+            if isLate { drinks.append(flatWhite(16 + Double(offset % 2), 90)) }
+            if offset == 30 || offset == 44 { drinks.append((14, 240, "Energy Drink", "bolt")) }
+            week[-offset] = drinks
+            let quality: SleepQuality = isLate ? (offset % 2 == 0 ? .bad : .medium) : (offset % 5 == 0 ? .medium : .good)
+            nights.append((-offset, quality, (isLate ? 372 : 438) + (offset * 7) % 30))
+        }
 
         for (offset, drinks) in week {
             for drink in drinks {
@@ -62,8 +86,9 @@ enum DemoData {
                 context.insert(ConsumptionEntry(drinkName: drink.name, caffeineMg: drink.mg, iconName: drink.symbol, timestamp: date, dailyLimitAtConsumptionMg: 400))
             }
         }
-        context.insert(ZeroCaffeineDay(dateStamp: at(-2, 12)))
-        let nights: [(Int, SleepQuality, Int)] = [(-2, .bad, 362), (-3, .good, 452), (-4, .good, 470), (-5, .good, 441), (-6, .bad, 380), (-7, .medium, 405)]
+        for offset in caffeineFree {
+            context.insert(ZeroCaffeineDay(dateStamp: at(offset, 12)))
+        }
         for (offset, quality, minutes) in nights {
             let stamp = calendar.startOfDay(for: at(offset, 12))
             context.insert(SleepRating(dateStamp: stamp, quality: quality, durationMinutes: minutes, source: .both))

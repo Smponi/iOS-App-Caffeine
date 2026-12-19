@@ -1,6 +1,47 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld days tracked" : {
+      "comment" : "Milestone: number of days with entries in total",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tag erfasst"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tage erfasst"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day tracked"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days tracked"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld mg today" : {
       "comment" : "Total consumed today",
       "localizations" : {
@@ -23,6 +64,17 @@
         }
       }
     },
+    "A week without caffeine" : {
+      "comment" : "Milestone: seven caffeine-free days in a row",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Woche ohne Koffein"
+          }
+        }
+      }
+    },
     "Caffeine in you" : {
       "comment" : "Label above the current caffeine level",
       "localizations" : {
@@ -41,6 +93,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Koffein heute: jetzt %1$lld Milligramm, höchstens %2$lld Milligramm."
+          }
+        }
+      }
+    },
+    "Caffeine-free" : {
+      "comment" : "History filter: days without caffeine",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffeinfrei"
           }
         }
       }
@@ -85,6 +148,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espresso geht noch bis"
+          }
+        }
+      }
+    },
+    "First caffeine-free day" : {
+      "comment" : "Milestone",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erster koffeinfreier Tag"
           }
         }
       }
@@ -155,6 +229,17 @@
         }
       }
     },
+    "Late caffeine" : {
+      "comment" : "History filter: days with caffeine in the 8 hours before bedtime",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spätes Koffein"
+          }
+        }
+      }
+    },
     "Mate & soft drinks" : {
       "comment" : "Drink category",
       "localizations" : {
@@ -217,6 +302,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein Espresso geht noch bis %@."
+          }
+        }
+      }
+    },
+    "Over the limit" : {
+      "comment" : "History filter: days above the daily limit",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über dem Limit"
+          }
+        }
+      }
+    },
+    "Poor sleep" : {
+      "comment" : "History filter: days followed by a bad night",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlecht geschlafen"
           }
         }
       }
@@ -371,6 +478,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heute %1$lld mg – mehr als dein Limit von %2$lld."
+          }
+        }
+      }
+    },
+    "Two weeks of sleep" : {
+      "comment" : "Milestone: 14 nights with sleep data; insights start",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwei Wochen Schlaf"
           }
         }
       }

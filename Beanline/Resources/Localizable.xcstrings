@@ -41,6 +41,46 @@
         }
       }
     },
+    "%lld caffeine-free days." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ein koffeinfreier Tag."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld koffeinfreie Tage."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "One caffeine-free day."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld caffeine-free days."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld days in a row" : {
       "localizations" : {
         "de" : {
@@ -74,6 +114,86 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld days in a row"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days over your limit." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ein Tag über deinem Limit."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tage über deinem Limit."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "One day over your limit."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days over your limit."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days to go" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "noch %lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "noch %lld Tage"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day to go"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days to go"
                 }
               }
             }
@@ -157,6 +277,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld Milligramm Koffein in dir, %2$lld im Anflug"
+          }
+        }
+      }
+    },
+    "%lld of %lld days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld Tagen"
           }
         }
       }
@@ -1141,6 +1271,16 @@
         }
       }
     },
+    "Longest: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Längste: %lld"
+          }
+        }
+      }
+    },
     "Mark caffeine-free" : {
       "localizations" : {
         "de" : {
@@ -1167,6 +1307,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Empfindlichkeit"
+          }
+        }
+      }
+    },
+    "Milestones" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meilensteine"
+          }
+        }
+      }
+    },
+    "Month" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monat"
           }
         }
       }
@@ -1237,6 +1397,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nacht folgt"
+          }
+        }
+      }
+    },
+    "Night: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nacht: %@"
           }
         }
       }
@@ -1321,6 +1491,16 @@
         }
       }
     },
+    "Nothing logged this month." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In diesem Monat ist noch nichts eingetragen."
+          }
+        }
+      }
+    },
     "Nothing logged this week yet." : {
       "localizations" : {
         "de" : {
@@ -1351,6 +1531,16 @@
         }
       }
     },
+    "On average %lld mg a day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Schnitt %lld mg am Tag."
+          }
+        }
+      }
+    },
     "Opens Beanline to pour any drink." : {
       "localizations" : {
         "de" : {
@@ -1377,6 +1567,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Andere"
+          }
+        }
+      }
+    },
+    "over your limit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "über deinem Limit"
           }
         }
       }
@@ -1691,6 +1891,16 @@
         }
       }
     },
+    "Switches between week and month." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wechselt zwischen Woche und Monat."
+          }
+        }
+      }
+    },
     "Symbol" : {
       "localizations" : {
         "de" : {
@@ -1887,6 +2097,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version"
+          }
+        }
+      }
+    },
+    "Week" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woche"
           }
         }
       }
