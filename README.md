@@ -6,7 +6,7 @@
 
 **Koffein & Schlaf – eine Linie durch deinen Tag.**
 
-Beanline zeigt, wie viel Koffein gerade in dir wirkt, wann du in der Schlafzone ankommst<br />
+Beanline zeigt, wie viel Koffein gerade in dir wirkt, wann du in der Schlafzone ankommst
 und ob noch ein Espresso drin ist. Nativ für iPhone, ruhig gestaltet, komplett kostenlos.
 
 ![iOS 26+](https://img.shields.io/badge/iOS-26%2B-2A1C14?style=flat-square&logo=apple&logoColor=white)
