@@ -34,6 +34,22 @@
         }
       }
     },
+    "Choose a drink in ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränk in ${applicationName} wählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a drink in ${applicationName}"
+          }
+        }
+      }
+    },
     "How much caffeine do I have in ${applicationName}" : {
       "localizations" : {
         "en" : {
@@ -78,6 +94,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Getränk in ${applicationName} eintragen"
+          }
+        }
+      }
+    },
+    "Pour a drink in ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränk in ${applicationName} eingießen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour a drink in ${applicationName}"
           }
         }
       }

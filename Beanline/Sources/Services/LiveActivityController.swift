@@ -104,6 +104,16 @@ struct BeanlineShortcuts: AppShortcutsProvider {
             shortTitle: "Log a drink",
             systemImageName: "cup.and.saucer"
         )
+        // Also what the Action button offers when Beanline is chosen there.
+        AppShortcut(
+            intent: OpenPourIntent(),
+            phrases: [
+                "Pour a drink in \(.applicationName)",
+                "Choose a drink in \(.applicationName)",
+            ],
+            shortTitle: "Choose a drink",
+            systemImageName: "plus"
+        )
         AppShortcut(
             intent: CaffeineStatusIntent(),
             phrases: [

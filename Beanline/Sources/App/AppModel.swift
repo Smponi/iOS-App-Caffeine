@@ -220,13 +220,22 @@ final class AppModel {
     func open(_ url: URL) {
         guard url.scheme == "beanline" else { return }
         switch url.host() {
-        case "add":
+        case "add": go(to: .pour)
+        case "history": go(to: .history)
+        default: go(to: .now)
+        }
+    }
+
+    func go(to route: AppRoute) {
+        switch route {
+        case .now:
+            selectedTab = .now
+        case .history:
+            selectedTab = .history
+        case .pour:
+            showsSettings = false
             selectedTab = .now
             pour = PourRequest()
-        case "history":
-            selectedTab = .history
-        default:
-            selectedTab = .now
         }
     }
 }

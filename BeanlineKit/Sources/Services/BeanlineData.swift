@@ -156,10 +156,11 @@ public enum BeanlineData {
 
     // MARK: Side effects
 
-    /// Everything that must follow a data change outside the UI: widget timelines and the
-    /// reminders that depend on the data.
+    /// Everything that must follow a data change outside the UI: widget timelines, controls
+    /// (they show the first favourite) and the reminders that depend on the data.
     public static func didChange(container: ModelContainer) async {
         WidgetCenter.shared.reloadAllTimelines()
+        ControlCenter.shared.reloadAllControls()
         await ReminderScheduler.refresh(container: container)
     }
 }

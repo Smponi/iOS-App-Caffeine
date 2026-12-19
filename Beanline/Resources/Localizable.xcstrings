@@ -561,6 +561,26 @@
         }
       }
     },
+    "Choose a drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränk wählen"
+          }
+        }
+      }
+    },
+    "Choose the drink this control logs. Without a choice it logs your first favorite." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle das Getränk, das diese Steuerung einträgt. Ohne Auswahl trägt sie deinen ersten Favoriten ein."
+          }
+        }
+      }
+    },
     "Clear search" : {
       "localizations" : {
         "de" : {
@@ -1071,6 +1091,16 @@
         }
       }
     },
+    "Log %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ eintragen"
+          }
+        }
+      }
+    },
     "Log a drink" : {
       "localizations" : {
         "de" : {
@@ -1097,6 +1127,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trägt ein Getränk mit seiner üblichen Menge in Beanline ein."
+          }
+        }
+      }
+    },
+    "Logs your first favorite with one press. Edit the control to choose another drink." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trägt deinen ersten Favoriten mit einem Druck ein. Bearbeite die Steuerung, um ein anderes Getränk zu wählen."
           }
         }
       }
@@ -1311,6 +1351,16 @@
         }
       }
     },
+    "Opens Beanline to pour any drink." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet Beanline, um ein Getränk einzugießen."
+          }
+        }
+      }
+    },
     "Order = circles on Now" : {
       "localizations" : {
         "de" : {
@@ -1347,6 +1397,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bitte starte die App neu. Passiert das wieder, hilft eine Neuinstallation – deine Daten in Apple Health bleiben erhalten."
+          }
+        }
+      }
+    },
+    "Pour a drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getränk eingießen"
           }
         }
       }

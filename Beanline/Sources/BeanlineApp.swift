@@ -52,6 +52,9 @@ private struct AppRoot: View {
                 if phase == .active { Task { await model.becameActive() } }
             }
             .onOpenURL { model.open($0) }
+            .onChange(of: AppNavigation.shared.pending, initial: true) { _, route in
+                if route != nil, let route = AppNavigation.shared.take() { model.go(to: route) }
+            }
     }
 }
 
