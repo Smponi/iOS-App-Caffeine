@@ -18,6 +18,8 @@ struct CaffeineLineView: View {
     let model: CaffeineLineModel
     let status: NowStatus
     let beans: [Bean]
+    /// Called when a bean is tapped (REDESIGN § 4.1: "Bohnen antippen → Eintrag").
+    var onSelectBean: (PersistentIdentifier) -> Void = { _ in }
 
     static let chartHeight: CGFloat = 184
     private let insets = CaffeineLineModel.Insets.hero
@@ -170,12 +172,27 @@ struct CaffeineLineView: View {
                 }
                 scrubDate = date
             }
-            .onEnded { _ in
+            .onEnded { value in
+                if hypot(value.translation.width, value.translation.height) < 8,
+                   let bean = tappedBean(at: value.location, in: rect) {
+                    Haptics.selection()
+                    onSelectBean(bean.id)
+                }
                 withAnimation(.easeOut(duration: 0.2)) {
                     scrubDate = nil
                     scrubSlot = nil
                 }
             }
+    }
+
+    /// The bean closest to a tap, if the tap lands within a finger's width of it.
+    private func tappedBean(at location: CGPoint, in rect: CGRect) -> Bean? {
+        beans
+            .filter { $0.milligrams >= 20 }
+            .map { (bean: $0, distance: abs(model.x($0.date, in: rect) - location.x)) }
+            .filter { $0.distance <= 22 }
+            .min { $0.distance < $1.distance }?
+            .bean
     }
 
     @ViewBuilder

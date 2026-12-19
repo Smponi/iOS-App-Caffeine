@@ -17,6 +17,7 @@ struct NowView: View {
 
     @State private var showsTotal = false
     @State private var justAnswered = false
+    @State private var editing: ConsumptionEntry?
 
     init(now: Date) {
         self.now = now
@@ -54,7 +55,9 @@ struct NowView: View {
                     .padding(.horizontal, 24)
                     .padding(.top, 14)
                 Spacer(minLength: 12)
-                CaffeineLineView(model: line, status: status, beans: beans(in: line.window))
+                CaffeineLineView(model: line, status: status, beans: beans(in: line.window)) { id in
+                    editing = entries.first { $0.persistentModelID == id }
+                }
                 drinkRow(status.phase)
                     .padding(.horizontal, 24)
                     .padding(.top, 18)
@@ -64,6 +67,10 @@ struct NowView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
+        }
+        .sheet(item: $editing) { entry in
+            EntryEditor(entry: entry)
+                .sheetChrome(atmosphere)
         }
     }
 
