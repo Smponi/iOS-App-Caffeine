@@ -187,7 +187,7 @@ Beanline hat kein Backend, keinen Account und kein Tracking. Alle Daten liegen i
 
 - [x] **Fundament:** Tuist-Projekt, App Group, Schema-Versionierung, `CaffeineModel` mit Tests, String Catalogs
 - [x] **1.0:** alle Screens, Widgets, Live Activity und Dynamic Island, App Shortcuts, HealthKit, Schlafbewertung mit Mitteilungs-Buttons
-- [ ] **1.1:** Controls (Control Center und Aktionstaste), Monats-Heatmap, Insights zu Koffein und Schlaf, intelligente Erinnerungen, optionale Trinkgeld-Kasse
+- [ ] **1.1:** Controls (Control Center und Aktionstaste), Monats-Heatmap, Insights zu Koffein und Schlaf, intelligente Erinnerungen
 - [ ] **1.2+:** Apple Watch, iCloud-Sync, Jahresansicht, Feinschliff für StandBy
 
 ## Dokumentation

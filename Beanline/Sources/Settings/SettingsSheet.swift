@@ -5,7 +5,7 @@ import SwiftData
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Settings (REDESIGN § 5.5) – a sheet, not a tab. The tip jar follows in 1.1.
+/// Settings (REDESIGN § 5.5) – a sheet, not a tab.
 struct SettingsSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(SettingsStore.self) private var settings
