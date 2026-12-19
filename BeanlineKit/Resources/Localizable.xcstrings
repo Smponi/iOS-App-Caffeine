@@ -1,6 +1,50 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld mg today" : {
+      "comment" : "Total consumed today",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mg heute"
+          }
+        }
+      }
+    },
+    "+%lld incoming" : {
+      "comment" : "Caffeine still being absorbed, shown next to the level",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld im Anflug"
+          }
+        }
+      }
+    },
+    "Caffeine in you" : {
+      "comment" : "Label above the current caffeine level",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffein in dir"
+          }
+        }
+      }
+    },
+    "Caffeine today: now %lld milligrams, peak %lld milligrams." : {
+      "comment" : "VoiceOver summary of the caffeine line",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffein heute: jetzt %1$lld Milligramm, höchstens %2$lld Milligramm."
+          }
+        }
+      }
+    },
     "Cocoa & chocolate" : {
       "comment" : "Drink category",
       "localizations" : {
@@ -34,6 +78,83 @@
         }
       }
     },
+    "Espresso works until" : {
+      "comment" : "Dynamic Island: label before the deadline time",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espresso geht noch bis"
+          }
+        }
+      }
+    },
+    "Good morning" : {
+      "comment" : "Morning sleep check notification title",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guten Morgen"
+          }
+        }
+      }
+    },
+    "Good morning. How are you feeling?" : {
+      "comment" : "Status sentence in the morning, followed by Tired · Okay · Rested",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guten Morgen. Wie fühlst du dich?"
+          }
+        }
+      }
+    },
+    "Had caffeine today? One tap is enough." : {
+      "comment" : "Tracking reminder body",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute schon Koffein gehabt? Ein Tap genügt."
+          }
+        }
+      }
+    },
+    "How did you sleep?" : {
+      "comment" : "Morning sleep check notification body; answer buttons follow",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie hast du geschlafen?"
+          }
+        }
+      }
+    },
+    "In the sleep zone" : {
+      "comment" : "Short status in widgets when below the sleep threshold",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Schlafzone"
+          }
+        }
+      }
+    },
+    "Last coffee" : {
+      "comment" : "Notification title, 15 minutes before the caffeine deadline",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Kaffee"
+          }
+        }
+      }
+    },
     "Mate & soft drinks" : {
       "comment" : "Drink category",
       "localizations" : {
@@ -41,6 +162,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mate & Softdrinks"
+          }
+        }
+      }
+    },
+    "mg in you" : {
+      "comment" : "Unit after the level, e.g. '118 mg in you'",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mg in dir"
+          }
+        }
+      }
+    },
+    "Nothing logged yet" : {
+      "comment" : "Tracking reminder title at 11:00 when nothing was logged",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nichts eingetragen"
           }
         }
       }
@@ -56,6 +199,28 @@
         }
       }
     },
+    "One more espresso still works until %@." : {
+      "comment" : "Notification body; the time is the caffeine deadline",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Espresso geht noch bis %@."
+          }
+        }
+      }
+    },
+    "One more espresso works until %@." : {
+      "comment" : "Daytime status sentence when already in the sleep zone",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Espresso geht noch bis %@."
+          }
+        }
+      }
+    },
     "Rested" : {
       "comment" : "Sleep quality: good night",
       "localizations" : {
@@ -63,6 +228,94 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erholt"
+          }
+        }
+      }
+    },
+    "Sleep zone" : {
+      "comment" : "Label of the sleep zone band on the line",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlafzone"
+          }
+        }
+      }
+    },
+    "Sleep zone from" : {
+      "comment" : "Label above a time in widgets, e.g. 'Sleep zone from' / '20:20'",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlafzone ab"
+          }
+        }
+      }
+    },
+    "Sleep zone from %@" : {
+      "comment" : "When the sleep zone starts",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlafzone ab %@"
+          }
+        }
+      }
+    },
+    "Sleep zone from %@ – a little after your bedtime." : {
+      "comment" : "Evening status sentence; the time is when the sleep zone starts",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlafzone ab %@ – etwas nach deiner Bettzeit."
+          }
+        }
+      }
+    },
+    "Sleep zone from %@ – in time for bed." : {
+      "comment" : "Evening status sentence; the time is when the sleep zone starts",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlafzone ab %@ – rechtzeitig vor dem Schlafen."
+          }
+        }
+      }
+    },
+    "Sleep zone from %@." : {
+      "comment" : "VoiceOver line summary, part",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlafzone ab %@."
+          }
+        }
+      }
+    },
+    "Sleep zone from %@. One more espresso works until %@." : {
+      "comment" : "Daytime status sentence: sleep zone start, then the latest time for one more espresso",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlafzone ab %1$@. Ein Espresso geht noch bis %2$@."
+          }
+        }
+      }
+    },
+    "Sleep zone from %@. That’s enough caffeine for today." : {
+      "comment" : "Daytime status sentence when no more caffeine fits before bedtime",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlafzone ab %@. Für heute reicht es mit Koffein."
           }
         }
       }
@@ -78,6 +331,28 @@
         }
       }
     },
+    "That’s enough caffeine for today." : {
+      "comment" : "Status sentence when no more caffeine fits before bedtime",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für heute reicht es mit Koffein."
+          }
+        }
+      }
+    },
+    "The sleep zone isn’t in sight today." : {
+      "comment" : "Status sentence when caffeine stays above the sleep threshold for 48 hours",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Schlafzone ist heute nicht in Sicht."
+          }
+        }
+      }
+    },
     "Tired" : {
       "comment" : "Sleep quality: bad night",
       "localizations" : {
@@ -85,6 +360,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Müde"
+          }
+        }
+      }
+    },
+    "Today %lld mg – more than your limit of %lld." : {
+      "comment" : "Status sentence when over the daily limit",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute %1$lld mg – mehr als dein Limit von %2$lld."
+          }
+        }
+      }
+    },
+    "You’re in the sleep zone." : {
+      "comment" : "VoiceOver line summary, part",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist in der Schlafzone."
+          }
+        }
+      }
+    },
+    "You’re in the sleep zone. Sleep well." : {
+      "comment" : "Evening status sentence when caffeine is below the sleep threshold",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist in der Schlafzone. Schlaf gut."
           }
         }
       }

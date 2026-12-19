@@ -4,7 +4,7 @@ import Foundation
 ///
 /// `Intake` is deliberately independent of persistence: the app, widgets, intents and the
 /// Live Activity map their stored entries to `Intake` values and hand them to ``CaffeineCurve``.
-public struct Intake: Hashable, Sendable {
+public struct Intake: Hashable, Sendable, Codable {
     /// The moment the drink was consumed.
     public var date: Date
     /// Caffeine content in milligrams. Negative values are treated as zero.

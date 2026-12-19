@@ -54,6 +54,12 @@ public enum DayPhase: Int, CaseIterable, Hashable, Sendable, Codable {
         public var next: DayPhase
         /// 0 = fully `phase`, 1 = fully `next`.
         public var fraction: Double
+
+        public init(phase: DayPhase, next: DayPhase, fraction: Double) {
+            self.phase = phase
+            self.next = next
+            self.fraction = fraction
+        }
     }
 
     struct Boundaries {
